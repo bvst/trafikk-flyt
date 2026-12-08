@@ -8,3 +8,5 @@ folium>=0.17
 pyyaml
 requests
 osmium
+openpyxl
+scipy

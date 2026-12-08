@@ -22,6 +22,12 @@ def road_classes() -> dict:
         return yaml.safe_load(f)
 
 
+@lru_cache
+def model_params() -> dict:
+    with open(CONFIG_DIR / "model.yaml", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
 def cache_dir(*parts: str) -> Path:
     p = ROOT / settings()["cache_dir"].strip("/")
     p = p.joinpath(*parts)

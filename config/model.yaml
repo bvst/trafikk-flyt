@@ -1,0 +1,83 @@
+# Modellparametere for steg 2 (soner, etterspørsel, fordeling).
+# ALLE tall i denne fila er ANTAGELSER, med mindre noe annet står.
+# Steg 3 kalibrerer etterspørselen mot tellinger.
+
+period:
+  name: "Morgenrush 07–08"
+  hours: 1.0
+
+ssb:
+  # Målte data fra SSB (registerbasert), 250 m-ruter, EPSG:25833.
+  population_url: "https://www.ssb.no/natur-og-miljo/_attachment/460532?_ts=17d570d30b0"   # bosatte 2021 (foreløpig)
+  employment_url: "https://www.ssb.no/natur-og-miljo/_attachment/461181?_ts=17e2e589f78"   # sysselsatte (arbeidssted) 2022
+
+zones:
+  size_m: 1000             # grunnrute for soner
+  split_size_m: 500        # mindre ruter der aktiviteten er stor
+  split_threshold: 2500    # bosatte + sysselsatte i en 1 km-rute før den deles
+  min_activity: 30         # ruter med mindre aktivitet slås sammen med nærmeste sone
+  connectors_per_zone: 3   # antall koblinger fra sonesenter til veinettet
+  connector_speed_kmh: 25
+  # Veiklasser sonene IKKE kobles direkte til
+  no_connect_classes: [motorway, motorway_link, trunk, trunk_link]
+
+external_zones:
+  # Veiklasser som får egen ekstern sone der de krysser grensen for området.
+  classes: [motorway, trunk, primary, secondary]
+  cluster_distance_m: 700  # kryssinger nærmere enn dette (samme vei) slås sammen
+  # Trafikk per retning i morgenrushet (kjt/t), inn og ut. ANTAGELSE frem til steg 3.
+  volume_vph:
+    motorway: 2200
+    trunk: 1000
+    primary: 600
+    secondary: 300
+
+trip_generation:
+  # Bilturer (fører) i rushtimen per bosatt / per sysselsatt.
+  # Første anslag var 0.12 / 0.18 (ca. 1,8 bilførerturer per innbygger per døgn,
+  # ca. 9 % i timen 07–08). Det ga ca. 1,8 ganger for mye trafikk mot
+  # tellingene, så tallene er skalert ned med ca. 0,7. Kalibreringen i steg 3
+  # justerer resten.
+  origins:      {population: 0.085, employment: 0.015}
+  destinations: {population: 0.015, employment: 0.13}
+
+distribution:
+  # f(c) = exp(-beta * c), c = reisetid i minutter (fri flyt)
+  beta_per_min: 0.10
+  furness_iterations: 100
+  furness_tolerance: 0.001
+
+assignment:
+  bpr_alpha: 0.15
+  bpr_beta: 4.0
+  max_iterations: 200
+  relative_gap: 0.0001
+
+loading_colors:
+  # v/c-grenser for fargene på kartet
+  green_max: 0.70
+  yellow_max: 0.90
+
+counts:
+  # trafikkdata.no (Statens vegvesen), GraphQL. MÅLTE data.
+  api_url: https://trafikkdata-api.atlas.vegvesen.no/
+  county_numbers: [32, 3]     # Akershus, Oslo (filtreres så mot bbox)
+  # Typiske hverdager (tirsdag–torsdag) utenom ferier. Uke 40 (høstferie) er utelatt.
+  weeks: [[2026, 37], [2026, 38], [2026, 39], [2026, 41], [2026, 42], [2026, 43],
+          [2026, 45], [2026, 46], [2026, 47], [2026, 48]]
+  weekdays: [2, 3, 4]          # ISO: 2=tirsdag, 3=onsdag, 4=torsdag
+  hour: 7                      # timen 07:00–08:00
+  min_coverage: 95             # % dekningsgrad for at en time skal brukes
+  min_days: 5                  # minst så mange gyldige dager per tellepunkt
+  fallback_years: [2025, 2024] # samme uker tidligere år hvis for få gyldige dager
+  snap_distance_m: 60          # maks avstand fra tellepunkt til lenke
+
+calibration:
+  # Enkel OD-justering mot tellinger (to-veis timetrafikk).
+  iterations: 12
+  damping: 0.6                 # eksponent på korreksjonsfaktoren per iterasjon
+  step_limits: [0.67, 1.5]     # maks endring per OD-celle per iterasjon
+  total_limits: [0.2, 5.0]     # maks samlet endring per OD-celle
+  # Tellepunkter som IKKE brukes i kalibreringen, kun til uavhengig validering.
+  # Tom liste = hvert 4. punkt (sortert etter id) holdes utenfor automatisk.
+  validation_points: []
