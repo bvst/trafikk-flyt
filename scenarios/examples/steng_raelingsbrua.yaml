@@ -1,0 +1,5 @@
+name: Steng Rælingsbrua
+description: Rælingsbrua over Nitelva (Fv 1518) stengt i begge retninger.
+changes:
+  - action: close
+    select: {name_contains: Rælingsbrua}

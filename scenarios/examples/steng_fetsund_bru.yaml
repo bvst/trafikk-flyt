@@ -1,0 +1,5 @@
+name: Steng Fetsund bru
+description: Rv 22 over Glomma ved Fetsund stengt i begge retninger.
+changes:
+  - action: close
+    select: {river_crossing: Glomma, ref: "22"}

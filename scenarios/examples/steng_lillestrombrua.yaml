@@ -1,0 +1,5 @@
+name: Steng Lillestrømbrua
+description: Lillestrømbrua over Nitelva (Rv 159 / Fv 120) stengt i begge retninger, f.eks. ved vedlikehold.
+changes:
+  - action: close
+    select: {name_contains: Lillestrømbrua}

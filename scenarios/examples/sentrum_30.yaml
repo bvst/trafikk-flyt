@@ -1,0 +1,8 @@
+name: 30 kmt i Lillestrøm sentrum
+description: Fartsgrense 30 km/t på alle gater i Lillestrøm sentrum (omtrent mellom jernbanen og Nitelva).
+changes:
+  - action: speed
+    select:
+      area: [59.948, 59.962, 11.035, 11.065]
+      road_class: [primary, secondary, tertiary, unclassified, residential]
+    speed_kmh: 30

@@ -81,3 +81,19 @@ calibration:
   # Tellepunkter som IKKE brukes i kalibreringen, kun til uavhengig validering.
   # Tom liste = hvert 4. punkt (sortert etter id) holdes utenfor automatisk.
   validation_points: []
+
+reporting:
+  # Steder for reisetidstabellen (nærmeste interne sone) og eksterne soner (navn).
+  places:
+    Lillestrøm sentrum: [59.9560, 11.0490]
+    Strømmen: [59.9465, 11.0000]
+    Kjeller: [59.9745, 11.0390]
+    Skedsmokorset: [60.0010, 11.0350]
+    Fetsund: [59.9300, 11.1600]
+    Lørenskog: [59.9270, 10.9560]
+    Fjerdingby: [59.9230, 11.0670]
+  external:
+    E6 nord: "E 6 (N)"
+    E6 mot Oslo: "E 6 (V)"
+    Rv 159 mot Oslo: "159 (V)"
+  top_n: 10

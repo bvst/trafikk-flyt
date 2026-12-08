@@ -1,0 +1,6 @@
+name: Rv 159 halv kapasitet
+description: Rv 159 (Strømsveien) med halv kapasitet hele veien, f.eks. ett felt stengt i hver retning ved arbeid.
+changes:
+  - action: capacity
+    select: {ref: "159", road_class: [motorway, trunk]}
+    factor: 0.5
