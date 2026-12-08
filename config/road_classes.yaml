@@ -1,0 +1,33 @@
+# Standardverdier per veiklasse (OSM highway=*).
+# ALLE tallene i denne fila er ANTAGELSER (faglig skjønn / vanlige verdier i
+# litteraturen), ikke målinger. Juster fritt.
+#
+#   capacity_per_lane : kapasitet per felt per retning (kjt/t)
+#   default_lanes     : felt PER RETNING når OSM mangler lanes-tagg
+#   default_speed     : fartsgrense (km/t) når OSM mangler maxspeed
+#   free_flow_factor  : fri flyt-fart = fartsgrense * faktor (kryss, lys, fotgjengere)
+#   rank              : brukes for å velge "viktigste" klasse når en lenke er
+#                       slått sammen av flere OSM-veier (høyere = viktigere)
+
+road_classes:
+  motorway:        {capacity_per_lane: 1800, default_lanes: 2, default_speed: 100, free_flow_factor: 1.00, rank: 10}
+  motorway_link:   {capacity_per_lane: 1500, default_lanes: 1, default_speed: 60,  free_flow_factor: 0.90, rank: 9}
+  trunk:           {capacity_per_lane: 1600, default_lanes: 2, default_speed: 80,  free_flow_factor: 0.95, rank: 8}
+  trunk_link:      {capacity_per_lane: 1400, default_lanes: 1, default_speed: 50,  free_flow_factor: 0.90, rank: 7}
+  primary:         {capacity_per_lane: 1200, default_lanes: 1, default_speed: 60,  free_flow_factor: 0.85, rank: 6}
+  primary_link:    {capacity_per_lane: 1100, default_lanes: 1, default_speed: 40,  free_flow_factor: 0.85, rank: 5}
+  secondary:       {capacity_per_lane: 1000, default_lanes: 1, default_speed: 50,  free_flow_factor: 0.80, rank: 5}
+  secondary_link:  {capacity_per_lane: 1000, default_lanes: 1, default_speed: 40,  free_flow_factor: 0.80, rank: 4}
+  tertiary:        {capacity_per_lane: 900,  default_lanes: 1, default_speed: 50,  free_flow_factor: 0.80, rank: 4}
+  tertiary_link:   {capacity_per_lane: 900,  default_lanes: 1, default_speed: 40,  free_flow_factor: 0.80, rank: 3}
+  unclassified:    {capacity_per_lane: 700,  default_lanes: 1, default_speed: 50,  free_flow_factor: 0.75, rank: 2}
+  residential:     {capacity_per_lane: 600,  default_lanes: 1, default_speed: 30,  free_flow_factor: 0.75, rank: 1}
+  living_street:   {capacity_per_lane: 300,  default_lanes: 1, default_speed: 15,  free_flow_factor: 0.70, rank: 0}
+  service:         {capacity_per_lane: 300,  default_lanes: 1, default_speed: 20,  free_flow_factor: 0.70, rank: 0}
+  road:            {capacity_per_lane: 600,  default_lanes: 1, default_speed: 40,  free_flow_factor: 0.75, rank: 1}
+
+# Brukes for veiklasser som ikke står over.
+fallback_class: unclassified
+
+# Rundkjøringer (junction=roundabout) får redusert kapasitet per felt.
+roundabout_capacity_factor: 0.8

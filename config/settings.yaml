@@ -1,0 +1,31 @@
+# Generelle innstillinger for modellområdet.
+# Alle tall her er ANTAGELSER/valg, ikke målinger.
+
+study_area:
+  name: lillestrom
+  # Bounding box (WGS84). Utvidet litt fra 59.92–60.00 / 10.95–11.15 slik at
+  # Skedsmokorset (E6/Rv 22-krysset ved ca. 60.00 N) og Fetsund-brua (ca. 11.17 Ø)
+  # kommer med.
+  south: 59.920
+  north: 60.012
+  west: 10.930
+  east: 11.185
+
+osm:
+  network_type: drive
+  # Kilder for rå OSM-data (Overpass brukes ikke).
+  sources:
+    bbbike:
+      url: https://download.bbbike.org/osm/bbbike/Oslo/Oslo.osm.pbf
+      east: 11.10   # østgrensen for BBBike-utdraget (fra Oslo.poly)
+    osm_api:
+      url: https://api.openstreetmap.org/api/0.6
+      tiles: [2, 2]   # rutenett for området øst for BBBike-utdraget
+      pause_s: 10   # pause mellom fliser (API-et har båndbreddegrense)
+  # Ekstra OSM-tagger som tas med i tillegg til OSMnx' standard.
+  extra_way_tags: ["lanes:forward", "lanes:backward", "maxspeed:forward", "maxspeed:backward"]
+  # Elver som regnes som hovedbarrierer. Bruer over disse markeres som kryssinger.
+  rivers: ["Nitelva", "Glomma", "Leira"]
+
+cache_dir: cache
+output_dir: output
