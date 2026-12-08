@@ -166,7 +166,7 @@ def calibrate() -> dict:
         mean_log = np.divide((pg * logr).sum(axis=0), n_pass, out=np.zeros(od.shape), where=n_pass > 0)
         f = np.clip(np.exp(p["damping"] * mean_log), lo, hi)
         od = np.clip(od * f, od0 * tlo, od0 * thi)
-        res = assign(net, od, warm_start=res.volume)
+        res = assign(net, od)  # ikke varmstart: ny OD gjør gamle volumer ugyldige
         g = geh(np.array([res.volume[idx].sum() for idx in calib.link_idx]), target)
         history.append({"iterasjon": it + 1, "median_GEH_kalibrering": round(float(np.median(g)), 2),
                         "turer": round(float(od.sum()))})

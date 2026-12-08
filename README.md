@@ -1,116 +1,197 @@
 # trafikk-flyt – trafikkmodell for Lillestrøm
 
-Statisk trafikkmodell (brukerlikevekt / Frank-Wolfe, BPR-funksjon) for Lillestrøm
-sentrum og omland: Strømmen, Kjeller, Skedsmokorset, Fetsund og E6-koblingen.
-Målet er å se hvordan trafikken flyter i dag, og hva som skjer når en vei eller
-bru stenges.
+Statisk trafikkmodell for morgenrushet (07–08) i Lillestrøm sentrum og omland:
+Strømmen, Kjeller, Skedsmokorset, Fetsund, Lørenskog og koblingen til E6.
+Modellen viser hvordan trafikken fordeler seg på dagens veinett, og hva som
+skjer når en vei eller bru stenges, får lavere kapasitet eller ny fartsgrense.
+
+**Metode i én setning:** soner fra SSBs 250 m-rutenett → turer fra bosatte og
+sysselsatte → gravitasjonsmodell → brukerlikevekt (Frank-Wolfe, BPR) →
+OD-matrisen justeres mot 35 tellepunkter fra trafikkdata.no.
 
 ## Status
 
 | Steg | Innhold | Status |
 |---|---|---|
-| 1 | Last ned veinettet og vis det på kart | **ferdig** |
-| 2 | Soner, OD-matrise (gravitasjonsmodell), trafikkfordeling | ikke startet |
-| 3 | Tellinger fra trafikkdata.no, GEH/avvik | ikke startet |
-| 4 | Scenarioer og differansekart | ikke startet |
-| 5 | Webapp med klikk-for-å-stenge | ikke startet |
+| 1 | Veinett fra OSM, vist på kart | ferdig |
+| 2 | Soner, OD-matrise (gravitasjonsmodell), trafikkfordeling, belastningskart | ferdig |
+| 3 | Tellinger fra trafikkdata.no, GEH og avvik, OD-kalibrering | ferdig |
+| 4 | Scenarioer, differansekart, topp 10, reisetider | ferdig |
+| 5 | Webapp (FastAPI + Leaflet) med trykk-for-å-stenge | ferdig |
+| – | NVDB-fartsgrenser (valgfritt) | ikke gjort |
 
-## Oppsett
+## Oppsett og kjøring
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python -m data.osm_network      # laster ned og bearbeider veinettet (caches)
-python -m app.network_map       # lager output/step1_network.html
+python run_all.py          # alle stegene, ca. 2–3 min (data caches i cache/)
+python -m app.server       # webappen på http://localhost:8000
+python -m pytest -q        # enhetstester
+node tests/solver_check.js # JS-løseren mot Python-resultatet
 ```
 
-Åpne `output/step1_network.html` i en nettleser. Hold musa over en vei for å se
-fartsgrense, felt, kapasitet og hvor verdiene kommer fra.
+Hvert steg kan også kjøres for seg:
 
-Bruk `python -m data.osm_network --force` for å hente alt på nytt.
+| Kommando | Gjør | Resultat |
+|---|---|---|
+| `python -m data.osm_network` | henter og bearbeider veinettet | `cache/network/links.gpkg` |
+| `python -m app.network_map` | kart over veinettet | `output/step1_network.html` |
+| `python -m data.ssb_grid` | bosatte og sysselsatte per 250 m-rute | `cache/ssb/grid250_area.gpkg` |
+| `python -m model.run_base` | soner, gravitasjonsmodell, fordeling (ukalibrert) | `output/base_uncalibrated/` |
+| `python -m data.trafikkdata` | tellinger 07–08 og ÅDT | `cache/trafikkdata/` |
+| `python -m model.calibration` | kalibrering og GEH | `output/base/` |
+| `python -m app.maps` | kart med belastning og tellepunkter | `output/step2_3_loading.html` |
+| `python -m scenarios.run --all` | eksempelscenarioene | `output/scenarios/<navn>/` |
+| `python -m scenarios.run min.yaml` | ett scenario | samme |
+| `python -m app.export_web` | data til webappen | `output/webapp/` |
+
+## Webappen
+
+`python -m app.server` åpner kartet på http://localhost:8000.
+
+- Trykk på en vei, og velg **Steng**, **Halv kapasitet** eller **30 km/t**.
+  Endringen gjelder begge retninger. Har veien adskilte kjørebaner, endres
+  begge kjørebanene.
+- Eller velg et ferdig scenario i nedtrekkslisten.
+- **Kjør modellen** viser differansekartet (rødlilla = mer trafikk, blå =
+  mindre), endringen i kjøretimer, de 10 lenkene med størst økning og
+  reisetiden mellom utvalgte steder.
+- Visningene **I dag** og **Scenario** farger veiene etter belastning:
+  grønn v/c ≤ 0,7, gul 0,7–0,9, rød > 0,9.
+- I visningen **I dag** er tellepunktene sirkler, farget etter GEH.
+
+Appen regner med Python-modellen via serveren når den finnes. Ellers regner den
+selv i nettleseren med `app/web/solver.js`, som er samme algoritme skrevet i
+JavaScript. Derfor virker den også som en statisk side, for eksempel på mobil.
+De to løserne gir nesten like svar: korrelasjon 0,9999 og 0,6 % avvik.
 
 ## Struktur
 
 ```
 config/
-  settings.yaml       modellområde (bbox), datakilder, elver
-  road_classes.yaml   kapasitet, standard felt/fart per veiklasse  <- juster her
-data/
-  config.py           innlesing av config, cache-stier
-  osm_source.py       nedlasting av rå OSM-data og filtrering til kjørbart veinett
-  osm_network.py      graf -> lenker med felt, fart, kapasitet, fri-flyt-tid
-model/                (steg 2) trafikkfordeling
-scenarios/            (steg 4) scenarioer
-app/
-  network_map.py      steg 1-kart (folium)
-cache/                nedlastede data (ikke i git)
-output/               kart og resultater (ikke i git)
+  settings.yaml        modellområde (bbox), OSM-kilder, elver
+  road_classes.yaml    kapasitet, standard felt og fart per veiklasse   <- antagelser
+  model.yaml           soner, turrater, gravitasjon, BPR, tellinger, kalibrering <- antagelser
+data/                  nedlasting og bearbeiding (OSM, SSB, trafikkdata.no)
+model/                 soner, nettverk, etterspørsel, Frank-Wolfe, kalibrering
+scenarios/             scenario-format, kjøring, examples/*.yaml
+app/                   kart (folium), webapp (web/), FastAPI-server, eksport
+tests/                 enhetstester + sjekk av JS-løseren
+cache/  output/        nedlastede data og resultater (ikke i git)
 ```
 
-## Datakilder
+## Data og kilder
 
-### Veinett: OpenStreetMap
-
-Overpass-API-et (som OSMnx vanligvis bruker) brukes **ikke**. Hovedserveren
-(overpass-api.de) svarte ikke fra miljøet modellen ble bygget i, og vi vil ikke
-bruke speilservere hos ukjente eller uønskede operatører. I stedet:
-
-1. **BBBike-utdrag for Oslo** (`download.bbbike.org`, Tyskland): en ferdig
-   `.osm.pbf`-fil, ca. 45 MB, som dekker lon 10.40–11.10 / lat 59.75–60.04.
-2. **Det offisielle OSM-API-et** (`api.openstreetmap.org`, OSM Foundation) for
-   stripen øst for lon 11.10 (Fetsund). Hentes i 4 små fliser, med pause
-   mellom kallene og ny forsøk ved HTTP 429.
-
-`data/osm_source.py` filtrerer begge kildene med **det samme filteret som OSMnx
-bruker for `network_type="drive"`**, slår dem sammen og skriver én OSM-fil som
-OSMnx leser med `graph_from_xml`. Deretter kuttes nettet mot bbox, kun den
-største sammenhengende komponenten beholdes, og grafen forenkles. Dette er
-samme behandling som `graph_from_bbox` gjør.
-
-Kildene kan byttes i `config/settings.yaml` (`osm.sources`).
-
-Modellområdet er lat 59.920–60.012, lon 10.930–11.185. Det er litt større enn
-59.92–60.00 / 10.95–11.15, slik at Skedsmokorset og Fetsund-brua kommer med.
-
-### Elver og bruer
-
-Nitelva, Glomma og Leira hentes fra de samme OSM-filene. Nitelva ligger i OSM
-som en waterway-relasjon ("Hakadalselva/Nitelva"), så relasjonsmedlemmene tas
-med. En lenke regnes som elvekryssing når den krysser elvas senterlinje og ikke
-er en tunnel. Kartet viser et punkt der veien krysser elva.
-
-## Antagelser vs. målinger (steg 1)
-
-| Størrelse | Kilde | Type |
+| Data | Kilde | Type |
 |---|---|---|
-| Veigeometri, veiklasse (`highway`), enveiskjøring, navn, vegnummer | OSM | data (kartlagt, ikke målt) |
-| Fartsgrense | OSM `maxspeed` der den finnes (`speed_src = osm`), ellers standard per klasse (`default`) | data / **antagelse** |
-| Antall felt per retning | OSM `lanes:forward/backward` eller `lanes` (toveis: delt på 2) der den finnes, ellers standard per klasse | data / **antagelse** |
-| Kapasitet per felt | `config/road_classes.yaml` (f.eks. 1800 motorvei, 900 tertiærvei) | **antagelse** |
-| Fri-flyt-fart = fartsgrense × faktor (0.70–1.00 per klasse) | `config/road_classes.yaml` | **antagelse** |
-| Rundkjøringer: kapasitet × 0.8 | `config/road_classes.yaml` | **antagelse** |
-| Elvekryssing | geometrisk snitt veilenke × elvelinje | utledet |
+| Veinett: geometri, veiklasse, enveiskjøring, navn, vegnummer | OpenStreetMap via BBBike-utdrag for Oslo (Tyskland) + OSM-API-et for stripen øst for lon 11,10 | kartlagt |
+| Fartsgrense, antall felt | OSM der taggen finnes, ellers standard per klasse | kartlagt / **antatt** |
+| Bosatte per 250 m-rute (2021, foreløpige tall) | SSB, rutenettstatistikk | **målt** (register) |
+| Sysselsatte per 250 m-rute, etter arbeidssted (2022) | SSB, virksomhetsstatistikk på rutenett | **målt** (register) |
+| Timetrafikk 07–08 og ÅDT, 35 tellepunkter | Statens vegvesen, trafikkdata.no (GraphQL) | **målt** |
 
-Andel lenker der felt/fart kommer fra OSM (resten er standardverdier):
+**OSM uten Overpass.** Overpass-hovedserveren svarte ikke fra miljøet modellen
+ble bygget i, og speilservere hos uønskede operatører brukes ikke. Derfor brukes
+BBBike-utdraget og OSM-API-et i stedet. Begge filtreres med samme filter som
+OSMnx bruker for `network_type="drive"` (`data/osm_source.py`). Kildene kan
+byttes i `config/settings.yaml`.
 
-| Klasse | felt fra OSM | fart fra OSM |
+**Modellområdet** er lat 59,920–60,012 og lon 10,930–11,185. Det er litt større
+enn 59,92–60,00 / 10,95–11,15, slik at Skedsmokorset og Fetsund-brua kommer med.
+
+**Tellinger.** Timen 07–08, median av opptil 30 typiske hverdager (tirsdag–torsdag)
+i ukene 37–39, 41–43 og 45–48 i 2026. Uke 40 (høstferie) er ikke med. Bare timer
+med minst 95 % dekningsgrad brukes. Vi sammenligner trafikken i begge retninger
+samlet. Ramper ("Avrampe"/"Pårampe") kobles til riktig rampe ut fra navnet.
+
+## Antagelser (det som ikke er målt)
+
+Alle disse ligger i `config/` og kan justeres.
+
+| Antagelse | Verdi | Fil |
 |---|---|---|
-| motorway | 100 % | 100 % |
-| trunk | 66 % | 100 % |
-| primary | 34 % | 100 % |
-| secondary | 25 % | 100 % |
-| tertiary | 8 % | 69 % |
-| residential | 1 % | 22 % |
+| Kapasitet per felt | 1800 motorvei, 1600 trunk, 1200 primær, 1000 sekundær, 900 tertiær, 600 boligvei (kjt/t) | `road_classes.yaml` |
+| Fri-flyt-fart | fartsgrense × 0,70–1,00 per klasse | `road_classes.yaml` |
+| Rundkjøring | kapasitet × 0,8 | `road_classes.yaml` |
+| Felt når OSM mangler | 2 per retning på motorvei/trunk, ellers 1 | `road_classes.yaml` |
+| Soner | 1 km-ruter, delt i 500 m der bosatte + sysselsatte > 2500; 216 interne soner | `model.yaml` |
+| Eksterne soner | 22 der motorvei–sekundærvei krysser grensen | `model.yaml` |
+| Turrater 07–08 (bilfører) | 0,085 per bosatt + 0,015 per sysselsatt (fra); 0,015 per bosatt + 0,13 per sysselsatt (til) | `model.yaml` |
+| Trafikk ved grensen (før kalibrering) | 2200 motorvei, 1000 trunk, 600 primær, 300 sekundær (kjt/t per retning) | `model.yaml` |
+| Gravitasjonsmodell | f(c) = exp(−0,10 · minutter); turer innad i en sone tas ikke med | `model.yaml` |
+| BPR | t = t0 · (1 + 0,15 · (v/c)^4) | `model.yaml` |
+| Etterspørsel i scenarioer | fast: ny rute, men ikke nytt mål, reisemiddel eller tidspunkt | – |
 
-Altså er fartsgrensene på hovedveinettet godt dekket. Antall felt er bare godt
-dekket på motorvei/trunk. NVDB kan forbedre dette senere (valgfritt punkt 5).
+Første anslag for turratene (0,12 / 0,18) ga ca. 1,8 ganger for mye trafikk mot
+tellingene, så de er skalert ned. Kalibreringen justerer resten.
 
-Når en lenke er slått sammen av flere OSM-veier, gjelder dette:
-- veiklasse = den viktigste klassen
-- felt = det laveste tallet (flaskehals)
-- fart = snittet
+## Kalibrering og validering (steg 3)
+
+OD-celler hvis rute passerer tellepunkter skaleres med det geometriske snittet
+av telling/modell, dempet, i 12 runder med ny trafikkfordeling hver gang. Hvert
+fjerde tellepunkt (8 av 35) brukes ikke i kalibreringen, bare til validering.
+
+| | Punkter | Median GEH | GEH < 5 | Snitt abs. avvik | R² |
+|---|---|---|---|---|---|
+| Før, kalibreringspunkter | 27 | 13,2 | 26 % | 52 % | 0,81 |
+| Før, valideringspunkter | 8 | 14,5 | 0 % | 63 % | 0,71 |
+| Etter, kalibreringspunkter | 27 | 1,4 | 85 % | 5 % | 0,98 |
+| **Etter, valideringspunkter** | 8 | 11,7 | 25 % | 42 % | 0,92 |
+
+Valideringstallene er de ærlige: modellen treffer godt på punktene den er
+justert mot, men dårligere på punkter den ikke har sett. Valideringspunktene er
+for det meste ramper og E6, som er vanskeligst. Tabell per punkt:
+`output/base/counts_comparison.csv`. Den vises også i webappen.
+
+## Scenarioer (steg 4)
+
+Et scenario er en YAML-fil med en liste over endringer:
+
+```yaml
+name: Steng Lillestrømbrua
+description: Lillestrømbrua over Nitelva stengt i begge retninger.
+changes:
+  - action: close                    # close | capacity | speed
+    select: {name_contains: Lillestrømbrua}
+  - action: capacity
+    links: [126, 3215]               # eller lenke-id-er direkte
+    factor: 0.5
+  - action: speed
+    select: {area: [59.948, 59.962, 11.035, 11.065], road_class: [secondary, tertiary]}
+    speed_kmh: 30
+```
+
+`select` kan bruke `name_contains`, `ref`, `river_crossing`, `road_class` og `area`.
+Lenke-id-er står i popupen i webappen og i kartene.
+
+Resultater for eksempelscenarioene (endring i kjøretimer i veinettet, 07–08):
+
+| Scenario | Kjøretimer | Merknad |
+|---|---|---|
+| Steng Lillestrømbrua | +112 t (+3,1 %) | Trafikken flytter til Rælingsbrua og Brogata (v/c opptil 1,6); Fetsund ↔ Fjerdingby +3,4 min |
+| 30 km/t i Lillestrøm sentrum | +63 t (+1,8 %) | Mer trafikk på Rv 22 Fetveien rundt sentrum |
+| Rv 159 halv kapasitet | +36 t (+1,0 %) | |
+| Steng Rælingsbrua | +6 t (+0,2 %) | Trafikken flytter til Lillestrømbrua |
+| Steng Fetsund bru | **ikke meningsfullt** | 1565 turer/t kommer ikke frem, fordi omkjøringen (via Sørumsand) ligger utenfor modellområdet |
+
+## Begrensninger
+
+- **Statisk modell for én time.** Kø som bygger seg opp og forplanter seg bakover
+  modelleres ikke; v/c > 1 betyr «mer enn kapasitet», ikke en kølengde.
+- **Ingen kryssmodell.** Svingebevegelser, lyskryss og vikeplikt er ikke med.
+  Kapasiteten ligger på strekningene.
+- **Fast etterspørsel.** Ved stengninger antar modellen at alle fortsatt kjører
+  samme tur. I virkeligheten reiser noen annerledes eller lar være, så
+  forsinkelsen er trolig et øvre anslag.
+- **Grensen for modellområdet.** Trafikk på mindre veier over grensen er ikke
+  med. Omkjøringer utenfor området finnes ikke (se Fetsund bru).
+- **Kalibrering mot 35 punkter** kan gi en OD-matrise som passer tellingene uten
+  å være riktig andre steder. Se valideringstallene.
+- **Lenker uten tellinger** (særlig lokalveier) er mindre sikre.
 
 ## Lisens for data
 
-Veidata © OpenStreetMap-bidragsytere, lisensiert under ODbL.
+Veidata © OpenStreetMap-bidragsytere (ODbL). Rutenettstatistikk © SSB.
+Trafikkdata © Statens vegvesen (NLOD).

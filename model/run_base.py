@@ -1,7 +1,7 @@
 """Steg 2: soner -> OD-matrise -> trafikkfordeling for dagens situasjon.
 
 Kjør:  python -m model.run_base
-Resultater i output/base/:
+Resultater i output/base_uncalibrated/ (steg 3 lager den kalibrerte versjonen i output/base/):
   zones.gpkg        soner med bosatte, sysselsatte, turer
   od.csv            OD-matrise (kjt/t), lang form
   links.gpkg        lenker med volum, v/c og reisetid
@@ -76,7 +76,7 @@ def run_base() -> dict:
     od = gravity(o, d, skim)
     res = assign(net, od)
 
-    outdir = config.output_dir() / "base"
+    outdir = config.output_dir() / "base_uncalibrated"
     outdir.mkdir(exist_ok=True)
     zones = zones.assign(origins=od.sum(axis=1).round(1), destinations=od.sum(axis=0).round(1))
     zones.to_file(outdir / "zones.gpkg", driver="GPKG")

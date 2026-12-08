@@ -124,6 +124,8 @@ def path_groups(net: Network, cost: np.ndarray, link_group: dict[int, int], n_gr
 
 
 def assign(net: Network, od: np.ndarray, warm_start: np.ndarray | None = None) -> AssignmentResult:
+    """warm_start: lenkevolumer fra en tidligere løsning med SAMME OD-matrise og samme
+    lenker. Med endret OD er de ugyldige (ikke en mulig strøm), og svaret blir feil."""
     p = config.model_params()["assignment"]
     al, be = p["bpr_alpha"], p["bpr_beta"]
     loader = _Loader(net, od)

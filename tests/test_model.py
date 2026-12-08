@@ -1,0 +1,75 @@
+"""Enhetstester for kjernen i modellen.  Kjør:  python -m pytest -q"""
+import numpy as np
+import pytest
+
+from model.assignment import assign, bpr
+from model.calibration import geh
+from model.demand import gravity
+from model.network import Network
+
+
+def two_route_net(t0=(10.0, 15.0), cap=(1000.0, 1500.0)) -> Network:
+    """To parallelle ruter fra node 0 til node 1. Sone 1 -> sone 2."""
+    # veilenker: 0->1 (rute A), 0->1 (rute B); koblinger: 2->0, 0->3, 4->1, 1->5
+    a = np.array([0, 0, 2, 0, 4, 1]); b = np.array([1, 1, 0, 3, 1, 5])
+    return Network(
+        n_nodes=6, a=a, b=b,
+        t0=np.array([t0[0], t0[1], 0.01, 0.01, 0.01, 0.01]),
+        cap=np.array([cap[0], cap[1], np.inf, np.inf, np.inf, np.inf]),
+        length_m=np.ones(6), link_id=np.array([0, 1, -1, -1, -1, -1]),
+        is_connector=np.array([False, False, True, True, True, True]),
+        origin_node={1: 2, 2: 4}, dest_node={1: 3, 2: 5}, node_ids=np.array([0, 1]), zone_ids=[1, 2])
+
+
+def test_bpr():
+    assert bpr(10.0, 1000.0, 1000.0, 0.15, 4) == pytest.approx(11.5)
+    assert bpr(10.0, 0.0, 1000.0, 0.15, 4) == pytest.approx(10.0)
+
+
+def test_user_equilibrium_equal_times():
+    net = two_route_net()
+    od = np.array([[0.0, 3000.0], [0.0, 0.0]])
+    res = assign(net, od)
+    va, vb = res.volume[:2]
+    assert va + vb == pytest.approx(3000.0, rel=1e-6)
+    ta, tb = res.time[:2]
+    assert ta == pytest.approx(tb, rel=2e-3)  # Wardrop: brukte ruter har lik reisetid
+
+
+def test_all_on_fast_route_when_uncongested():
+    net = two_route_net()
+    res = assign(net, np.array([[0.0, 100.0], [0.0, 0.0]]))
+    assert res.volume[0] == pytest.approx(100.0)
+    assert res.volume[1] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_geh():
+    assert geh(100, 100) == pytest.approx(0.0)
+    assert geh(150, 100) == pytest.approx(np.sqrt(20))
+
+
+def test_gravity_row_and_column_sums():
+    rng = np.random.default_rng(1)
+    cost = rng.uniform(2, 20, (6, 6))
+    o = rng.uniform(50, 200, 6)
+    d = o[::-1].copy() * o.sum() / o[::-1].sum()
+    t = gravity(o, d, cost)
+    assert np.allclose(t.sum(axis=1), o, rtol=1e-2)
+    assert np.allclose(t.sum(axis=0), d, rtol=1e-2)
+    assert np.all(np.diag(t) == 0)
+
+
+def test_closing_a_route_moves_all_traffic():
+    from scenarios.scenario import Change, Scenario, apply
+    import geopandas as gpd
+    from shapely.geometry import LineString
+    net = two_route_net()
+    links = gpd.GeoDataFrame({"link_id": [0, 1], "u": [0, 0], "v": [1, 1], "name": ["A", "B"], "ref": [None, None],
+                              "river_crossing": [None, None], "road_class": ["primary"] * 2,
+                              "free_flow_kmh": [50.0, 50.0], "speed_kmh": [50.0, 50.0]},
+                             geometry=[LineString([(0, 0), (1, 0)]), LineString([(0, 0), (1, 1)])], crs="EPSG:4326")
+    scen = Scenario("test", changes=[Change(action="close", select={"name_contains": "A"}, both_directions=False)])
+    net2, touched = apply(net, links, scen)
+    assert touched["close"] == [0]
+    res = assign(net2, np.array([[0.0, 500.0], [0.0, 0.0]]))
+    assert res.volume[net2.link_id == 1][0] == pytest.approx(500.0)
