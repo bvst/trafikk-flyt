@@ -49,9 +49,38 @@ def _dedupe_directions(links: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     return links.loc[~key.duplicated()]
 
 
-def make_map(links: gpd.GeoDataFrame, rivers: gpd.GeoDataFrame | None = None) -> folium.Map:
+# Stedsnavn for orientering (brukes særlig når bakgrunnskartet er slått av).
+PLACES = {
+    "Lillestrøm": (59.9560, 11.0490), "Strømmen": (59.9465, 11.0000), "Kjeller": (59.9745, 11.0390),
+    "Skedsmokorset": (60.0010, 11.0350), "Fetsund": (59.9300, 11.1600), "Lørenskog": (59.9270, 10.9560),
+    "Fjerdingby": (59.9230, 11.0670), "Leirsund": (59.9890, 11.1010), "Øyeren": (59.9300, 11.1050),
+}
+
+
+def make_map(links: gpd.GeoDataFrame, rivers: gpd.GeoDataFrame | None = None,
+             basemap: bool = True) -> folium.Map:
+    """basemap=False: uten kartfliser (for sider som ikke kan hente bilder utenfra)."""
     w, s, e, n = config.bbox()
-    m = folium.Map(location=[(s + n) / 2, (w + e) / 2], zoom_start=12, tiles="OpenStreetMap", control_scale=True)
+    m = folium.Map(location=[(s + n) / 2, (w + e) / 2], zoom_start=12,
+                   tiles="OpenStreetMap" if basemap else None, control_scale=True)
+    m.get_root().header.add_child(folium.Element(
+        "<title>Veinett Lillestrøm</title>"
+        '<meta name="claude:search" content="Interaktivt kart over veinettet rundt Lillestrøm, farget etter '
+        'veiklasse fra motorvei til boligvei. Trykk på en vei for å se fartsgrense, felt og kapasitet. '
+        'Bruer over elvene er markert med punkter. Et trafikkmodell-kart.">'
+        # Mobil: mindre tegnforklaring og lagvelger
+        "<style>@media(max-width:600px){ #legend{font-size:10px!important;padding:5px 7px!important;bottom:8px!important}"
+        "#legend span{width:14px!important}.leaflet-control-layers{font-size:11px}"
+        ".leaflet-popup-content{font-size:12px;margin:8px}}</style>"))
+    if not basemap:
+        m.get_root().header.add_child(folium.Element(
+            "<style>.leaflet-container{background:#f4f1ea}</style>"))
+    for name, (lat, lon) in PLACES.items():
+        folium.Marker([lat, lon], icon=folium.DivIcon(
+            icon_size=(0, 0), icon_anchor=(0, 0),
+            html=f'<div style="transform:translate(-50%,-50%);white-space:nowrap;font:600 13px sans-serif;'
+                 f'color:#222;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none">{name}</div>',
+        )).add_to(m)
     folium.Rectangle([[s, w], [n, e]], color="#444", weight=1, fill=False, dash_array="6",
                      tooltip="Modellområde (bbox)").add_to(m)
 
@@ -86,6 +115,7 @@ def make_map(links: gpd.GeoDataFrame, rivers: gpd.GeoDataFrame | None = None) ->
             },
             highlight_function=lambda f: {"weight": 8, "color": "#000"},
             tooltip=folium.GeoJsonTooltip(TOOLTIP_FIELDS, aliases=TOOLTIP_ALIASES, sticky=True),
+            popup=folium.GeoJsonPopup(TOOLTIP_FIELDS, aliases=TOOLTIP_ALIASES),  # trykk på mobil
         ).add_to(m)
 
     # Bruer: markér selve krysningspunktet (lenkene kan være lange etter forenkling).
@@ -101,7 +131,8 @@ def make_map(links: gpd.GeoDataFrame, rivers: gpd.GeoDataFrame | None = None) ->
             label = f"{r.name or r.ref or 'Uten navn'} over {r.river_crossing}" + (
                 f" (vegnr {r.ref})" if r.ref else "") + f" – {r.capacity_vph} kjt/t per retning"
             folium.CircleMarker([pt.y, pt.x], radius=7, color="#000", weight=1.5, fill=True,
-                                fill_color="#00e5ff", fill_opacity=0.9, tooltip=label).add_to(fg)
+                                fill_color="#00e5ff", fill_opacity=0.9, tooltip=label,
+                                popup=label).add_to(fg)
         fg.add_to(m)
 
     legend = "".join(
@@ -116,12 +147,13 @@ def make_map(links: gpd.GeoDataFrame, rivers: gpd.GeoDataFrame | None = None) ->
     m.get_root().header.add_child(folium.Element(
         "<style>.leaflet-tile-pane{filter:grayscale(1) contrast(.8) brightness(1.1)}</style>"))
     m.get_root().html.add_child(folium.Element(
-        '<div style="position:fixed;bottom:24px;left:12px;z-index:9999;background:white;padding:8px 10px;'
+        '<div id="legend" style="position:fixed;bottom:24px;left:12px;z-index:9999;background:white;padding:8px 10px;'
         'border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font:12px sans-serif">'
         f'<b>Veinett Lillestrøm – veiklasse</b>{legend}'
         '<div style="color:#666;margin-top:4px">Kilde: © OpenStreetMap-bidragsytere (ODbL)</div></div>'
     ))
-    folium.LayerControl(collapsed=False).add_to(m)
+    folium.LayerControl(collapsed=True).add_to(m)
+    m.fit_bounds([[s, w], [n, e]])
     return m
 
 
@@ -132,6 +164,9 @@ def main() -> None:
     out = config.output_dir() / "step1_network.html"
     make_map(links, rivers).save(out)
     print(f"Kart lagret: {out}")
+    out2 = config.output_dir() / "step1_network_nobasemap.html"
+    make_map(links, rivers, basemap=False).save(out2)
+    print(f"Kart uten bakgrunnskart lagret: {out2}")
 
 
 if __name__ == "__main__":
