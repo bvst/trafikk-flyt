@@ -12,3 +12,4 @@ openpyxl
 scipy
 fastapi
 uvicorn
+pytest
