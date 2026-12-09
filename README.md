@@ -18,6 +18,7 @@ OD-matrisen justeres mot 35 tellepunkter fra trafikkdata.no.
 | 3 | Tellinger fra trafikkdata.no, GEH og avvik, OD-kalibrering | ferdig |
 | 4 | Scenarioer, differansekart, topp 10, reisetider | ferdig |
 | 5 | Webapp (FastAPI + Leaflet) med trykk-for-å-stenge | ferdig |
+| 6 | Kjente planer som scenarioer + automatisk tiltakssøk | ferdig |
 | – | NVDB-fartsgrenser (valgfritt) | ikke gjort |
 
 ## Oppsett og kjøring
@@ -45,6 +46,7 @@ Hvert steg kan også kjøres for seg:
 | `python -m app.maps` | kart med belastning og tellepunkter | `output/step2_3_loading.html` |
 | `python -m scenarios.run --all` | eksempelscenarioene | `output/scenarios/<navn>/` |
 | `python -m scenarios.run min.yaml` | ett scenario | samme |
+| `python -m scenarios.tiltak` | tester +50 % kapasitet på de 20 største flaskehalsene og rangerer | `output/tiltak/rangering.csv`, `scenarios/tiltak/` |
 | `python -m app.export_web` | data til webappen | `output/webapp/` |
 
 ## Webappen
@@ -163,7 +165,15 @@ changes:
     speed_kmh: 30
 ```
 
-`select` kan bruke `name_contains`, `ref`, `river_crossing`, `road_class` og `area`.
+`select` kan bruke `name_contains`, `ref`, `river_crossing`, `road_class`, `area`,
+`lanes` (antall felt) og `direction` (`east`/`west`/`north`/`south`). Med `direction` og
+`both_directions: false` stenges bare én kjøreretning, for eksempel for envei:
+
+```yaml
+  - action: close
+    select: {name_contains: Sørumsgata, direction: west}   # stenger retning vestover
+    both_directions: false
+```
 Lenke-id-er står i popupen i webappen og i kartene.
 
 Resultater for eksempelscenarioene (endring i kjøretimer i veinettet, 07–08):
@@ -175,6 +185,51 @@ Resultater for eksempelscenarioene (endring i kjøretimer i veinettet, 07–08):
 | Rv 159 halv kapasitet | +36 t (+1,0 %) | |
 | Steng Rælingsbrua | +6 t (+0,2 %) | Trafikken flytter til Lillestrømbrua |
 | Steng Fetsund bru | **ikke meningsfullt** | 1565 turer/t kommer ikke frem, fordi omkjøringen (via Sørumsand) ligger utenfor modellområdet |
+
+## Planer og tiltak (steg 6)
+
+### Kjente planer, lagt inn som scenarioer (`scenarios/examples/plan_*.yaml`)
+
+| Scenario | Kilde | Status | Kjøretimer 07–08 |
+|---|---|---|---|
+| Ny Glomma-bru Fetsund, to felt i hver retning, Gardervegen–Kringenkrysset (3,1 km, ny bru rett sør for dagens) | [Statens vegvesen: Rv. 22 Glommakryssing](https://www.vegvesen.no/vegprosjekter/riksveg/rv22glommakryssing/) | Reguleringsplan sendt kommunen juni 2026, vedtak trolig 2027, byggestart tidligst des. 2029, åpning vinter 2034, 5,1 mrd. kr, bompenger | −0,6 t |
+| Sørumsgata enveiskjørt østover (retning mot sentrum stengt) | Antatt: ingen kilde funnet. Kommunen vil gjøre «mange gater enveiskjørt» ([RB 11.04.2026](https://www.rb.no/vil-endre-kjoremonsteret-rundt-en-av-lillestroms-mest-trafikkerte-gater/s/5-43-2719620)); ett felt i Sørumsgata stenges i 2027 for nye vannledninger ([RB 18.11.2026](https://www.rb.no/stenger-ett-felt-i-lillestrom-slik-skal-de-handtere-trafikken/s/80-43-112591)) | Uavklart | +1,8 t |
+| Sørumsgata enveiskjørt vestover (retning mot Fetveien stengt) | Som over | Uavklart | +2,3 t |
+| Brogata og Jonas Lies gate bilfrie | [Byutviklingsplan for Lillestrøm by (2017)](https://cms12.regjeringen.no/contentassets/62e1339af1864218bc6b6719680579de/2017-28-lillestrom-byutviklingsplan-for-lillestrom-by.pdf) | Forslag | +18,3 t |
+
+**Fetsund-brua.** Morgenrushet viser lite kø på selve brua: modellen har v/c ≈ 0,5
+(ca. 790 kjt/t per retning, tellingene ved Kringen og Circle K stemmer). Ny firefelts bru
+gir derfor bare 0,6 sparte kjøretimer. Selv om dagens bru i virkeligheten har bare
+halvparten av antatt kapasitet (kryssene ved brua begrenser), blir gevinsten under
+3 kjøretimer. Køen i Fetsund sitter trolig i kryssene og i ettermiddagsrushet østover,
+som modellen ikke dekker. Kringen ligger dessuten bare 0,5 km fra modellgrensen.
+
+**Sørumsgata.** Gaten har lite trafikk i modellen (50–130 kjt/t per retning). Det er trolig
+for lavt, siden det ikke finnes tellepunkt der. Ved envei østover flytter trafikken til
+Nesgata og Leiv Eirikssons gate; ved envei vestover flytter den til Solheimsgata og
+Storgata (Fv 120, som allerede er nær kapasitet).
+
+### Automatisk tiltakssøk (`python -m scenarios.tiltak`)
+
+1. Lenker med v/c ≥ 0,85 i dag slås sammen til flaskehalser (lenker som henger sammen).
+2. De rangeres etter forsinkelse i dag, og de 20 største testes én og én med +50 %
+   kapasitet (som ett ekstra felt eller et kryss med større kapasitet).
+3. Rangert etter sparte kjøretimer i hele nettet. De beste lagres i `scenarios/tiltak/`
+   og vises i webappen.
+
+| Tiltak | Sparte kjøretimer | Merknad |
+|---|---|---|
+| Starveien / E6-rampene ved Karihaugen (to flaskehalser) | 12,0 og 8,9 | Nær modellgrensen, usikkert |
+| Nordbyveien (Fv 158) ved Hvam | 3,8 | Mest robuste funn innenfor området |
+| Rv 22 ved Hvam | 1,9 | |
+| Øvrige 16 flaskehalser | under 0,5 hver | |
+
+Hele veinettet bruker 3554 kjøretimer i morgenrushet. Bare **97 av dem (2,7 %) er
+køforsinkelse på strekningene**; resten er kjøretid ved fri flyt. Modellen har ingen
+kryssmodell, så den største reelle kilden til kø (lyskryss, rundkjøringer og
+flettinger) er ikke med. Tiltakssøket peker derfor ut **hvor** strekningene er
+fulle, men undervurderer gevinsten av å utbedre kryss. Med fast etterspørsel er
+gevinsten samtidig et øvre anslag, fordi mer kapasitet over tid gir mer biltrafikk.
 
 ## Begrensninger
 

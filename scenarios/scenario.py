@@ -20,6 +20,9 @@ Utvalg (select), alle kriterier må stemme:
   river_crossing  Nitelva | Glomma | Leira
   road_class      liste med veiklasser
   area            [lat_min, lat_max, lon_min, lon_max] (lenkens midtpunkt)
+  direction       east | west | north | south: kjøreretning (fra start- til sluttnode),
+                  for å stenge én retning; bruk da both_directions: false
+  lanes           antall felt (tall eller liste), f.eks. 1 for å treffe tofeltsstrekninger
 both_directions (standard true): ta med lenken i motsatt retning også.
 """
 from __future__ import annotations
@@ -35,6 +38,8 @@ import yaml
 from model.network import Network
 
 ACTIONS = {"close", "capacity", "speed"}
+# akse (0 = lon/x, 1 = lat/y) og fortegn for hver kjøreretning
+DIRECTIONS = {"east": (0, 1), "west": (0, -1), "north": (1, 1), "south": (1, -1)}
 
 
 @dataclass
@@ -98,6 +103,17 @@ def select_links(links: gpd.GeoDataFrame, change: Change) -> list[int]:
                 warnings.simplefilter("ignore", UserWarning)
                 c = links.geometry.interpolate(0.5, normalized=True)
             m &= ((c.y >= la0) & (c.y <= la1) & (c.x >= lo0) & (c.x <= lo1)).to_numpy()
+        if "lanes" in sel:
+            ln = sel["lanes"]
+            m &= links["lanes"].isin(ln if isinstance(ln, list) else [ln]).to_numpy()
+        if "direction" in sel:
+            d = str(sel["direction"]).lower()
+            if d not in DIRECTIONS:
+                raise ValueError(f"direction må være en av {sorted(DIRECTIONS)}")
+            ax, sign = DIRECTIONS[d]
+            start = links.geometry.map(lambda g: g.coords[0][ax])
+            end = links.geometry.map(lambda g: g.coords[-1][ax])
+            m &= (sign * (end - start) > 0).to_numpy()
         ids |= set(links.link_id[m].astype(int))
     if change.both_directions and ids:
         pairs = {(int(u), int(v)) for u, v in links.loc[links.link_id.isin(ids), ["u", "v"]].to_numpy()}

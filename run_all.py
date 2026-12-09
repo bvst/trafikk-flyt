@@ -14,6 +14,7 @@ STEPS = [
     ("Steg 3: kalibrering og GEH", ["-m", "model.calibration"]),
     ("Steg 3: kart med belastning og tellepunkter", ["-m", "app.maps"]),
     ("Steg 4: eksempelscenarioer", ["-m", "scenarios.run", "--all"]),
+    ("Steg 6: tiltakssøk (flaskehalser + planer)", ["-m", "scenarios.tiltak"]),
     ("Steg 5: eksport til webappen", ["-m", "app.export_web"]),
 ]
 

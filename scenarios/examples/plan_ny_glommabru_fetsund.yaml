@@ -1,0 +1,10 @@
+name: "Plan: Ny Glomma-bru Fetsund (2 felt per retning)"
+description: >-
+  Rv 22 Glommakryssing (Statens vegvesen): ny firefeltsvei Gardervegen–Kringenkrysset,
+  3,1 km, med ny bru rett sør for dagens bru. Modellert som dobbel kapasitet (to felt
+  i hver retning) på strekningene som i dag har ett felt per retning. Fartsgrensen er
+  ikke oppgitt og er holdt uendret. Kryssutformingen er ikke modellert.
+changes:
+  - action: capacity
+    select: {ref: "22", road_class: trunk, lanes: 1, area: [59.918, 59.935, 11.137, 11.182]}
+    factor: 2.0

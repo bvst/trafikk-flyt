@@ -1,0 +1,9 @@
+name: 'Tiltak 4: +50 % kapasitet vei 22 (ved Hvam)'
+description: Flaskehals (v/c 1.31, 1 lenker, 26 m). Kapasiteten økes med 50 %, f.eks.
+  ett ekstra felt eller et bedre kryss. Modellen gir 1.9 sparte kjøretimer i morgenrushet.
+changes:
+- action: capacity
+  links:
+  - 1344
+  factor: 1.5
+  both_directions: false

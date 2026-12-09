@@ -73,3 +73,20 @@ def test_closing_a_route_moves_all_traffic():
     assert touched["close"] == [0]
     res = assign(net2, np.array([[0.0, 500.0], [0.0, 0.0]]))
     assert res.volume[net2.link_id == 1][0] == pytest.approx(500.0)
+
+
+def test_select_direction_and_lanes():
+    """direction velger bare lenker som går den veien; lanes filtrerer på antall felt."""
+    import geopandas as gpd
+    from shapely.geometry import LineString
+    from scenarios.scenario import Change, select_links
+    links = gpd.GeoDataFrame({
+        "link_id": [0, 1, 2], "u": [1, 2, 3], "v": [2, 1, 4], "name": ["Gata", "Gata", "Annen"],
+        "ref": [None, None, None], "lanes": [1.0, 1.0, 2.0], "road_class": ["secondary"] * 3,
+        "river_crossing": [None] * 3,
+        "geometry": [LineString([(0, 0), (1, 0)]), LineString([(1, 0), (0, 0)]), LineString([(0, 0), (0, 1)])]})
+    east = Change(action="close", select={"name_contains": "Gata", "direction": "east"}, both_directions=False)
+    assert select_links(links, east) == [0]
+    west = Change(action="close", select={"name_contains": "Gata", "direction": "west"}, both_directions=False)
+    assert select_links(links, west) == [1]
+    assert select_links(links, Change(action="capacity", select={"lanes": 2}, factor=2)) == [2]

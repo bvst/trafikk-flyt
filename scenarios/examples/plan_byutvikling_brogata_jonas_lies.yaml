@@ -1,0 +1,10 @@
+name: "Plan: Brogata og Jonas Lies gate bilfrie"
+description: >-
+  Forslag i Byutviklingsplan for Lillestrøm by (2017): Brogata og Jonas Lies gate
+  stenges for privatbil. Kollektivtrafikk er ikke med i modellen, så bare
+  biltrafikken som må velge ny rute, vises.
+changes:
+  - action: close
+    select: {name_contains: Brogata}
+  - action: close
+    select: {name_contains: Jonas Lies gate}

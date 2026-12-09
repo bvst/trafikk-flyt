@@ -97,7 +97,10 @@ def build_data(ctx) -> dict:
 
     places = report_zones(zones)
     presets = []
-    for f in sorted((Path(__file__).parent.parent / "scenarios" / "examples").glob("*.yaml")):
+    sdir = Path(__file__).parent.parent / "scenarios"
+    files = sorted((sdir / "examples").glob("plan_*.yaml")) + sorted((sdir / "tiltak").glob("*.yaml")) \
+        + sorted(f for f in (sdir / "examples").glob("*.yaml") if not f.name.startswith("plan_"))
+    for f in files:
         s = Scenario.load(f)
         presets.append({"name": s.name, "description": s.description, "changes": [
             {"action": c.action, "ids": select_links(links, c), "factor": c.factor, "speed_kmh": c.speed_kmh}
@@ -159,7 +162,21 @@ def build_data(ctx) -> dict:
         "presets": presets,
         "counts": counts,
         "calibration": {k: calib.get(k) for k in ("for_kalibrering", "etter_kalibrering")},
+        "ranking": _ranking(presets),
     }
+
+
+def _ranking(presets: list[dict]) -> list[dict]:
+    """Rangering fra python -m scenarios.tiltak, koblet til ferdige scenarioer der de finnes."""
+    import re
+    f = config.output_dir() / "tiltak" / "rangering.json"
+    if not f.exists():
+        return []
+    norm = lambda n: re.sub(r"^Tiltak \d+: ", "Tiltak: ", n)
+    idx = {norm(p["name"]): i for i, p in enumerate(presets)}
+    return [{"name": r["tiltak"], "type": r["type"], "saved_vh": r["spart_kjt_timer"],
+             "edge": bool(r.get("naer_modellgrensen") or False), "preset": idx.get(r["tiltak"])}
+            for r in json.loads(f.read_text())["rangering"]]
 
 
 def main() -> None:

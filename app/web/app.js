@@ -336,6 +336,24 @@ function showModelInfo() {
   $("#src").textContent = S.data.meta.sources;
 }
 
+function showRanking() {
+  const r = S.data.ranking || [];
+  if (!r.length) return;
+  $("#rank-box").hidden = false;
+  $("#rank tbody").innerHTML = r.map(x => `<tr${x.preset != null ? ` data-preset="${x.preset}" style="cursor:pointer"` : ""}>
+    <td>${esc(x.name.replace(/^Tiltak: /, ""))}${x.type === "plan" ? "" : " <span class=\"hint\">(tiltak)</span>"}${x.edge ? " <i>G</i>" : ""}</td>
+    <td class="n" style="color:${x.saved_vh > 0.5 ? "var(--g)" : x.saved_vh < -0.5 ? "var(--r)" : "inherit"}">${fmt(x.saved_vh, 1)}</td></tr>`).join("");
+}
+$("#rank").addEventListener("click", ev => {
+  const tr = ev.target.closest("tr[data-preset]");
+  if (!tr) return;
+  const sel = $("#preset");
+  S.changes.length = 0;  // ett scenario om gangen fra tabellen
+  sel.value = tr.dataset.preset;
+  sel.dispatchEvent(new Event("change"));
+  sel.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
 // ---------------------------------------------------------------- start
 window.trafikkApp = { state: S, map: () => map };  // for feilsøking og tester
 (async () => {
@@ -347,7 +365,7 @@ window.trafikkApp = { state: S, map: () => map };  // for feilsøking og tester
     S.base = { ...ev, volume: Float64Array.from(S.data.base.volume), odTime: S.data.base.od_time };
     initMap();
     S.data.presets.forEach((p, i) => $("#preset").insertAdjacentHTML("beforeend", `<option value="${i}">${esc(p.name)}</option>`));
-    drawCounts(); showModelInfo(); restyle(); changesChanged();
+    drawCounts(); showModelInfo(); showRanking(); restyle(); changesChanged();
     $("#loading").remove();
   } catch (e) {
     $("#loading").textContent = "Kunne ikke laste modellen: " + e.message; console.error(e);

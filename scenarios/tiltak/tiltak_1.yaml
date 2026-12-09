@@ -1,0 +1,15 @@
+name: 'Tiltak 1: +50 % kapasitet Starveien, E 6 (ved Karihaugen)'
+description: 'Flaskehals (v/c 2.37, 6 lenker, 743 m). Kapasiteten økes med 50 %, f.eks.
+  ett ekstra felt eller et bedre kryss. Modellen gir 12.0 sparte kjøretimer i morgenrushet.
+  NB: nær modellgrensen, usikkert resultat.'
+changes:
+- action: capacity
+  links:
+  - 3
+  - 287
+  - 289
+  - 294
+  - 309
+  - 5596
+  factor: 1.5
+  both_directions: false

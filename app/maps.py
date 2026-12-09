@@ -143,13 +143,14 @@ def diff_map(base: gpd.GeoDataFrame, scen: gpd.GeoDataFrame, closed: list[int], 
     ]
     p = p[p.dsum.abs() >= 20].sort_values("dsum", key=abs)
     p["geometry"] = p.geometry.simplify(0.00002)
-    folium.GeoJson(
-        p[["dsum", "popup", "geometry"]], name="Endring i trafikk",
-        style_function=lambda f: {
-            "color": "#c51b7d" if f["properties"]["dsum"] > 0 else "#2166ac",
-            "weight": 1.5 + min(10, abs(f["properties"]["dsum"]) / 150), "opacity": 0.85},
-        popup=folium.GeoJsonPopup(["popup"], labels=False),
-    ).add_to(m)
+    if len(p):  # tomt hvis ingen lenke endres med minst 20 kjt/t
+        folium.GeoJson(
+            p[["dsum", "popup", "geometry"]], name="Endring i trafikk",
+            style_function=lambda f: {
+                "color": "#c51b7d" if f["properties"]["dsum"] > 0 else "#2166ac",
+                "weight": 1.5 + min(10, abs(f["properties"]["dsum"]) / 150), "opacity": 0.85},
+            popup=folium.GeoJsonPopup(["popup"], labels=False),
+        ).add_to(m)
     cl = base[base.link_id.isin(closed)]
     if len(cl):
         folium.GeoJson(cl[["name", "geometry"]], name="Stengt/endret",

@@ -1,0 +1,10 @@
+name: "Plan: Sørumsgata enveiskjørt østover"
+description: >-
+  Én retning i Sørumsgata stengt: trafikk mot sentrum/stasjonen (vestover) er stengt,
+  østover mot Fetveien er åpen. ANTATT: det er ikke funnet noe vedtak om
+  hvilken retning som stenges. RB 18.11.2026 omtaler at ett felt stenges i 2027
+  ved utskifting av vannledninger.
+changes:
+  - action: close
+    select: {name_contains: Sørumsgata, direction: west}
+    both_directions: false
