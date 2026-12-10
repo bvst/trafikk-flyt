@@ -1,8 +1,0 @@
-name: "Plan: Sørumsgata enveiskjørt vestover"
-description: >-
-  Én retning i Sørumsgata stengt: trafikk østover mot Fetveien er stengt, vestover
-  mot sentrum/stasjonen er åpen. ANTATT: retningen er ikke avklart i kildene.
-changes:
-  - action: close
-    select: {name_contains: Sørumsgata, direction: east}
-    both_directions: false

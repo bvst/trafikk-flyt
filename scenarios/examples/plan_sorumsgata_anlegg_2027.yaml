@@ -1,0 +1,11 @@
+name: "Plan: Sørumsgata anleggsperiode 2027 (ett felt, lysregulert)"
+description: >-
+  Kommunen skifter 100 år gamle vannledninger i Sørumsgata i 2027, etappevis fra
+  Fetveien mot sentrum. Det planlegges ett åpent kjørefelt med lysregulering
+  (RB 18.11.2026). Modellert som 40 % kapasitet i begge retninger på hele gata
+  (retningene deler ett felt og grønntid). ANTATT: hele gata samtidig; i
+  virkeligheten tas én etappe om gangen.
+changes:
+  - action: capacity
+    select: {name_contains: Sørumsgata}
+    factor: 0.4

@@ -193,9 +193,9 @@ Resultater for eksempelscenarioene (endring i kjøretimer i veinettet, 07–08):
 | Scenario | Kilde | Status | Kjøretimer 07–08 |
 |---|---|---|---|
 | Ny Glomma-bru Fetsund, to felt i hver retning, Gardervegen–Kringenkrysset (3,1 km, ny bru rett sør for dagens) | [Statens vegvesen: Rv. 22 Glommakryssing](https://www.vegvesen.no/vegprosjekter/riksveg/rv22glommakryssing/) | Reguleringsplan sendt kommunen juni 2026, vedtak trolig 2027, byggestart tidligst des. 2029, åpning vinter 2034, 5,1 mrd. kr, bompenger | −0,6 t |
-| Sørumsgata enveiskjørt østover (retning mot sentrum stengt) | Antatt: ingen kilde funnet. Kommunen vil gjøre «mange gater enveiskjørt» ([RB 11.04.2026](https://www.rb.no/vil-endre-kjoremonsteret-rundt-en-av-lillestroms-mest-trafikkerte-gater/s/5-43-2719620)); ett felt i Sørumsgata stenges i 2027 for nye vannledninger ([RB 18.11.2026](https://www.rb.no/stenger-ett-felt-i-lillestrom-slik-skal-de-handtere-trafikken/s/80-43-112591)) | Uavklart | +1,8 t |
-| Sørumsgata enveiskjørt vestover (retning mot Fetveien stengt) | Som over | Uavklart | +2,3 t |
-| Brogata og Jonas Lies gate bilfrie | [Byutviklingsplan for Lillestrøm by (2017)](https://cms12.regjeringen.no/contentassets/62e1339af1864218bc6b6719680579de/2017-28-lillestrom-byutviklingsplan-for-lillestrom-by.pdf) | Forslag | +18,3 t |
+| Sørumsgata i anleggsperioden 2027: ett felt med lysregulering (40 % kapasitet i begge retninger) | Nye vannledninger, etappevis fra Fetveien mot sentrum ([RB 18.11.2026](https://www.rb.no/stenger-ett-felt-i-lillestrom-slik-skal-de-handtere-trafikken/s/80-43-112591)) | Midlertidig, start 2027 | ±0 t |
+| Jonas Lies gate som kollektivgate mellom rundkjøringene i Brogata og Adolph Tidemands gate (lenke 1406 og 1411) | Detaljregulering for Romerike helsebygg og Lillestrøm bussterminal, omtalt i [forslag til planprogram for Lillestrøm knutepunkt (mars 2026)](https://www.lillestrom.kommune.no/contentassets/0001171110de4d659a3ddf0e4c0c3495/forslag-til-planprogram-for-lillestrom-knutepunkt_170326.pdf); gata sperres for bil i byggeperioden på fire år ([RB 26.12.2025](https://www.rb.no/vil-stenge-bussterminalen-i-fire-ar/s/5-43-2640233)) | Offentlig ettersyn 2023, andregangsbehandling ventet 2026 | +3,2 t |
+| Eldre forslag: Brogata og Jonas Lies gate bilfrie | [Byutviklingsplan for Lillestrøm by (2017)](https://cms12.regjeringen.no/contentassets/62e1339af1864218bc6b6719680579de/2017-28-lillestrom-byutviklingsplan-for-lillestrom-by.pdf) | Forslag fra 2017, ikke fulgt opp som eget vedtak | +18,3 t |
 
 **Fetsund-brua.** Morgenrushet viser lite kø på selve brua: modellen har v/c ≈ 0,5
 (ca. 790 kjt/t per retning, tellingene ved Kringen og Circle K stemmer). Ny firefelts bru
@@ -204,10 +204,14 @@ halvparten av antatt kapasitet (kryssene ved brua begrenser), blir gevinsten und
 3 kjøretimer. Køen i Fetsund sitter trolig i kryssene og i ettermiddagsrushet østover,
 som modellen ikke dekker. Kringen ligger dessuten bare 0,5 km fra modellgrensen.
 
-**Sørumsgata.** Gaten har lite trafikk i modellen (50–130 kjt/t per retning). Det er trolig
-for lavt, siden det ikke finnes tellepunkt der. Ved envei østover flytter trafikken til
-Nesgata og Leiv Eirikssons gate; ved envei vestover flytter den til Solheimsgata og
-Storgata (Fv 120, som allerede er nær kapasitet).
+**Sørumsgata.** Gaten har bare 50–130 kjt/t per retning i modellen, godt under det ett
+lysregulert felt slipper gjennom (ca. 400). Derfor gir anleggsperioden ingen effekt i
+modellen. Trafikken er trolig for lav, siden det ikke finnes noe tellepunkt i gata. Er den
+reelle trafikken over ca. 400 kjt/t i rushet, blir lyskrysset en tydelig flaskehals.
+
+**Jonas Lies gate.** Når den blir kollektivgate, flytter biltrafikken til Adolph Tidemands
+gate, Nittedalsgata og boliggatene Brogata (den nordlige delen) og Voldgata (fra 0 til ca.
+260 kjt/t). Det trengs trolig tiltak mot gjennomkjøring der.
 
 ### Automatisk tiltakssøk (`python -m scenarios.tiltak`)
 

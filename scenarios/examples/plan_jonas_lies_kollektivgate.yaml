@@ -1,0 +1,9 @@
+name: "Plan: Jonas Lies gate kollektivgate (bussterminalplanen)"
+description: >-
+  Detaljreguleringsplan for Romerike helsebygg og Lillestrøm bussterminal: Jonas Lies
+  gate foreslås som kollektivgate mellom rundkjøringen i Brogata og rundkjøringen i
+  Adolph Tidemands gate. Lagt ut på offentlig ettersyn 2023, andregangsbehandling
+  ventet i 2026. Stengt for bil i begge retninger; bussene er ikke med i modellen.
+changes:
+  - action: close
+    links: [1406, 1411]
