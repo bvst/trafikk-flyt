@@ -39,6 +39,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 select{font:16px Inter,sans-serif;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
 .hint{color:var(--mute);font-size:13px;margin:6px 0}
+label.row{min-height:40px;cursor:pointer;gap:10px}label.row input{width:20px;height:20px;accent-color:var(--acc)}
 .chips{display:flex;flex-direction:column;gap:6px;margin:8px 0}
 .chip{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--soft);border-radius:8px;padding:6px 6px 6px 10px;font-size:13px}
 .chip button{border:0;background:transparent;color:var(--mute);font-size:20px;min-width:44px;min-height:36px;cursor:pointer}
@@ -81,7 +82,7 @@ summary{cursor:pointer;font:600 15px "Inter Tight",Inter,sans-serif;min-height:4
 <body>
 <div class="app">
   <header>
-    <div><h1>Trafikkmodell Lillestrøm</h1><div class="sub">Morgenrush 07–08 · trykk på en vei for å stenge den</div></div>
+    <div><h1>Trafikkmodell Lillestrøm</h1><div class="sub">Morgenrush 07–08 · bil, buss og tog · trykk på en vei for å endre den</div></div>
     <div class="sub" id="engine">Laster …</div>
   </header>
   <div class="mapwrap"><div id="map"></div><div class="legend" id="legend"></div><div id="loading">Laster modellen …</div></div>
@@ -92,9 +93,25 @@ summary{cursor:pointer;font:600 15px "Inter Tight",Inter,sans-serif;min-height:4
       <button id="v-diff" aria-pressed="false" disabled>Endring</button>
     </div>
 
-    <h2>Endringer i veinettet</h2>
+    <h2>Endringer</h2>
     <select id="preset" aria-label="Ferdige scenarioer"><option value="">Velg et ferdig scenario …</option></select>
-    <p class="hint">Eller trykk på en vei i kartet og velg <b>Steng</b>, <b>Halv kapasitet</b> eller <b>30 km/t</b>. Endringen gjelder begge retninger.</p>
+    <p class="hint">Eller trykk på en vei i kartet og velg <b>Steng</b>, <b>Halv kapasitet</b>, <b>30 km/t</b>, <b>Kollektivfelt</b> eller <b>Kollektivgate</b>. Endringen gjelder begge retninger.</p>
+    <div id="pt-box" hidden>
+      <h2>Kollektivtiltak</h2>
+      <select id="pt-line" aria-label="Linje"></select>
+      <div class="row" style="margin-top:6px">
+        <button class="btn" data-pt="freq2">Hyppigere avganger (×2)</button>
+        <button class="btn" data-pt="freq05">Halvparten av avgangene</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn" data-pt="fare">Halv billettpris</button>
+        <button class="btn" data-pt="free">Gratis</button>
+        <button class="btn" data-pt="park">Parkering 50 kr i sentrum</button>
+      </div>
+      <label class="hint row"><input type="checkbox" id="mode-choice" checked> Folk kan bytte mellom bil og kollektiv</label>
+      <label class="hint row"><input type="checkbox" id="show-bus"> Vis busser i kartet</label>
+      <p class="hint" id="pt-info"></p>
+    </div>
     <div class="chips" id="changes"></div>
     <div class="row">
       <button class="btn primary" id="run" disabled>Kjør modellen</button>
@@ -105,15 +122,21 @@ summary{cursor:pointer;font:600 15px "Inter Tight",Inter,sans-serif;min-height:4
 
     <details id="rank-box" open hidden>
       <summary>Planer og tiltak, rangert</summary>
-      <div class="scroll"><table id="rank"><thead><tr><th>Tiltak / plan</th><th class="n">Spart kjt-timer</th></tr></thead><tbody></tbody></table></div>
-      <p class="hint">Endring i kjøretimer for hele veinettet 07–08 (positivt = mindre kø). Trykk på en rad for å laste scenarioet.
-        Tiltak = +50 % kapasitet på en flaskehals. <i>G</i> = nær modellgrensen, usikkert. Fast etterspørsel: gevinsten er et øvre anslag.</p>
+      <div class="scroll"><table id="rank"><thead><tr><th>Tiltak / plan</th><th class="n">Spart kjt-timer</th><th class="n">Netto spart reisetid</th></tr></thead><tbody></tbody></table></div>
+      <p class="hint">Spart kjt-timer: bilenes kjøretimer i veinettet 07–08 (positivt = mindre kø). Netto spart reisetid: alle reisende,
+        bil og kollektiv, i timer, inkludert endring i billett- og parkeringsinntekter regnet om med 100 kr/t. Sortert etter netto.
+        Byggekostnader er ikke med. <i>G</i> = nær modellgrensen, usikkert. Trykk på en rad for å laste scenarioet.</p>
     </details>
 
     <div id="results" hidden>
       <h2>Resultat</h2>
       <div id="warn"></div>
       <div class="kpis" id="kpis"></div>
+      <div id="lines-box" hidden>
+        <h2>Kollektivlinjer</h2>
+        <div class="scroll"><table id="lines"><thead><tr><th>Linje</th><th class="n">Avg./t</th><th class="n">Kjøretid</th><th class="n">Pass. i dag</th><th class="n">Endring</th></tr></thead><tbody></tbody></table></div>
+        <p class="hint">Kjøretid i minutter innenfor modellområdet, passasjerer 07–08 som går på i området. Største endringer først.</p>
+      </div>
       <h2>Topp 10: størst økning</h2>
       <div class="scroll"><table id="top"><thead><tr><th>Vei</th><th class="n">I dag</th><th class="n">Scenario</th><th class="n">Endring</th><th class="n">v/c</th></tr></thead><tbody></tbody></table></div>
       <p class="hint">kjt/t i én retning. Trykk på en rad for å se veien.</p>
@@ -133,7 +156,11 @@ summary{cursor:pointer;font:600 15px "Inter Tight",Inter,sans-serif;min-height:4
         <li><b>Målt:</b> tellinger (trafikkdata.no), bosatte og sysselsatte (SSB).</li>
         <li><b>Fra OSM:</b> veier, veiklasse, fartsgrense og felt der det finnes (se popup per vei).</li>
         <li><b>Antatt:</b> kapasitet per felt, fri-flyt-fart, turrater, gravitasjonsparameter og trafikk ved grensen. OD-matrisen er justert mot tellingene.</li>
-        <li>Etterspørselen er fast: folk velger ny rute, men ikke nytt mål, reisemiddel eller tidspunkt.</li>
+        <li><b>Busser og tog:</b> rutetider fra Entur (åpne data). Bussene kjører på veinettet og tar kapasitet (1 buss = 2,5 biler). Bussens kjøretid = rutetabellen + endring i kø.</li>
+        <li><b>Bil eller kollektiv:</b> folk kan bytte reisemiddel når reisetid, ventetid, pris eller parkering endres (logit-modell).
+          Kollektivandelen i dag er satt til 20 % for reiser inne i området og 30 % inn/ut (antatt ut fra reisevaneundersøkelser).
+          Folk bytter ikke reisemål eller tidspunkt, og sykkel og gange er ikke med.</li>
+        <li>Modellen har ingen kryssmodell, så forsinkelse for busser i kryss er ikke med.</li>
       </ul>
     </details>
     <div class="src" id="src"></div>

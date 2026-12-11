@@ -66,13 +66,62 @@ def test_closing_a_route_moves_all_traffic():
     net = two_route_net()
     links = gpd.GeoDataFrame({"link_id": [0, 1], "u": [0, 0], "v": [1, 1], "name": ["A", "B"], "ref": [None, None],
                               "river_crossing": [None, None], "road_class": ["primary"] * 2,
-                              "free_flow_kmh": [50.0, 50.0], "speed_kmh": [50.0, 50.0]},
+                              "free_flow_kmh": [50.0, 50.0], "speed_kmh": [50.0, 50.0], "lanes": [1.0, 2.0]},
                              geometry=[LineString([(0, 0), (1, 0)]), LineString([(0, 0), (1, 1)])], crs="EPSG:4326")
     scen = Scenario("test", changes=[Change(action="close", select={"name_contains": "A"}, both_directions=False)])
     net2, touched = apply(net, links, scen)
     assert touched["close"] == [0]
     res = assign(net2, np.array([[0.0, 500.0], [0.0, 0.0]]))
     assert res.volume[net2.link_id == 1][0] == pytest.approx(500.0)
+
+
+def _links2():
+    import geopandas as gpd
+    from shapely.geometry import LineString
+    return gpd.GeoDataFrame({"link_id": [0, 1], "u": [0, 0], "v": [1, 1], "name": ["A", "B"], "ref": [None, None],
+                             "river_crossing": [None, None], "road_class": ["primary"] * 2,
+                             "free_flow_kmh": [50.0, 50.0], "speed_kmh": [50.0, 50.0], "lanes": [1.0, 2.0]},
+                            geometry=[LineString([(0, 0), (1, 0)]), LineString([(0, 0), (1, 1)])], crs="EPSG:4326")
+
+
+def test_bus_preload_pushes_cars_away():
+    """Busser er fast last i BPR: flere busser på rute A gir færre biler der."""
+    net = two_route_net()
+    od = np.array([[0.0, 2000.0], [0.0, 0.0]])
+    v0 = assign(net, od).volume[0]
+    net_b = net.copy_with(preload=np.array([300.0, 0, 0, 0, 0, 0]))
+    v1 = assign(net_b, od).volume[0]
+    assert v1 < v0 - 50
+
+
+def test_bus_lane_take_lane():
+    """Kollektivfelt som tar et felt: ett felt -> stengt for bil, to felt -> halv kapasitet."""
+    from scenarios.scenario import Change, Scenario, apply
+    net = two_route_net()
+    scen = Scenario("k", changes=[Change(action="bus_lane", links=[0, 1], both_directions=False)])
+    net2, touched = apply(net, _links2(), scen)
+    assert 0 not in set(net2.link_id)                         # A (ett felt) stengt for bil
+    assert net2.cap[net2.link_id == 1][0] == pytest.approx(750.0)
+    scen = Scenario("k", changes=[Change(action="bus_lane", links=[0, 1], take_lane=False, both_directions=False)])
+    net3, _ = apply(net, _links2(), scen)
+    assert np.array_equal(net3.cap, net.cap)                  # nytt felt: bilene beholder kapasiteten
+
+
+def test_mode_choice_pivot():
+    """Inkrementell logit: uendrede tider gir dagens bilturer; bedre kollektiv gir færre bilturer."""
+    from model.modechoice import calibrate
+    car0 = np.array([[0.0, 100.0], [80.0, 0.0]])
+    tcar = np.array([[0.0, 10.0], [12.0, 0.0]])
+    gpt = np.array([[0.0, 30.0], [35.0, 0.0]])
+    mc = calibrate(car0, tcar, gpt, gpt / 2, np.array(["intern", "intern"]))
+    pt0 = mc.pt0()
+    assert pt0.sum() / (pt0.sum() + car0.sum()) == pytest.approx(0.20, abs=0.01)
+    car, pt = mc.split(tcar, gpt)
+    assert np.allclose(car, car0)
+    car2, pt2 = mc.split(tcar, gpt - 10)
+    assert car2.sum() < car0.sum() and (car2 + pt2).sum() == pytest.approx((car0 + pt0).sum())
+    car3, _ = mc.split(tcar, gpt, fare_factor=0.5)
+    assert car3.sum() < car0.sum()
 
 
 def test_select_direction_and_lanes():

@@ -1,0 +1,9 @@
+name: "Kollektiv: nytt kollektivfelt i Strømsveien"
+description: >-
+  Høystandard kollektivtrasé (AFK, Kjeller–Oslo grense): bussene får eget felt i
+  Strømsveien. Feltet bygges i tillegg til dagens felt, så bilene beholder kapasiteten,
+  men får mindre busslast.
+changes:
+  - action: bus_lane
+    select: {name_contains: Strømsveien}
+    take_lane: false

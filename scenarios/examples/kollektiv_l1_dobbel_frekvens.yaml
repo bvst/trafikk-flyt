@@ -1,0 +1,8 @@
+name: "Kollektiv: L1-toget dobbelt så ofte"
+description: >-
+  L1 (Lørenskog–Strømmen–Lillestrøm) går 8 i stedet for 4 ganger i timen hver vei.
+  Bare reiser der toget er et alternativ innenfor eller inn/ut av området er med.
+changes:
+  - action: frequency
+    lines: ["L1"]
+    factor: 2.0

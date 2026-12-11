@@ -45,3 +45,9 @@ def bbox() -> tuple[float, float, float, float]:
     """(west, south, east, north) – rekkefølgen OSMnx 2.x bruker."""
     a = settings()["study_area"]
     return (a["west"], a["south"], a["east"], a["north"])
+
+
+@lru_cache
+def transit_params() -> dict:
+    with open(CONFIG_DIR / "transit.yaml", encoding="utf-8") as f:
+        return yaml.safe_load(f)

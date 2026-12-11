@@ -4,10 +4,13 @@ Statisk trafikkmodell for morgenrushet (07–08) i Lillestrøm sentrum og omland
 Strømmen, Kjeller, Skedsmokorset, Fetsund, Lørenskog og koblingen til E6.
 Modellen viser hvordan trafikken fordeler seg på dagens veinett, og hva som
 skjer når en vei eller bru stenges, får lavere kapasitet eller ny fartsgrense.
+Busser og tog er med (rutetider fra Entur), og folk kan bytte mellom bil og
+kollektiv når reisetider, avganger, billettpris eller parkering endres.
 
 **Metode i én setning:** soner fra SSBs 250 m-rutenett → turer fra bosatte og
 sysselsatte → gravitasjonsmodell → brukerlikevekt (Frank-Wolfe, BPR) →
-OD-matrisen justeres mot 35 tellepunkter fra trafikkdata.no.
+OD-matrisen justeres mot 35 tellepunkter fra trafikkdata.no. Bussene ligger i
+veinettet som fast last, og en logit-modell fordeler reisene mellom bil og kollektiv.
 
 ## Status
 
@@ -19,6 +22,8 @@ OD-matrisen justeres mot 35 tellepunkter fra trafikkdata.no.
 | 4 | Scenarioer, differansekart, topp 10, reisetider | ferdig |
 | 5 | Webapp (FastAPI + Leaflet) med trykk-for-å-stenge | ferdig |
 | 6 | Kjente planer som scenarioer + automatisk tiltakssøk | ferdig |
+| 7 | Kollektiv trinn 1: busser fra rutetidene i veinettet, kollektivfelt og kollektivgate | ferdig |
+| 8 | Kollektiv trinn 2: kollektivnett, valg mellom bil og kollektiv med tilbakekobling | ferdig |
 | – | NVDB-fartsgrenser (valgfritt) | ikke gjort |
 
 ## Oppsett og kjøring
@@ -27,7 +32,7 @@ OD-matrisen justeres mot 35 tellepunkter fra trafikkdata.no.
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python run_all.py          # alle stegene, ca. 2–3 min (data caches i cache/)
+python run_all.py          # alle stegene, ca. 15 min (data caches i cache/)
 python -m app.server       # webappen på http://localhost:8000
 python -m pytest -q        # enhetstester
 node tests/solver_check.js # JS-løseren mot Python-resultatet
@@ -42,11 +47,13 @@ Hvert steg kan også kjøres for seg:
 | `python -m data.ssb_grid` | bosatte og sysselsatte per 250 m-rute | `cache/ssb/grid250_area.gpkg` |
 | `python -m model.run_base` | soner, gravitasjonsmodell, fordeling (ukalibrert) | `output/base_uncalibrated/` |
 | `python -m data.trafikkdata` | tellinger 07–08 og ÅDT | `cache/trafikkdata/` |
-| `python -m model.calibration` | kalibrering og GEH | `output/base/` |
+| `python -m data.gtfs` | rutetider fra Entur, rutemønstre 07–08 | `cache/transit/patterns.json` |
+| `python -m model.calibration` | kalibrering og GEH (bussene trekkes fra tellingene) | `output/base/` |
 | `python -m app.maps` | kart med belastning og tellepunkter | `output/step2_3_loading.html` |
-| `python -m scenarios.run --all` | eksempelscenarioene | `output/scenarios/<navn>/` |
+| `python -m scenarios.run --all` | eksempelscenarioene (med valg bil/kollektiv) | `output/scenarios/<navn>/` |
+| `python -m scenarios.run --all --fast-ettersporsel` | samme, men bilturene holdes faste | samme |
 | `python -m scenarios.run min.yaml` | ett scenario | samme |
-| `python -m scenarios.tiltak` | tester +50 % kapasitet på de 20 største flaskehalsene og rangerer | `output/tiltak/rangering.csv`, `scenarios/tiltak/` |
+| `python -m scenarios.tiltak` | tester flaskehalser (+50 %), dobbel frekvens og nye kollektivfelt, og rangerer | `output/tiltak/rangering.csv`, `scenarios/tiltak/` |
 | `python -m app.export_web` | data til webappen | `output/webapp/` |
 
 ## Webappen
@@ -56,10 +63,18 @@ Hvert steg kan også kjøres for seg:
 - Trykk på en vei, og velg **Steng**, **Halv kapasitet** eller **30 km/t**.
   Endringen gjelder begge retninger. Har veien adskilte kjørebaner, endres
   begge kjørebanene.
+- Kollektiv i samme popup: **Kollektivfelt (nytt felt)** (bilene beholder
+  feltene sine), **Kollektivfelt (ta et bilfelt)** (har veien bare ett felt,
+  blir den stengt for bil) og **Kollektivgate** (stengt for bil, åpen for buss).
+  Bussene kjører i fri flyt der.
+- Panelet **Kollektivtiltak**: velg en linje og trykk **Hyppigere avganger (×2)**
+  eller **Halvparten av avgangene**, eller **Halv billettpris**, **Gratis** og
+  **Parkering 50 kr i sentrum**. **Vis busser i kartet** viser busser per time.
 - Eller velg et ferdig scenario i nedtrekkslisten.
 - **Kjør modellen** viser differansekartet (rødlilla = mer trafikk, blå =
-  mindre), endringen i kjøretimer, de 10 lenkene med størst økning og
-  reisetiden mellom utvalgte steder.
+  mindre), endringen i bilturer, kollektivreiser og kjøretimer, spart
+  reisetid for alle reisende, kollektivlinjene med størst endring, de 10
+  lenkene med størst økning og reisetiden mellom utvalgte steder.
 - Visningene **I dag** og **Scenario** farger veiene etter belastning:
   grønn v/c ≤ 0,7, gul 0,7–0,9, rød > 0,9.
 - I visningen **I dag** er tellepunktene sirkler, farget etter GEH.
@@ -67,7 +82,8 @@ Hvert steg kan også kjøres for seg:
 Appen regner med Python-modellen via serveren når den finnes. Ellers regner den
 selv i nettleseren med `app/web/solver.js`, som er samme algoritme skrevet i
 JavaScript. Derfor virker den også som en statisk side, for eksempel på mobil.
-De to løserne gir nesten like svar: korrelasjon 0,9999 og 0,6 % avvik.
+De to løserne gir nesten like svar: samme kjøretimer, bilturer og spart reisetid
+innenfor 0,2 t (`node tests/solver_check.js`). Et kollektivscenario tar 2–4 s.
 
 ## Struktur
 
@@ -76,8 +92,10 @@ config/
   settings.yaml        modellområde (bbox), OSM-kilder, elver
   road_classes.yaml    kapasitet, standard felt og fart per veiklasse   <- antagelser
   model.yaml           soner, turrater, gravitasjon, BPR, tellinger, kalibrering <- antagelser
-data/                  nedlasting og bearbeiding (OSM, SSB, trafikkdata.no)
-model/                 soner, nettverk, etterspørsel, Frank-Wolfe, kalibrering
+  transit.yaml         rutetider, kollektivnett, reisemiddelvalg               <- antagelser
+data/                  nedlasting og bearbeiding (OSM, SSB, trafikkdata.no, Entur GTFS)
+model/                 soner, nettverk, etterspørsel, Frank-Wolfe, kalibrering,
+                       transit.py (busser og kollektivnett), modechoice.py (bil/kollektiv)
 scenarios/             scenario-format, kjøring, examples/*.yaml
 app/                   kart (folium), webapp (web/), FastAPI-server, eksport
 tests/                 enhetstester + sjekk av JS-løseren
@@ -93,6 +111,14 @@ cache/  output/        nedlastede data og resultater (ikke i git)
 | Bosatte per 250 m-rute (2021, foreløpige tall) | SSB, rutenettstatistikk | **målt** (register) |
 | Sysselsatte per 250 m-rute, etter arbeidssted (2022) | SSB, virksomhetsstatistikk på rutenett | **målt** (register) |
 | Timetrafikk 07–08 og ÅDT, 35 tellepunkter | Statens vegvesen, trafikkdata.no (GraphQL) | **målt** |
+| Rutetider for buss og tog (Ruter, Vy, Flytoget) | Entur, åpne rutedata (GTFS, NLOD), `storage.googleapis.com/marduk-production/outbound/gtfs/` | **planlagt** (rutetabell) |
+| Kollektivandel i dag | Reisevaneundersøkelser: Lillestrøm kommunes sykkelstrategi (2021) oppgir 16 % kollektiv og over 70 % bil for bosatte i kommunen (2020); Oslo/Akershus samlet ca. 21 % | **antatt** ut fra undersøkelser |
+
+**Rutetidene.** Modellen bruker én vanlig hverdag (tirsdag–torsdag) 3–75 dager
+fram i tid, valgt automatisk: dagen uten buss for tog og med flest togavganger.
+Nå er det onsdag 6. januar 2027. Turer 07–08 som stopper i området, slås sammen
+til 95 rutemønstre: 262 bussavganger og 28 togavganger i timen (L1 4 i timen hver
+vei, R12, R13, R14, RE10, RE11, FLY1).
 
 **OSM uten Overpass.** Overpass-hovedserveren svarte ikke fra miljøet modellen
 ble bygget i, og speilservere hos uønskede operatører brukes ikke. Derfor brukes
@@ -124,7 +150,14 @@ Alle disse ligger i `config/` og kan justeres.
 | Trafikk ved grensen (før kalibrering) | 2200 motorvei, 1000 trunk, 600 primær, 300 sekundær (kjt/t per retning) | `model.yaml` |
 | Gravitasjonsmodell | f(c) = exp(−0,10 · minutter); turer innad i en sone tas ikke med | `model.yaml` |
 | BPR | t = t0 · (1 + 0,15 · (v/c)^4) | `model.yaml` |
-| Etterspørsel i scenarioer | fast: ny rute, men ikke nytt mål, reisemiddel eller tidspunkt | – |
+| Etterspørsel i scenarioer | nytt reisemiddel (bil/kollektiv), men ikke nytt mål eller tidspunkt | – |
+| Buss i veinettet | 1 buss = 2,5 personbiler (pcu); holdeplass knyttes til vei innen 150 m | `transit.yaml` |
+| Bussens kjøretid | rutetabellen + endring i veitid langs strekningen; uten vei: +30 min | `transit.yaml` |
+| Gange til holdeplass | 4,5 km/t, omvei × 1,3, holdeplasser innen 800 m (minst 2, opptil 1500 m) | `transit.yaml` |
+| Generalisert kollektivtid | gange × 2 + venting × 2 (halve intervallet, maks 15 min) + 5 min per påstigning + tid om bord | `transit.yaml` |
+| Kollektivandel i dag (07–08) | 20 % for reiser inne i området, 30 % inn/ut | `transit.yaml` |
+| Tidskoeffisient (logit) | −0,04 per generalisert minutt | `transit.yaml` |
+| Tidsverdi | 100 kr/t; billett 25 kr per reise | `transit.yaml` |
 
 Første anslag for turratene (0,12 / 0,18) ga ca. 1,8 ganger for mye trafikk mot
 tellingene, så de er skalert ned. Kalibreringen justerer resten.
@@ -138,9 +171,12 @@ fjerde tellepunkt (8 av 35) brukes ikke i kalibreringen, bare til validering.
 | | Punkter | Median GEH | GEH < 5 | Snitt abs. avvik | R² |
 |---|---|---|---|---|---|
 | Før, kalibreringspunkter | 27 | 13,2 | 26 % | 52 % | 0,81 |
-| Før, valideringspunkter | 8 | 14,5 | 0 % | 63 % | 0,71 |
-| Etter, kalibreringspunkter | 27 | 1,4 | 85 % | 5 % | 0,98 |
-| **Etter, valideringspunkter** | 8 | 11,7 | 25 % | 42 % | 0,92 |
+| Før, valideringspunkter | 8 | 14,5 | 0 % | 63 % | 0,70 |
+| Etter, kalibreringspunkter | 27 | 1,3 | 85 % | 5 % | 0,98 |
+| **Etter, valideringspunkter** | 8 | 10,4 | 25 % | 41 % | 0,92 |
+
+Tellingene inneholder busser. Kalibreringen trekker derfor bussene fra tellingen
+(målet er biltrafikken), og sammenligningen bruker biler + busser.
 
 Valideringstallene er de ærlige: modellen treffer godt på punktene den er
 justert mot, men dårligere på punkter den ikke har sett. Valideringspunktene er
@@ -155,7 +191,7 @@ Et scenario er en YAML-fil med en liste over endringer:
 name: Steng Lillestrømbrua
 description: Lillestrømbrua over Nitelva stengt i begge retninger.
 changes:
-  - action: close                    # close | capacity | speed
+  - action: close                    # close | capacity | speed | bus_lane | transit_only
     select: {name_contains: Lillestrømbrua}
   - action: capacity
     links: [126, 3215]               # eller lenke-id-er direkte
@@ -176,15 +212,34 @@ changes:
 ```
 Lenke-id-er står i popupen i webappen og i kartene.
 
-Resultater for eksempelscenarioene (endring i kjøretimer i veinettet, 07–08):
+Kollektivtiltak skrives på samme måte:
 
-| Scenario | Kjøretimer | Merknad |
-|---|---|---|
-| Steng Lillestrømbrua | +112 t (+3,1 %) | Trafikken flytter til Rælingsbrua og Brogata (v/c opptil 1,6); Fetsund ↔ Fjerdingby +3,4 min |
-| 30 km/t i Lillestrøm sentrum | +63 t (+1,8 %) | Mer trafikk på Rv 22 Fetveien rundt sentrum |
-| Rv 159 halv kapasitet | +36 t (+1,0 %) | |
-| Steng Rælingsbrua | +6 t (+0,2 %) | Trafikken flytter til Lillestrømbrua |
-| Steng Fetsund bru | **ikke meningsfullt** | 1565 turer/t kommer ikke frem, fordi omkjøringen (via Sørumsand) ligger utenfor modellområdet |
+```yaml
+  - action: bus_lane          # kollektivfelt: bussen kjører i fri flyt
+    select: {name_contains: Strømsveien}
+    take_lane: false          # false = nytt felt; true = bilene mister et felt
+  - action: transit_only      # kollektivgate: stengt for bil, åpen for buss
+    links: [1406, 1411]
+  - action: frequency         # avganger × factor
+    lines: ["100", "110"]
+    factor: 2.0
+  - action: fare              # billettpris × factor
+    factor: 0.5
+  - action: parking           # kr per biltur som ender i området
+    select: {area: [59.948, 59.962, 11.035, 11.062]}
+    nok: 50
+```
+
+Resultater for eksempelscenarioene, 07–08. Kjøretimer = bilenes kjøretimer i
+veinettet. Spart reisetid = alle reisende, bil og kollektiv (se under).
+
+| Scenario | Kjøretimer | Bilturer | Spart reisetid | Merknad |
+|---|---|---|---|---|
+| Steng Lillestrømbrua | +109 t (+3,1 %) | −28 | −120 t | Trafikken flytter til Rælingsbrua og Brogata; 1 bussrute legges om |
+| 30 km/t i Lillestrøm sentrum | +67 t (+1,9 %) | +10 | −86 t | Mer trafikk på Rv 22 Fetveien rundt sentrum; bussene blir også tregere |
+| Rv 159 halv kapasitet | +35 t (+1,0 %) | −16 | −38 t | |
+| Steng Rælingsbrua | +8 t (+0,2 %) | +13 | −14 t | 11 bussrute-strekninger legges om |
+| Steng Fetsund bru | **ikke meningsfullt** | | | 749 bilturer/t kommer ikke frem, fordi omkjøringen (via Sørumsand) ligger utenfor modellområdet |
 
 ## Planer og tiltak (steg 6)
 
@@ -194,8 +249,8 @@ Resultater for eksempelscenarioene (endring i kjøretimer i veinettet, 07–08):
 |---|---|---|---|
 | Ny Glomma-bru Fetsund, to felt i hver retning, Gardervegen–Kringenkrysset (3,1 km, ny bru rett sør for dagens) | [Statens vegvesen: Rv. 22 Glommakryssing](https://www.vegvesen.no/vegprosjekter/riksveg/rv22glommakryssing/) | Reguleringsplan sendt kommunen juni 2026, vedtak trolig 2027, byggestart tidligst des. 2029, åpning vinter 2034, 5,1 mrd. kr, bompenger | −0,6 t |
 | Sørumsgata i anleggsperioden 2027: ett felt med lysregulering (40 % kapasitet i begge retninger) | Nye vannledninger, etappevis fra Fetveien mot sentrum ([RB 18.11.2026](https://www.rb.no/stenger-ett-felt-i-lillestrom-slik-skal-de-handtere-trafikken/s/80-43-112591)) | Midlertidig, start 2027 | ±0 t |
-| Jonas Lies gate som kollektivgate mellom rundkjøringene i Brogata og Adolph Tidemands gate (lenke 1406 og 1411) | Detaljregulering for Romerike helsebygg og Lillestrøm bussterminal, omtalt i [forslag til planprogram for Lillestrøm knutepunkt (mars 2026)](https://www.lillestrom.kommune.no/contentassets/0001171110de4d659a3ddf0e4c0c3495/forslag-til-planprogram-for-lillestrom-knutepunkt_170326.pdf); gata sperres for bil i byggeperioden på fire år ([RB 26.12.2025](https://www.rb.no/vil-stenge-bussterminalen-i-fire-ar/s/5-43-2640233)) | Offentlig ettersyn 2023, andregangsbehandling ventet 2026 | +3,2 t |
-| Eldre forslag: Brogata og Jonas Lies gate bilfrie | [Byutviklingsplan for Lillestrøm by (2017)](https://cms12.regjeringen.no/contentassets/62e1339af1864218bc6b6719680579de/2017-28-lillestrom-byutviklingsplan-for-lillestrom-by.pdf) | Forslag fra 2017; fant ingen egen oppfølging | +18,3 t |
+| Jonas Lies gate som kollektivgate mellom rundkjøringene i Brogata og Adolph Tidemands gate (lenke 1406 og 1411) | Detaljregulering for Romerike helsebygg og Lillestrøm bussterminal, omtalt i [forslag til planprogram for Lillestrøm knutepunkt (mars 2026)](https://www.lillestrom.kommune.no/contentassets/0001171110de4d659a3ddf0e4c0c3495/forslag-til-planprogram-for-lillestrom-knutepunkt_170326.pdf); gata sperres for bil i byggeperioden på fire år ([RB 26.12.2025](https://www.rb.no/vil-stenge-bussterminalen-i-fire-ar/s/5-43-2640233)) | Offentlig ettersyn 2023, andregangsbehandling ventet 2026 | +4,8 t |
+| Eldre forslag: Brogata og Jonas Lies gate bilfrie | [Byutviklingsplan for Lillestrøm by (2017)](https://cms12.regjeringen.no/contentassets/62e1339af1864218bc6b6719680579de/2017-28-lillestrom-byutviklingsplan-for-lillestrom-by.pdf) | Forslag fra 2017; fant ingen egen oppfølging. Lagt inn som kollektivgate (bussene kjører fortsatt) | +18,0 t |
 
 **Fetsund-brua.** Morgenrushet viser lite kø på selve brua: modellen har v/c ≈ 0,5
 (ca. 790 kjt/t per retning, tellingene ved Kringen og Circle K stemmer). Ny firefelts bru
@@ -213,27 +268,106 @@ reelle trafikken over ca. 400 kjt/t i rushet, blir lyskrysset en tydelig flaskeh
 gate, Nittedalsgata og boliggatene Brogata (den nordlige delen) og Voldgata (fra 0 til ca.
 260 kjt/t). Det trengs trolig tiltak mot gjennomkjøring der.
 
+**Jonas Lies gate og bussene.** Kollektivgaten gir ingen målbar gevinst for bussene i
+modellen, fordi gata ikke har kø i dag. Bussene blir ikke tregere, men heller ikke raskere.
+
 ### Automatisk tiltakssøk (`python -m scenarios.tiltak`)
 
-1. Lenker med v/c ≥ 0,85 i dag slås sammen til flaskehalser (lenker som henger sammen).
-2. De rangeres etter forsinkelse i dag, og de 20 største testes én og én med +50 %
-   kapasitet (som ett ekstra felt eller et kryss med større kapasitet).
-3. Rangert etter sparte kjøretimer i hele nettet. De beste lagres i `scenarios/tiltak/`
-   og vises i webappen.
+Tre typer tiltak testes, hver for seg, med valg mellom bil og kollektiv:
 
-| Tiltak | Sparte kjøretimer | Merknad |
-|---|---|---|
-| Starveien / E6-rampene ved Karihaugen (to flaskehalser) | 12,0 og 8,9 | Nær modellgrensen, usikkert |
-| Nordbyveien (Fv 158) ved Hvam | 3,8 | Mest robuste funn innenfor området |
-| Rv 22 ved Hvam | 1,9 | |
-| Øvrige 16 flaskehalser | under 0,5 hver | |
+1. **Flaskehalser:** lenker med v/c ≥ 0,85 i dag slås sammen til flaskehalser. De 15
+   med mest forsinkelse testes med +50 % kapasitet (ett ekstra felt eller større kryss).
+2. **Hyppigere avganger:** de 8 linjene med flest passasjerer i modellen får dobbelt så
+   mange avganger.
+3. **Kollektivfelt:** nytt felt (bilene beholder sine) i de 5 gatene der bussene har
+   mest forsinkelse i dag.
 
-Hele veinettet bruker 3554 kjøretimer i morgenrushet. Bare **97 av dem (2,7 %) er
+Rangert etter **netto spart reisetid for alle reisende** (bil og kollektiv), med
+endringen i billett- og parkeringsinntekter regnet om med tidsverdien. Bygge- og
+driftskostnader er ikke med. De tre beste av hver type lagres i `scenarios/tiltak/`
+og vises i webappen.
+
+| Tiltak | Kjøretimer spart | Bilturer | Netto spart reisetid | Merknad |
+|---|---|---|---|---|
+| Dobbel frekvens buss 100 (Kjeller–Oslo bussterminal) | 29,9 t | −259 | 236 t | 12 → 24 avganger i timen |
+| Dobbel frekvens buss 310 | 23,8 t | −200 | 187 t | |
+| Dobbel frekvens L1 (tog) | 29,8 t | −189 | 169 t | |
+| Dobbel frekvens buss 360, 400, 110, 300, 340 | 8–30 t | −60 til −186 | 49–151 t | |
+| Starveien / E6-rampene ved Karihaugen (+50 %) | 10,9 og 8,0 t | 0 | 11 og 8 t | Nær modellgrensen, usikkert |
+| Nordbyveien (Fv 158) ved Hvam (+50 %) | 2,4 t | 0 | 3 t | |
+| Nye kollektivfelt (Trondheimsveien, Sykehusveien m.fl.) | under 1 t | 0 | under 1 t | Lite kø på strekningene i dag |
+
+Hyppigere avganger slår veitiltakene med god margin, fordi både de som allerede reiser
+kollektivt (kortere ventetid) og bilistene (mindre kø) får gevinsten. Driftskostnaden
+er ikke med: én ekstra avgang i timen på en linje koster penger hver dag.
+
+Hele veinettet bruker 3539 kjøretimer i morgenrushet. Bare **97 av dem (2,7 %) er
 køforsinkelse på strekningene**; resten er kjøretid ved fri flyt. Modellen har ingen
 kryssmodell, så den største reelle kilden til kø (lyskryss, rundkjøringer og
 flettinger) er ikke med. Tiltakssøket peker derfor ut **hvor** strekningene er
-fulle, men undervurderer gevinsten av å utbedre kryss. Med fast etterspørsel er
-gevinsten samtidig et øvre anslag, fordi mer kapasitet over tid gir mer biltrafikk.
+fulle, men undervurderer gevinsten av å utbedre kryss. Mer veikapasitet gir dessuten
+over tid mer biltrafikk (nye mål, nye tidspunkt), som modellen ikke fanger.
+
+## Kollektiv (trinn 1 og 2)
+
+### Trinn 1: busser i veinettet
+
+- Rutetidene (Entur GTFS) gir hvert rutemønster med holdeplasser, kjøretid mellom
+  holdeplassene og avganger 07–08 (`data/gtfs.py`).
+- Bussene legges på veinettet: hver holdeplass knyttes til en av de nærmeste
+  veinodene (ikke motorvei), og bussen kjører raskeste vei mellom holdeplassene.
+  Strekninger med mer enn 3 ganger luftlinjen + 200 m droppes. 897 av 955
+  strekninger ligger på veinettet.
+- Bussene er en **fast last** i kapasiteten: 1 buss = 2,5 biler. I et
+  **kollektivfelt** eller en **kollektivgate** tar bussen ingen kapasitet fra bilene
+  og kjører i fri flyt.
+- Bussens kjøretid = rutetabellens tid + (veitid i scenarioet − veitid i dag) langs
+  strekningen. Rutetabellen er altså utgangspunktet, modellen regner bare endringen.
+- Stenges en vei bussen bruker, legges bussen om. Finnes ingen vei, får strekningen
+  30 min ekstra.
+
+### Trinn 2: kollektivnett og valg mellom bil og kollektiv
+
+- **Kollektivnettet** (`model/transit.py`): gange fra sonen til holdeplasser, venting,
+  påstigning, kjøring, avstigning og gange mellom holdeplasser ved bytte (inntil 300 m).
+  Ruter som krysser grensen kobles til eksterne soner i samme retning (innen 5 km).
+  Tog er med på samme måte, med rutetabellens tider.
+- **Reisemiddelvalg** (`model/modechoice.py`): inkrementell logit. Dagens bilturer
+  (kalibrert mot tellinger) og dagens kollektivandel gir totalt antall reiser per
+  OD-par. I et scenario endres andelen bare ut fra endringene i reisetid, venting,
+  pris og parkering. Konstantene kalibreres slik at kollektivandelen blir 20 %
+  inne i området og 30 % inn/ut. Det gir 6 619 kollektivreiser og 24 489 bilturer
+  07–08. Gjennomgangstrafikk og par uten kollektivtilbud holdes fast.
+- **Kontroll av følsomheten:** tidskoeffisienten −0,04 per generalisert minutt gir
+  priselastisitet −0,40, elastisitet for tid om bord −0,25 og for generalisert
+  reisetid −1,26. De to første er innenfor det norske studier vanligvis finner
+  (pris ca. −0,3 til −0,5).
+- **Tilbakekobling:** færre biler → mindre kø → raskere busser og biler → nytt
+  valg. Gjentas til under 0,05 % av bilturene bytter (vanligvis 2–4 runder, MSA).
+- **Spart reisetid for alle reisende** måles som endring i logsum (konsumentoverskudd),
+  i timer. **Netto** tar også med endringen i billett- og parkeringsinntekter,
+  regnet om med 100 kr/t, siden dette er penger som bare flyttes.
+
+Eksempler (`scenarios/examples/kollektiv_*.yaml`):
+
+| Scenario | Bilturer | Kollektivreiser | Kjøretimer | Spart reisetid | Netto |
+|---|---|---|---|---|---|
+| Halv billettpris | −1394 | +1394 | −184 t | 925 t | 272 t (inntekter −65 000 kr) |
+| Dobbel frekvens buss 100 og 110 | −289 | +289 | −33 t | 190 t | 262 t |
+| L1-toget dobbelt så ofte | −189 | +189 | −30 t | 122 t | 169 t |
+| 50 kr parkering i sentrum | −693 | +693 | −86 t | −759 t | 18 t |
+| Nytt kollektivfelt Strømsveien | 0 | 0 | −0,1 t | 0,3 t | 0,3 t |
+| Kollektivfelt Strømsveien, tar et bilfelt | −79 | +79 | +167 t | −179 t | −160 t |
+
+**Kollektivfelt** gir lite i modellen fordi strekningene der bussene kjører, har lite
+kø, og fordi modellen ikke har kryss. I virkeligheten står bussene mest i kø i kryss
+og ved påkjøringer, så gevinsten er trolig for lav. Tar kollektivfeltet et bilfelt,
+taper bilistene mye mer enn bussene vinner.
+
+**Passasjertall per linje** (`linjer.csv` i hvert scenario og i webappen) er fordelt
+alt-eller-ingenting: alle mellom to soner tar raskeste reisevei. Derfor kan
+passasjerer hoppe mellom parallelle linjer. Summen over flere linjer er sikrere enn
+tallet for én linje.
 
 ## Begrensninger
 
@@ -241,9 +375,11 @@ gevinsten samtidig et øvre anslag, fordi mer kapasitet over tid gir mer biltraf
   modelleres ikke; v/c > 1 betyr «mer enn kapasitet», ikke en kølengde.
 - **Ingen kryssmodell.** Svingebevegelser, lyskryss og vikeplikt er ikke med.
   Kapasiteten ligger på strekningene.
-- **Fast etterspørsel.** Ved stengninger antar modellen at alle fortsatt kjører
-  samme tur. I virkeligheten reiser noen annerledes eller lar være, så
-  forsinkelsen er trolig et øvre anslag.
+- **Reisemiddelvalg bare mellom bil og kollektiv.** Folk bytter ikke reisemål eller
+  tidspunkt, og sykkel og gange er ikke med. Kollektivandelen i dag er antatt ut fra
+  reisevaneundersøkelser, ikke målt per OD-par. Ingen trengsel om bord.
+- **Busser i kryss.** Forsinkelse for bussene i kryss er ikke med, så kollektivfelt
+  får trolig for liten gevinst.
 - **Grensen for modellområdet.** Trafikk på mindre veier over grensen er ikke
   med. Omkjøringer utenfor området finnes ikke (se Fetsund bru).
 - **Kalibrering mot 35 punkter** kan gi en OD-matrise som passer tellingene uten
@@ -253,4 +389,4 @@ gevinsten samtidig et øvre anslag, fordi mer kapasitet over tid gir mer biltraf
 ## Lisens for data
 
 Veidata © OpenStreetMap-bidragsytere (ODbL). Rutenettstatistikk © SSB.
-Trafikkdata © Statens vegvesen (NLOD).
+Trafikkdata © Statens vegvesen (NLOD). Rutedata © Entur (NLOD).

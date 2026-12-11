@@ -1,0 +1,52 @@
+# Kollektivtrafikk: rutedata (målt) og parametere (ANTAGELSER med mindre noe annet står).
+
+gtfs:
+  # Åpne rutedata fra Entur (NeTEx omgjort til GTFS). Oppdateres daglig.
+  base_url: https://storage.googleapis.com/marduk-production/outbound/gtfs/
+  feeds:
+    rb_rut: Ruter (buss, også regionbuss på Romerike)
+    rb_vyg: Vy (tog)
+    rb_flt: Flytoget
+  # Dag: en vanlig tirsdag–torsdag velges automatisk (flest avganger i området)
+  # blant datoene i dette vinduet, regnet i dager fra i dag.
+  date_window_days: [3, 75]
+  weekdays: [1, 2, 3]          # 0 = mandag
+  period_min: [420, 480]       # 07:00–08:00: avganger som kommer inn i området da
+  stop_margin_m: 0             # holdeplasser utenfor modellområdet tas ikke med
+
+bus:
+  pcu: 2.5                     # en buss tilsvarer 2,5 personbiler i kapasitet
+  snap_max_m: 150              # maks avstand fra holdeplass til veinode
+  max_detour: 3.0              # veirute mellom to holdeplasser kan være maks 3x luftlinje
+
+pt_network:
+  walk_kmh: 4.5
+  walk_detour: 1.3             # gangavstand = luftlinje x 1,3
+  access_max_m: 800            # gange fra sonesenter til holdeplass (maks)
+  access_min_stops: 2          # minst så mange holdeplasser per sone, selv om de er lenger unna
+  access_far_max_m: 1500
+  transfer_walk_max_m: 300     # gange mellom holdeplasser ved bytte
+  gateway_radius_m: 5000       # ruter som krysser grensen kobles til eksterne soner innen denne avstanden
+  # Vekter i generalisert reisetid (minutter):
+  walk_weight: 2.0
+  wait_weight: 2.0
+  max_wait_min: 15             # ventetid = halve intervallet, men maks dette
+  boarding_penalty_min: 5      # per påstigning (dvs. også ved bytte)
+
+mode_choice:
+  # Valg mellom bil og kollektiv for turer INNE i modellområdet.
+  # Andel kollektiv av motoriserte reiser (bil + kollektiv) i morgenrushet.
+  # ANTAGELSE, se README for grunnlag. Brukes til å kalibrere konstanten.
+  target_pt_share:
+    intern: 0.20               # turer inne i området
+    inn_ut: 0.30               # turer inn i og ut av området (mye mot Oslo)
+  # Tidskoeffisient per generalisert minutt (ANTAGELSE, typisk -0.02 til -0.06 i
+  # norske transportmodeller). Kontrolleres mot elastisiteter som modellen skriver ut:
+  # priselastisitet for kollektiv ligger typisk på -0.3 til -0.5.
+  beta_per_min: -0.04
+  value_of_time_nok_per_h: 100 # tidsverdi, størrelsesorden for korte reiser
+  car_cost_nok_per_km: 1.0     # kjørekostnad (drivstoff/strøm, slitasje)
+  base_fare_nok: 25            # snittpris per kollektivreise (mange har periodebillett)
+  # Løkke mellom trafikkfordeling og reisemiddelvalg
+  max_iterations: 8
+  tolerance: 0.0005            # stopp når bilturene endres mindre enn 0,05 %

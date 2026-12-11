@@ -23,7 +23,8 @@ from data import config
 from data.osm_network import download_rivers
 from data.ssb_grid import CRS
 from scenarios.run import load_context, report_zones
-from scenarios.scenario import Scenario, select_links
+from model.transit import EPS, LOST_SEGMENT_MIN
+from scenarios.scenario import LINK_ACTIONS, Scenario, select_links, zones_in_area
 from .maps import pair_links
 from .network_map import PLACES
 
@@ -92,8 +93,8 @@ def build_data(ctx) -> dict:
 
     con = net.is_connector
     zpos = {z: i for i, z in enumerate(net.zone_ids)}
-    i, j = np.nonzero(ctx.od > 0.01)
-    od = np.c_[i, j, np.round(ctx.od[i, j], 2)]
+    i, j = np.nonzero(ctx.od > 0.001)
+    od = np.c_[i, j, np.round(ctx.od[i, j], 3)]
 
     places = report_zones(zones)
     presets = []
@@ -102,9 +103,8 @@ def build_data(ctx) -> dict:
         + sorted(f for f in (sdir / "examples").glob("*.yaml") if not f.name.startswith("plan_"))
     for f in files:
         s = Scenario.load(f)
-        presets.append({"name": s.name, "description": s.description, "changes": [
-            {"action": c.action, "ids": select_links(links, c), "factor": c.factor, "speed_kmh": c.speed_kmh}
-            for c in s.changes]})
+        presets.append({"name": s.name, "description": s.description,
+                        "changes": [_change_out(c, links, zones) for c in s.changes]})
 
     cdir = config.output_dir() / "base"
     counts = []
@@ -143,6 +143,7 @@ def build_data(ctx) -> dict:
             "speed_src": links.speed_src.tolist(), "lanes_src": links.lanes_src.tolist(),
             "river": links.river_crossing.fillna("").tolist(),
         },
+        "bus_vph": _r(net.bus_vph[road], 2) if net.bus_vph is not None else None,
         "connectors": {"a": net.a[con].tolist(), "b": net.b[con].tolist(), "t0": _r(net.t0[con], 3)},
         "zones": {
             "id": [int(z) for z in net.zone_ids],
@@ -163,6 +164,61 @@ def build_data(ctx) -> dict:
         "counts": counts,
         "calibration": {k: calib.get(k) for k in ("for_kalibrering", "etter_kalibrering")},
         "ranking": _ranking(presets),
+        "transit": _transit(ctx) if ctx.tm is not None else None,
+    }
+
+
+def _change_out(c, links, zones) -> dict:
+    """Endring i scenario-fil -> format for webappen (lenke-indekser, sone-indekser)."""
+    out = {"action": c.action, "factor": c.factor}
+    if c.action in LINK_ACTIONS:
+        out.update(ids=select_links(links, c), speed_kmh=c.speed_kmh)
+        if c.action == "bus_lane":
+            out["take_lane"] = bool(c.take_lane)
+    elif c.action == "frequency":
+        out["lines"] = c.lines
+    elif c.action == "parking":
+        m = zones_in_area(zones, c.select["area"]) if "area" in (c.select or {}) \
+            else (zones.kind == "intern").to_numpy()
+        out.update(zones=np.where(m)[0].tolist(), nok=c.nok)
+    return out
+
+
+KIND_CODES = ["board", "alight", "ivt", "walk", "access", "egress"]
+
+
+def _transit(ctx) -> dict:
+    """Kollektivdata til webappen: rutemønstre, kollektivgraf og reisemiddelvalg."""
+    tm, mc = ctx.tm, ctx.mc
+    P = tm.P
+    S = tm.patterns["stops"]
+    pats = []
+    for q, segs in zip(tm.patterns["patterns"], tm.seg_links):
+        pats.append({"line": q["line"], "mode": q["mode"], "name": q["long_name"], "trips_h": q["trips_h"],
+                     "segs": segs if q["mode"] == "bus" else None,
+                     "stops": [[round(S[s]["lat"], 5), round(S[s]["lon"], 5)] for s in q["stops"]],
+                     "stop_names": [S[s]["name"] for s in q["stops"]],
+                     "enter": q["enter"]["name"] if q["enter"] else None,
+                     "exit": q["exit"]["name"] if q["exit"] else None})
+    Z = len(tm.zone_ids)
+    mi, mj = np.nonzero(mc.mask)
+    mp = P["mode_choice"]
+    centre = Scenario.load(Path(__file__).parent.parent / "scenarios" / "examples" / "kollektiv_parkering_sentrum.yaml")
+    sentrum = zones_in_area(ctx.zones, centre.changes[0].select["area"])
+    return {
+        "date": tm.patterns["date"], "source": tm.patterns["source"],
+        "pcu": P["bus"]["pcu"],
+        "params": {k: P["pt_network"][k] for k in ("wait_weight", "max_wait_min", "boarding_penalty_min")}
+        | {"lost_segment_min": LOST_SEGMENT_MIN, "eps": EPS},
+        "patterns": pats,
+        "graph": {"n": int(tm.n_nodes), "a": tm.A.tolist(), "b": tm.B.tolist(),
+                  "kind": [KIND_CODES.index(k) for k in tm.kind], "pat": tm.pat.tolist(), "pos": tm.pos.tolist(),
+                  "cost": _r(tm.base_cost, 3)},
+        "mc": {"beta": mc.beta, "vot": mc.vot, "base_fare": mc.base_fare, "Z": Z,
+               "max_iterations": mp["max_iterations"], "tolerance": mp["tolerance"],
+               "idx": (mi * Z + mj).tolist(), "p0": _r(mc.p0[mi, mj], 5), "car0": _r(mc.car0[mi, mj], 4),
+               "info": mc.info},
+        "sentrum_zones": np.where(sentrum)[0].tolist(),
     }
 
 
@@ -175,6 +231,8 @@ def _ranking(presets: list[dict]) -> list[dict]:
     norm = lambda n: re.sub(r"^Tiltak \d+: ", "Tiltak: ", n)
     idx = {norm(p["name"]): i for i, p in enumerate(presets)}
     return [{"name": r["tiltak"], "type": r["type"], "saved_vh": r["spart_kjt_timer"],
+             "netto": r.get("netto_timer"), "users": r.get("spart_reisetid_alle_timer"),
+             "dcar": r.get("endring_bilturer"), "dpt": r.get("endring_kollektivreiser"),
              "edge": bool(r.get("naer_modellgrensen") or False), "preset": idx.get(r["tiltak"])}
             for r in json.loads(f.read_text())["rangering"]]
 

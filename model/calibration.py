@@ -148,10 +148,15 @@ def calibrate() -> dict:
              usable.sum(), len(calib), (usable & (counts.used_for == "validering")).sum())
 
     link_group = {li: g for g, idx in enumerate(calib.link_idx) for li in idx}
-    target = calib.count_h.to_numpy()
+    # Tellingene teller alle kjøretøy, også busser. Bussene ligger fast i modellen
+    # (rutetabellen), så OD-matrisen for bil kalibreres mot tellingen minus bussene.
+    bus = net.bus_vph if net.bus_vph is not None else np.zeros(len(net.a))
+    bus_at = np.array([bus[idx].sum() for idx in calib.link_idx])
+    target = np.maximum(calib.count_h.to_numpy() - bus_at, 1.0)
+    log.info("Busser ved tellepunktene: %.0f kjt/t av %.0f talt", bus_at.sum(), calib.count_h.sum())
 
     res0 = assign(net, od0)
-    before = compare(counts, res0.volume)
+    before = compare(counts, res0.volume + bus)
 
     od, res = od0.copy(), res0
     lo, hi = p["step_limits"]
@@ -172,7 +177,7 @@ def calibrate() -> dict:
                         "turer": round(float(od.sum()))})
         log.info("Kalibrering %d: median GEH %.2f, %0.f turer", it + 1, np.median(g), od.sum())
 
-    after = compare(counts, res.volume)
+    after = compare(counts, res.volume + bus)
     outdir = config.output_dir() / "base"
     outdir.mkdir(exist_ok=True)
     np.save(outdir / "od_uncalibrated.npy", od0)

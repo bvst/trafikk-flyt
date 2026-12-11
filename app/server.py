@@ -19,9 +19,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from data import config
-from model.assignment import assign
-from scenarios.run import _full, load_context, report_zones
-from scenarios.scenario import Change, Scenario, apply
+from scenarios.run import _full, benefit_hours, line_table, load_context, report_zones, solve_scenario
+from scenarios.scenario import Change, Scenario
 
 log = logging.getLogger(__name__)
 WEB = config.output_dir() / "webapp"
@@ -32,10 +31,15 @@ class ChangeIn(BaseModel):
     ids: list[int] = Field(default_factory=list)
     factor: float = 1.0
     speed_kmh: float | None = None
+    take_lane: bool = True
+    lines: list[str] = Field(default_factory=list)
+    zones: list[int] = Field(default_factory=list)
+    nok: float = 0.0
 
 
 class RunIn(BaseModel):
     changes: list[ChangeIn] = Field(default_factory=list)
+    mode_choice: bool = True
 
 
 def create_app() -> FastAPI:
@@ -54,22 +58,35 @@ def create_app() -> FastAPI:
     def run(body: RunIn):
         try:
             scen = Scenario(name="webapp", changes=[
-                Change(action=c.action, links=c.ids, factor=c.factor, speed_kmh=c.speed_kmh, both_directions=False)
+                Change(action=c.action, links=c.ids, factor=c.factor, speed_kmh=c.speed_kmh, both_directions=False,
+                       take_lane=c.take_lane, lines=c.lines, zones=c.zones, nok=c.nok)
                 for c in body.changes])
-            net_s, _ = apply(ctx.net, ctx.links, scen)
+            sol = solve_scenario(scen, ctx, body.mode_choice)
         except (ValueError, KeyError) as exc:
             raise HTTPException(400, str(exc))
-        res = assign(net_s, ctx.od)
+        net_s, res = sol["net"], sol["res"]
         vol = _full(net_s, res.volume, len(ctx.links))
-        lost = float(ctx.od[~np.isfinite(res.od_time)].sum())
+        lost = float(sol["od"][~np.isfinite(res.od_time)].sum())
         odt = {}
         for a, za in places.items():
             for b, zb in places.items():
                 if a != b:
                     t = res.od_time[zpos[za], zpos[zb]]
                     odt[f"{a}|{b}"] = round(float(t), 2) if np.isfinite(t) else None
-        return {"volume": np.round(vol, 1).tolist(), "lost": lost, "od_time": odt,
-                "iterations": res.iterations, "gap": res.gap}
+        out = {"volume": np.round(vol, 1).tolist(), "lost": lost, "od_time": odt,
+               "iterations": res.iterations, "gap": res.gap, "car_trips": float(sol["od"].sum())}
+        if sol.get("ts") is not None:
+            ts = sol["ts"]
+            lines = line_table(ctx, ts, sol["cost"], sol["load"])
+            out.update({
+                "pt_trips": float(sol["pt"].sum()), "rerouted": len(ts.rerouted), "lost_segments": len(ts.lost),
+                "benefit": benefit_hours(ctx, sol) if body.mode_choice else None,
+                "lines": [{"line": r.linje, "mode": "bus" if r.type == "buss" else "rail",
+                           "trips0": r.avganger_dagens, "trips": r.avganger, "run0": r.kjoretid_dagens_min,
+                           "run": r.kjoretid_min, "pass0": r.passasjerer_dagens, "pass": r.passasjerer}
+                          for r in lines.itertuples()],
+            })
+        return out
 
     app.mount("/", StaticFiles(directory=WEB, html=True), name="web")
     return app

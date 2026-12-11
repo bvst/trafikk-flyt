@@ -11,10 +11,11 @@ STEPS = [
     ("Steg 2: SSB-rutenett (bosatte, sysselsatte)", ["-m", "data.ssb_grid"]),
     ("Steg 2: soner, OD og fordeling (ukalibrert)", ["-m", "model.run_base"]),
     ("Steg 3: tellinger fra trafikkdata.no", ["-m", "data.trafikkdata"]),
+    ("Kollektiv: rutetider fra Entur (GTFS)", ["-m", "data.gtfs"]),
     ("Steg 3: kalibrering og GEH", ["-m", "model.calibration"]),
     ("Steg 3: kart med belastning og tellepunkter", ["-m", "app.maps"]),
     ("Steg 4: eksempelscenarioer", ["-m", "scenarios.run", "--all"]),
-    ("Steg 6: tiltakssøk (flaskehalser + planer)", ["-m", "scenarios.tiltak"]),
+    ("Steg 6: tiltakssøk (flaskehalser, kollektiv, planer)", ["-m", "scenarios.tiltak"]),
     ("Steg 5: eksport til webappen", ["-m", "app.export_web"]),
 ]
 

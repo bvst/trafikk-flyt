@@ -1,9 +1,16 @@
-name: 'Tiltak 4: +50 % kapasitet vei 22 (ved Hvam)'
-description: Flaskehals (v/c 1.31, 1 lenker, 26 m). Kapasiteten økes med 50 %, f.eks.
-  ett ekstra felt eller et bedre kryss. Modellen gir 1.9 sparte kjøretimer i morgenrushet.
+name: 'Tiltak 4: +50 % kapasitet Starveien, E 6 (ved Karihaugen)'
+description: 'Flaskehals (v/c 2.36, 6 lenker, 743 m). Kapasiteten økes med 50 %, f.eks.
+  ett ekstra felt eller et bedre kryss. Modellen gir 10.9 sparte kjøretimer og netto
+  10.7 sparte reisetimer for alle reisende i morgenrushet. NB: nær modellgrensen,
+  usikkert resultat.'
 changes:
 - action: capacity
   links:
-  - 1344
+  - 3
+  - 287
+  - 289
+  - 294
+  - 309
+  - 5596
   factor: 1.5
   both_directions: false

@@ -30,6 +30,8 @@ def prepare():
     links, nodes = load_network()
     zones = build_zones(links, nodes)
     net = build_network(links, nodes, zones)
+    from .transit import attach_buses
+    net = attach_buses(net, links, nodes)   # busser som fast last (rutetabell fra Entur)
     return links, nodes, zones, net
 
 
@@ -43,7 +45,8 @@ def free_flow_skim(net: Network) -> np.ndarray:
 def summarize(net: Network, res: AssignmentResult, od: np.ndarray) -> dict:
     road = ~net.is_connector
     vol, t = res.volume[road], res.time[road]
-    vc = vol / net.cap[road]
+    pre = net.preload[road] if net.preload is not None else 0.0
+    vc = (vol + pre) / net.cap[road]
     return {
         "turer_kjt": round(float(od.sum())),
         "kjoretimer_veinett": round(float((vol * t).sum() / 60), 1),
@@ -59,8 +62,10 @@ def summarize(net: Network, res: AssignmentResult, od: np.ndarray) -> dict:
 def link_results(links: gpd.GeoDataFrame, net: Network, res: AssignmentResult) -> gpd.GeoDataFrame:
     road = ~net.is_connector
     out = links.copy()
+    pre = net.preload[road] if net.preload is not None else np.zeros(road.sum())
     out["volume"] = np.round(res.volume[road], 1)
-    out["vc"] = np.round(res.volume[road] / net.cap[road], 3)
+    out["bus_vph"] = np.round(net.bus_vph[road], 1) if net.bus_vph is not None else 0.0
+    out["vc"] = np.round((res.volume[road] + pre) / net.cap[road], 3)
     out["time_min"] = res.time[road]
     out["delay_min"] = res.time[road] - net.t0[road]
     return out

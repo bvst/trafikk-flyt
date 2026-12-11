@@ -24,6 +24,22 @@ Utvalg (select), alle kriterier må stemme:
                   for å stenge én retning; bruk da both_directions: false
   lanes           antall felt (tall eller liste), f.eks. 1 for å treffe tofeltsstrekninger
 both_directions (standard true): ta med lenken i motsatt retning også.
+
+Kollektivtiltak:
+  - action: bus_lane        # kollektivfelt: bussen kjører i fri flyt
+    select: {...}
+    take_lane: true         # true: bilene mister ett felt (ett felt: stengt for bil)
+                            # false: nytt felt bygges, bilene beholder kapasiteten
+  - action: transit_only    # kollektivgate: stengt for bil, åpen for buss
+    links: [1406, 1411]
+  - action: frequency       # avganger x factor for linjene
+    lines: ["100", "110"]
+    factor: 2.0
+  - action: fare            # billettpris x factor (alle reiser)
+    factor: 0.5
+  - action: parking         # parkeringsavgift (kr) for bilturer som ender i området
+    select: {area: [59.950, 59.960, 11.040, 11.055]}
+    nok: 50
 """
 from __future__ import annotations
 
@@ -37,7 +53,8 @@ import yaml
 
 from model.network import Network
 
-ACTIONS = {"close", "capacity", "speed"}
+ACTIONS = {"close", "capacity", "speed", "bus_lane", "transit_only", "frequency", "fare", "parking"}
+LINK_ACTIONS = {"close", "capacity", "speed", "bus_lane", "transit_only"}
 # akse (0 = lon/x, 1 = lat/y) og fortegn for hver kjøreretning
 DIRECTIONS = {"east": (0, 1), "west": (0, -1), "north": (1, 1), "south": (1, -1)}
 
@@ -50,12 +67,19 @@ class Change:
     factor: float = 1.0
     speed_kmh: float | None = None
     both_directions: bool = True
+    lines: list[str] = field(default_factory=list)
+    nok: float = 0.0
+    take_lane: bool = True     # bus_lane: true = tar et felt fra bilene, false = nytt felt
+    zones: list[int] = field(default_factory=list)   # parking: soneindekser (alternativ til select)
 
     def __post_init__(self):
         if self.action not in ACTIONS:
             raise ValueError(f"Ukjent action '{self.action}', bruk {sorted(ACTIONS)}")
         if self.action == "speed" and not self.speed_kmh:
             raise ValueError("action: speed krever speed_kmh")
+        if self.action == "frequency" and not self.lines:
+            raise ValueError("action: frequency krever lines")
+        self.lines = [str(x) for x in self.lines]
 
 
 @dataclass
@@ -126,10 +150,13 @@ def apply(net: Network, links: gpd.GeoDataFrame, scen: Scenario) -> tuple[Networ
     """Returnerer nytt nettverk og hvilke lenker som ble endret per handling."""
     t0, cap = net.t0.copy(), net.cap.copy()
     keep = np.ones(len(net.a), bool)
-    touched: dict[str, list[int]] = {"close": [], "capacity": [], "speed": []}
+    touched: dict[str, list[int]] = {k: [] for k in sorted(LINK_ACTIONS)}
     pos = {int(l): i for i, l in enumerate(net.link_id) if l >= 0}
     ff = (links.free_flow_kmh / links.speed_kmh).to_numpy()
+    lanes = links.lanes.fillna(1).to_numpy()
     for ch in scen.changes:
+        if ch.action not in LINK_ACTIONS:
+            continue
         ids = select_links(links, ch)
         if not ids:
             raise ValueError(f"Scenario '{scen.name}': ingen lenker passer til {ch}")
@@ -141,6 +168,89 @@ def apply(net: Network, links: gpd.GeoDataFrame, scen: Scenario) -> tuple[Networ
             cap[idx] *= ch.factor
         elif ch.action == "speed":
             t0[idx] = net.length_m[idx] / 1000 / (ch.speed_kmh * ff[idx]) * 60
+        elif ch.action == "bus_lane" and ch.take_lane:
+            # Bilene mister ett felt; har lenken bare ett felt, blir den stengt for bil
+            ln = lanes[idx]
+            one = ln <= 1
+            keep[idx[one]] = False
+            cap[idx[~one]] *= (ln[~one] - 1) / ln[~one]
+        elif ch.action == "transit_only":
+            keep[idx] = False
+    pre = net.preload[keep] if net.preload is not None else None
+    bus = net.bus_vph[keep] if net.bus_vph is not None else None
     new = net.copy_with(a=net.a[keep], b=net.b[keep], t0=t0[keep], cap=cap[keep], length_m=net.length_m[keep],
-                        link_id=net.link_id[keep], is_connector=net.is_connector[keep])
+                        link_id=net.link_id[keep], is_connector=net.is_connector[keep], preload=pre, bus_vph=bus)
     return new, touched
+
+
+def zones_in_area(zones: gpd.GeoDataFrame, area) -> np.ndarray:
+    """Bool per sone (rekkefølge som zones): sonesenter innenfor [lat_min, lat_max, lon_min, lon_max]."""
+    from data.ssb_grid import CRS
+    la0, la1, lo0, lo1 = area
+    p = gpd.GeoSeries(gpd.points_from_xy(zones["cx"], zones["cy"]), crs=CRS).to_crs("EPSG:4326")
+    return ((p.y >= la0) & (p.y <= la1) & (p.x >= lo0) & (p.x <= lo1)).to_numpy() & (zones.kind == "intern").to_numpy()
+
+
+def apply_transit(tm, net_s: Network, links: gpd.GeoDataFrame, zones: gpd.GeoDataFrame, scen: Scenario,
+                  touched: dict) -> tuple[Network, "object"]:
+    """Kollektivdelen av et scenario. Returnerer nettverk med ny busslast og TransitScenario."""
+    from model.transit import _path_links, _road_graph, bus_vph
+    from data import config
+    ts = tm.base_scenario()
+    L = len(links)
+    trips = ts.trips_h.copy()
+    pats = tm.patterns["patterns"]
+    for ch in scen.changes:
+        if ch.action == "frequency":
+            hit = [i for i, q in enumerate(pats) if q["line"] in ch.lines]
+            if not hit:
+                raise ValueError(f"Scenario '{scen.name}': fant ingen linjer {ch.lines}")
+            trips[hit] *= ch.factor
+        elif ch.action == "fare":
+            ts.fare_factor *= ch.factor
+        elif ch.action == "parking":
+            if ts.parking is None:
+                ts.parking = np.zeros(len(zones))
+            if ch.zones:
+                m = np.zeros(len(zones), bool)
+                m[np.asarray(ch.zones, int)] = True
+            elif "area" in (ch.select or {}):
+                m = zones_in_area(zones, ch.select["area"])
+            else:
+                m = (zones.kind == "intern").to_numpy()
+            ts.parking[m] += ch.nok
+    ts.trips_h = trips
+    free = np.zeros(L, bool)
+    free[touched.get("bus_lane", [])] = True
+    free[touched.get("transit_only", [])] = True
+    ts.free = free
+
+    # Busser som kjører over stengte lenker, legges om (raskeste vei i fri flyt)
+    closed = set(touched.get("close", []))
+    segs = [list(s) if s else s for s in tm.seg_links]
+    if closed:
+        alive = np.ones(L, bool)
+        alive[list(closed)] = False
+        full = tm.road_net
+        cost = np.where(alive, full.t0[:L], 1e9)
+        g, pair_link, n = _road_graph(full, cost, L)
+        from scipy.sparse.csgraph import dijkstra
+        for i, ss in enumerate(segs):
+            if not ss:
+                continue
+            for k, s in enumerate(ss):
+                if s and closed.intersection(s):
+                    a0, b0 = int(full.a[s[0]]), int(full.b[s[-1]])
+                    d, pr = dijkstra(g, directed=True, indices=a0, return_predecessors=True)
+                    pl = _path_links(pr, a0, b0, pair_link, n) if d[b0] < 1e8 else None
+                    ss[k] = pl
+                    (ts.rerouted if pl is not None else ts.lost).append((i, k))
+    ts.seg_links = segs
+    pcu = config.transit_params()["bus"]["pcu"]
+    bv = bus_vph(tm.patterns, segs, L, trips)
+    bv[free] = 0.0   # bussen har eget felt
+    pre = np.zeros(len(net_s.a)); bus = np.zeros(len(net_s.a))
+    m = net_s.link_id >= 0
+    pre[m] = bv[net_s.link_id[m]] * pcu
+    bus[m] = bv[net_s.link_id[m]]
+    return net_s.copy_with(preload=pre, bus_vph=bus), ts

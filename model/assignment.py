@@ -1,6 +1,8 @@
 """Statisk brukerlikevekt (Wardrop) med Frank-Wolfe og BPR-funksjon.
 
-  t(v) = t0 * (1 + alpha * (v/c)^beta),  alpha=0.15, beta=4  (config/model.yaml)
+  t(v) = t0 * (1 + alpha * ((v + b)/c)^beta),  alpha=0.15, beta=4  (config/model.yaml)
+
+der b er fast last (busser i pcu) som ikke velger rute.
 
 All-or-nothing-lasting gjøres per opprinnelse med Dijkstra (scipy) og
 akkumulering av strøm baklengs langs korteste-vei-treet.
@@ -130,6 +132,7 @@ def assign(net: Network, od: np.ndarray, warm_start: np.ndarray | None = None) -
     al, be = p["bpr_alpha"], p["bpr_beta"]
     loader = _Loader(net, od)
     t_start = time.time()
+    pre = net.pre()
 
     if warm_start is None:
         x, _ = loader.aon(net.t0)
@@ -139,7 +142,7 @@ def assign(net: Network, od: np.ndarray, warm_start: np.ndarray | None = None) -
     gap = np.inf
     it = 0
     for it in range(1, p["max_iterations"] + 1):
-        t = bpr(net.t0, x, net.cap, al, be)
+        t = bpr(net.t0, x + pre, net.cap, al, be)
         y, odt = loader.aon(t)
         tx = float(t @ x)
         gap = (tx - float(t @ y)) / tx if tx > 0 else 0.0
@@ -151,14 +154,14 @@ def assign(net: Network, od: np.ndarray, warm_start: np.ndarray | None = None) -
         lo, hi = 0.0, 1.0
         for _ in range(25):
             mid = (lo + hi) / 2
-            if float(bpr(net.t0, x + mid * d, net.cap, al, be) @ d) > 0:
+            if float(bpr(net.t0, x + mid * d + pre, net.cap, al, be) @ d) > 0:
                 hi = mid
             else:
                 lo = mid
         x = x + (lo + hi) / 2 * d
         if it % 10 == 0:
             log.info("FW iter %d: relativ gap %.2e (%.0f s)", it, gap, time.time() - t_start)
-    t = bpr(net.t0, x, net.cap, al, be)
+    t = bpr(net.t0, x + pre, net.cap, al, be)
     _, odt = loader.aon(t)
     log.info("Likevekt: %d iterasjoner, relativ gap %.2e, %.0f s", it, gap, time.time() - t_start)
     return AssignmentResult(volume=x, time=t, iterations=it, gap=gap, od_time=odt, gaps=gaps)

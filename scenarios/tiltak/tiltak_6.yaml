@@ -1,0 +1,22 @@
+name: 'Tiltak 6: +50 % kapasitet Nordbyveien, vei 158 (ved Hvam)'
+description: Flaskehals (v/c 1.25, 13 lenker, 1258 m). Kapasiteten økes med 50 %,
+  f.eks. ett ekstra felt eller et bedre kryss. Modellen gir 2.4 sparte kjøretimer
+  og netto 3.0 sparte reisetimer for alle reisende i morgenrushet.
+changes:
+- action: capacity
+  links:
+  - 448
+  - 450
+  - 453
+  - 2603
+  - 2668
+  - 3426
+  - 4138
+  - 4581
+  - 5153
+  - 5928
+  - 6860
+  - 6862
+  - 7415
+  factor: 1.5
+  both_directions: false

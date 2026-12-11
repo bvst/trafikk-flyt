@@ -1,14 +1,10 @@
-name: 'Tiltak 2: +50 % kapasitet Starveien, E 6 (ved Karihaugen)'
-description: 'Flaskehals (v/c 2.34, 5 lenker, 1372 m). Kapasiteten økes med 50 %,
-  f.eks. ett ekstra felt eller et bedre kryss. Modellen gir 8.9 sparte kjøretimer
-  i morgenrushet. NB: nær modellgrensen, usikkert resultat.'
+name: 'Tiltak 2: dobbel frekvens linje 310'
+description: 'Buss 310: 8 -> 16 avganger i timen i området. Driftskostnaden er ikke
+  regnet med. Modellen gir 23.8 sparte kjøretimer og netto 186.7 sparte reisetimer
+  for alle reisende i morgenrushet.'
 changes:
-- action: capacity
-  links:
-  - 1
-  - 286
-  - 290
-  - 7335
-  - 7337
-  factor: 1.5
-  both_directions: false
+- action: frequency
+  lines:
+  - '310'
+  factor: 2.0
+  both_directions: true

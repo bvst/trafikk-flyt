@@ -1,27 +1,27 @@
-"""Tiltakssøk: hvilke grep i dagens veinett gir mest flyt?
+"""Tiltakssøk: hvilke grep gir mest flyt og minst reisetid?
 
-  python -m scenarios.tiltak            # de 20 største flaskehalsene
-  python -m scenarios.tiltak --n 30 --factor 1.5
+  python -m scenarios.tiltak
+  python -m scenarios.tiltak --n 30 --factor 1.5 --n-lines 10 --n-buslanes 8
 
-Fremgangsmåte (alt med fast etterspørsel, morgenrush 07-08):
-1. Finn flaskehalser: lenker med v/c >= --vc (standard 0,85) i dagens situasjon.
-2. Slå sammen lenker som henger sammen til én flaskehals (samme kryss/strekning).
-3. Ranger dem etter forsinkelse i dag: sum(volum x (t - t0)).
-4. Test hver av de --n største for seg: kapasitet x --factor (1,5 tilsvarer omtrent
-   ett ekstra felt eller et kryss som slipper gjennom 50 % mer). Kjør ny likevekt.
-5. Ranger etter sparte kjøretimer i hele veinettet.
+Tre typer tiltak testes, hver for seg, med reisemiddelvalg (bil/kollektiv) på:
+1. Veinett: lenker med v/c >= --vc i dag slås sammen til flaskehalser og rangeres
+   etter forsinkelse. De --n største får +50 % kapasitet (et ekstra felt / bedre kryss).
+2. Kollektiv, frekvens: de --n-lines mest brukte linjene får dobbelt så mange avganger.
+3. Kollektiv, framkommelighet: nytt kollektivfelt (bilene beholder sine felt) i de
+   --n-buslanes gatene der bussene har mest forsinkelse i dag.
+I tillegg tas plan- og kollektiveksemplene i scenarios/examples/ med.
 
-Plan-scenarioene i scenarios/examples/plan_*.yaml tas med i samme tabell.
-De fem beste tiltakene lagres som scenario-filer i scenarios/tiltak/, slik at de
-kommer med som ferdige valg i webappen.
+Rangering: netto sparte reisetimer for alle reisende (bil og kollektiv, logsum),
+inkludert endring i billett- og parkeringsinntekter regnet om med tidsverdien.
+Bygge- og driftskostnader er IKKE med. De beste lagres i scenarios/tiltak/ og
+vises i webappen.
 
 Resultat: output/tiltak/rangering.csv og rangering.json.
 
-NB: Modellen har ingen kryssmodell. En flaskehals her er en lenke der volumet nærmer
-seg antatt kapasitet; i virkeligheten sitter kapasiteten ofte i krysset ved enden.
-Tiltaket «+50 % kapasitet» er derfor et sted å se nærmere på, ikke et ferdig prosjekt.
-Med fast etterspørsel blir gevinsten et øvre anslag: mer kapasitet lokker over tid
-mer biltrafikk (indusert trafikk), som ikke er med.
+NB: Modellen har ingen kryssmodell. En flaskehals er en lenke der volumet nærmer seg
+antatt kapasitet; i virkeligheten sitter kapasiteten ofte i krysset. Bussenes
+forsinkelse i kryss er derfor heller ikke med, så kollektivfelt får trolig for liten
+gevinst. Mer veikapasitet gir over tid mer biltrafikk utover det modellen fanger.
 """
 from __future__ import annotations
 
@@ -37,10 +37,9 @@ import pandas as pd
 import yaml
 
 from data import config
-from model.assignment import assign
 from model.run_base import summarize
-from .run import EXAMPLES, load_context
-from .scenario import Change, Scenario, apply
+from .run import EXAMPLES, line_table, load_context, run_scenario
+from .scenario import Change, Scenario
 
 log = logging.getLogger(__name__)
 TILTAK_DIR = Path(__file__).parent / "tiltak"
@@ -99,10 +98,12 @@ def bottlenecks(base_links, vc_min: float) -> pd.DataFrame:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--n", type=int, default=20, help="antall flaskehalser som testes")
+    ap.add_argument("--n", type=int, default=15, help="antall flaskehalser som testes")
+    ap.add_argument("--n-lines", type=int, default=8, help="antall linjer som testes med dobbel frekvens")
+    ap.add_argument("--n-buslanes", type=int, default=5, help="antall gater som testes med kollektivfelt")
     ap.add_argument("--vc", type=float, default=0.85, help="v/c-grense for flaskehals")
     ap.add_argument("--factor", type=float, default=1.5, help="kapasitetsfaktor i tiltaket")
-    ap.add_argument("--save-top", type=int, default=5, help="lagre så mange som scenario-filer")
+    ap.add_argument("--save-top", type=int, default=3, help="lagre så mange av hver type som scenario-filer")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
@@ -114,55 +115,101 @@ def main() -> None:
     rows = []
 
     def run(scen: Scenario, kind: str, extra: dict) -> None:
-        net_s, _ = apply(ctx.net, ctx.links, scen)
-        res = assign(net_s, ctx.od)
-        lost = float(ctx.od[~np.isfinite(res.od_time)].sum())
-        vh = summarize(net_s, res, ctx.od)["kjoretimer_veinett"]
+        s = run_scenario(scen, ctx, write=False)["summary"]
         rows.append({"type": kind, "tiltak": scen.name, **extra,
-                     "kjoretimer": vh, "spart_kjt_timer": round(base_vh - vh, 1),
-                     "spart_pct": round(100 * (base_vh - vh) / base_vh, 2),
-                     "tapte_turer": round(lost, 1)})
-        log.info("%-60s %+7.1f kjt-timer", scen.name, vh - base_vh)
+                     "kjoretimer": s["kjoretimer_scenario"], "spart_kjt_timer": round(-s["endring_kjoretimer"], 1),
+                     "spart_pct": round(-s["endring_kjoretimer_pct"], 2),
+                     "endring_bilturer": s["bilturer_scenario"] - s["bilturer_dagens"],
+                     "endring_kollektivreiser": s.get("kollektivreiser_scenario", 0) - s.get("kollektivreiser_dagens", 0),
+                     "spart_reisetid_alle_timer": s.get("spart_reisetid_alle_timer"),
+                     "endring_inntekter_kr": s.get("endring_inntekter_kr"),
+                     "netto_timer": s.get("netto_timer_inkl_inntekter"),
+                     "tapte_turer": s["tapte_turer_kjt"]})
+        log.info("%-60s %+7.1f kjt-timer, netto %+7.1f t", scen.name, s["endring_kjoretimer"],
+                 s.get("netto_timer_inkl_inntekter") or 0)
 
+    pct = round(100 * (args.factor - 1))
     for r in bn.head(args.n).itertuples():
-        scen = Scenario(name=f"Tiltak: +{round(100 * (args.factor - 1))} % kapasitet {r.flaskehals}",
+        scen = Scenario(name=f"Tiltak: +{pct} % kapasitet {r.flaskehals}",
                         description=(f"Flaskehals (v/c {r.maks_vc}, {r.antall_lenker} lenker, {r.lengde_m} m). "
-                                     f"Kapasiteten økes med {round(100 * (args.factor - 1))} %, "
-                                     "f.eks. ett ekstra felt eller et bedre kryss."),
+                                     f"Kapasiteten økes med {pct} %, f.eks. ett ekstra felt eller et bedre kryss."),
                         changes=[Change(action="capacity", links=list(r.lenker), factor=args.factor,
                                         both_directions=False)])
-        run(scen, "flaskehals", {"naer_modellgrensen": r.naer_modellgrensen, "maks_vc": r.maks_vc, "forsinkelse_i_dag": r.forsinkelse_kjt_timer,
-                                 "lenker": r.lenker, "lat": r.lat, "lon": r.lon, "scen": scen})
+        run(scen, "flaskehals", {"naer_modellgrensen": r.naer_modellgrensen, "maks_vc": r.maks_vc,
+                                 "forsinkelse_i_dag": r.forsinkelse_kjt_timer, "scen": scen})
 
-    for f in sorted(EXAMPLES.glob("plan_*.yaml")):
-        run(Scenario.load(f), "plan", {"scen": None})
+    # Kollektiv: dobbel frekvens på de mest brukte linjene
+    if ctx.tm is not None:
+        lines = line_table(ctx, ctx.tm.base_scenario(), ctx.cost0, ctx.load0)
+        for r in lines.head(args.n_lines).itertuples():
+            scen = Scenario(name=f"Tiltak: dobbel frekvens linje {r.linje}",
+                            description=(f"{r.type.capitalize()} {r.linje}: {r.avganger_dagens:g} -> "
+                                         f"{2 * r.avganger_dagens:g} avganger i timen i området. "
+                                         "Driftskostnaden er ikke regnet med."),
+                            changes=[Change(action="frequency", lines=[str(r.linje)], factor=2.0)])
+            run(scen, "kollektiv", {"scen": scen})
+        # Kollektiv: nytt kollektivfelt der bussene har mest forsinkelse i dag
+        bl = ctx.base_links
+        bl = bl[(bl.bus_vph > 0) & (bl.delay_min > 0.01)].copy()
+        bl["bus_delay"] = bl.bus_vph * bl.delay_min
+        bl["gate"] = bl.name.fillna(bl.ref.fillna(""))
+        for gate, g in bl[bl.gate != ""].groupby("gate").bus_delay.sum().sort_values(ascending=False) \
+                .head(args.n_buslanes).items():
+            ids = bl.link_id[(bl.gate == gate)].astype(int).tolist()
+            name = gate if not gate[0].isdigit() else f"vei {gate}"
+            scen = Scenario(name=f"Tiltak: nytt kollektivfelt {name}",
+                            description=(f"Bussene får eget felt der de står i kø i dag ({len(ids)} lenker, "
+                                         f"{g:.1f} bussminutter forsinkelse i timen). Bilene beholder sine felt."),
+                            changes=[Change(action="bus_lane", links=ids, take_lane=False, both_directions=False)])
+            run(scen, "kollektiv", {"scen": scen})
 
-    df = pd.DataFrame(rows).sort_values("spart_kjt_timer", ascending=False).reset_index(drop=True)
+    for f in sorted(EXAMPLES.glob("plan_*.yaml")) + sorted(EXAMPLES.glob("kollektiv_*.yaml")):
+        run(Scenario.load(f), "plan" if f.name.startswith("plan_") else "kollektiv (eksempel)", {"scen": None})
+
+    key = "netto_timer" if ctx.tm is not None else "spart_kjt_timer"
+    df = pd.DataFrame(rows).sort_values(key, ascending=False).reset_index(drop=True)
     out = config.output_dir() / "tiltak"
     out.mkdir(parents=True, exist_ok=True)
     pub = df.drop(columns=["scen"])
     pub.to_csv(out / "rangering.csv", index=False)
     (out / "rangering.json").write_text(json.dumps(
-        {"kjoretimer_dagens": base_vh, "kapasitetsfaktor": args.factor, "vc_grense": args.vc,
+        {"kjoretimer_dagens": base_vh, "kapasitetsfaktor": args.factor, "vc_grense": args.vc, "sortert_etter": key,
          "flaskehalser": bn.drop(columns=["lenker"]).to_dict("records"),
          "rangering": json.loads(pub.to_json(orient="records"))}, indent=2, ensure_ascii=False))
 
     TILTAK_DIR.mkdir(exist_ok=True)
     for f in TILTAK_DIR.glob("*.yaml"):
         f.unlink()
-    best = df[(df.type == "flaskehals") & (df.spart_kjt_timer > 0.5)].head(args.save_top)
+    # De beste av hver type (veinett og kollektiv), slik at begge vises i webappen
+    best = pd.concat([df[df.scen.notna() & (df[key] > 0.5) & (df.type == t)].head(args.save_top)
+                      for t in ("kollektiv", "flaskehals")]).sort_values(key, ascending=False)
     for k, r in enumerate(best.itertuples(), 1):
         s: Scenario = r.scen
+        ch = []
+        for c in s.changes:
+            d = {"action": c.action}
+            if c.links:
+                d["links"] = [int(i) for i in c.links]
+            if c.lines:
+                d["lines"] = c.lines
+            if c.action in ("capacity", "frequency", "fare"):
+                d["factor"] = c.factor
+            if c.action == "bus_lane":
+                d["take_lane"] = c.take_lane
+            d["both_directions"] = c.both_directions
+            ch.append(d)
+        edge = getattr(r, "naer_modellgrensen", False) is True
         d = {"name": f"Tiltak {k}: {s.name.removeprefix('Tiltak: ')}",
-             "description": s.description + f" Modellen gir {r.spart_kjt_timer} sparte kjøretimer i morgenrushet."
-             + (" NB: nær modellgrensen, usikkert resultat." if r.naer_modellgrensen else ""),
-             "changes": [{"action": "capacity", "links": [int(i) for i in s.changes[0].links],
-                          "factor": args.factor, "both_directions": False}]}
+             "description": s.description + f" Modellen gir {r.spart_kjt_timer} sparte kjøretimer og netto "
+             f"{r.netto_timer} sparte reisetimer for alle reisende i morgenrushet."
+             + (" NB: nær modellgrensen, usikkert resultat." if edge else ""),
+             "changes": ch}
         (TILTAK_DIR / f"tiltak_{k}.yaml").write_text(yaml.safe_dump(d, allow_unicode=True, sort_keys=False))
 
     pd.set_option("display.width", 220)
     print(f"\nDagens kjøretimer: {base_vh}")
-    print(pub[["type", "tiltak", "naer_modellgrensen", "spart_kjt_timer", "spart_pct", "tapte_turer"]].to_string(index=False))
+    print(pub[["type", "tiltak", "naer_modellgrensen", "spart_kjt_timer", "endring_bilturer",
+               "endring_kollektivreiser", "spart_reisetid_alle_timer", "netto_timer"]].to_string(index=False))
 
 
 if __name__ == "__main__":

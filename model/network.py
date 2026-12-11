@@ -32,6 +32,11 @@ class Network:
     dest_node: dict
     node_ids: np.ndarray   # osmid for nodeindeks < antall veinoder
     zone_ids: list = field(default_factory=list)
+    preload: np.ndarray | None = None   # fast last (pcu/t) per lenke, f.eks. busser
+    bus_vph: np.ndarray | None = None   # busser per time per lenke (kjøretøy, til tellinger)
+
+    def pre(self) -> np.ndarray | float:
+        return 0.0 if self.preload is None else self.preload
 
     def copy_with(self, **kw) -> "Network":
         d = dict(self.__dict__)

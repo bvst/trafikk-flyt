@@ -1,0 +1,8 @@
+name: "Kollektiv: 50 kr parkering i Lillestrøm sentrum"
+description: >-
+  Bilturer som ender i Lillestrøm sentrum betaler 50 kr mer for parkering. Inntektene
+  er ikke regnet som gevinst, så endringen i reisetid for alle reisende blir negativ.
+changes:
+  - action: parking
+    select: {area: [59.948, 59.962, 11.035, 11.062]}
+    nok: 50

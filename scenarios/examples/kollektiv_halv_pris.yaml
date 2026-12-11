@@ -1,0 +1,6 @@
+name: "Kollektiv: halv billettpris"
+description: >-
+  Billettprisen halveres for alle kollektivreiser (snittpris 25 kr per reise er antatt).
+changes:
+  - action: fare
+    factor: 0.5

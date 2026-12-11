@@ -1,0 +1,8 @@
+name: "Kollektiv: kollektivfelt i Strømsveien (tar et bilfelt)"
+description: >-
+  Som over, men kollektivfeltet tas fra bilene. Der Strømsveien har ett felt per
+  retning, blir gata stengt for bil og åpen for buss.
+changes:
+  - action: bus_lane
+    select: {name_contains: Strømsveien}
+    take_lane: true

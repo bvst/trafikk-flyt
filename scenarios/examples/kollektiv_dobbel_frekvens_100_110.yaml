@@ -1,0 +1,9 @@
+name: "Kollektiv: dobbel frekvens på linje 100 og 110"
+description: >-
+  Bussene 100 (Kjeller–Lillestrøm–Lørenskog–Oslo) og 110 (Lillestrøm–Strømmen–Oslo)
+  går dobbelt så ofte. Kortere ventetid gir flere kollektivreisende og færre bilturer.
+  Ekstra busser i veinettet er med. Driftskostnad er ikke regnet med.
+changes:
+  - action: frequency
+    lines: ["100", "110"]
+    factor: 2.0
