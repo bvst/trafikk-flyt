@@ -1,0 +1,29 @@
+# Mikrosimulering (SUMO) for Lillestrøm by. ANTAGELSER med mindre noe annet står.
+area:
+  # Lillestrøm by: sentrum, Lillestrømbrua/Nitelva bru, Varemessa, Rv 159 og Fetveien
+  # til Kjeller. 9 tellepunkter ligger innenfor.
+  south: 59.940
+  north: 59.974
+  west: 11.018
+  east: 11.085
+
+netconvert:
+  # Lyskryss: fra OSM (highway=traffic_signals). Lysprogram er ikke åpne data, så SUMO
+  # lager et standardprogram (syklus, grønntid fordelt likt) – ANTAGELSE.
+  tls_cycle_s: 90
+  tls_default_type: actuated     # trafikkstyrt (forlenger grønt ved kø), vanlig i Norge
+  # Vegklasser som tas med (samme som makromodellen)
+  keep_classes: [motorway, motorway_link, trunk, trunk_link, primary, primary_link,
+                 secondary, secondary_link, tertiary, tertiary_link, unclassified,
+                 residential, living_street, road]
+
+simulation:
+  warmup_s: 900        # 15 min oppvarming før timen som måles
+  hour_s: 3600
+  cooldown_s: 600
+  seed: 42
+  time_to_teleport_s: 300   # kjøretøy som står fast så lenge flyttes (SUMO-standard)
+  dua_iterations: 10        # iterasjoner i rutevalget (dynamisk likevekt)
+
+buses:
+  dwell_s: 20          # stopptid per holdeplass – ANTAGELSE (rutetabellen gir ikke dette)

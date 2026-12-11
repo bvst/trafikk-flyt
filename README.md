@@ -25,6 +25,7 @@ veinettet som fast last, og en logit-modell fordeler reisene mellom bil og kolle
 | 7 | Kollektiv trinn 1: busser fra rutetidene i veinettet, kollektivfelt og kollektivgate | ferdig |
 | 8 | Kollektiv trinn 2: kollektivnett, valg mellom bil og kollektiv med tilbakekobling | ferdig |
 | 9 | Ettermiddagsrushet 15–16 (egne tellinger, rutetider, kalibrering, scenarioer) | ferdig |
+| 10 | Mikrosimulering av Lillestrøm by i SUMO (kryss, kø, busser) – første versjon | ferdig |
 | – | NVDB-fartsgrenser (valgfritt) | ikke gjort |
 
 ## Oppsett og kjøring
@@ -56,6 +57,8 @@ Hvert steg kan også kjøres for seg:
 | `python -m scenarios.run min.yaml` | ett scenario | samme |
 | `python -m scenarios.tiltak` | tester flaskehalser (+50 %), dobbel frekvens og nye kollektivfelt, og rangerer | `output/tiltak/rangering.csv`, `scenarios/tiltak/` |
 | `python -m app.export_web` | data til webappen | `output/webapp/` |
+| `python -m micro.build_net` | SUMO-veinett for Lillestrøm by | `cache/micro/lillestrom.net.xml` |
+| `python -m micro.run` | SUMO: etterspørsel fra makromodellen, rutevalg, simulering, oppsummering | `output/micro/` |
 
 ## Webappen
 
@@ -99,6 +102,8 @@ model/                 soner, nettverk, etterspørsel, Frank-Wolfe, kalibrering,
                        transit.py (busser og kollektivnett), modechoice.py (bil/kollektiv)
 scenarios/             scenario-format, kjøring, examples/*.yaml
 app/                   kart (folium), webapp (web/), FastAPI-server, eksport
+micro/                 mikrosimulering i SUMO: nett, etterspørsel, kjøring, kart
+config/micro.yaml      område, lysregulering og simulering for SUMO              <- antagelser
 tests/                 enhetstester + sjekk av JS-løseren
 cache/  output/        nedlastede data og resultater (ikke i git)
 ```
@@ -458,12 +463,60 @@ Tiltakssøket finner andre flaskehalser om ettermiddagen: **Nordbyveien/Skjetten
 Sagdalen** (+50 % kapasitet: 18 t netto) og Trondheimsveien ved Hvam (12 t, nær grensen).
 Hyppigere avganger på buss 100, 310 og L1 er fortsatt de beste tiltakene.
 
+## Mikrosimulering av Lillestrøm by (SUMO)
+
+Makromodellen har ikke kryss. Derfor er Lillestrøm by (sentrum, Lillestrømbrua, Varemessa,
+Rv 159-krysset, Fetveien til Kjeller) også bygd i [SUMO](https://eclipse.dev/sumo/).
+SUMO simulerer hver bil og buss med felt, vikeplikt, rundkjøringer og lyskryss. Første
+versjon gir et grunnlag som senere kan sammenlignes med sanntidsdataene for bussene.
+
+```bash
+pip install eclipse-sumo sumolib       # står i requirements.txt
+python -m micro.run --rebuild          # nett + etterspørsel + rutevalg + simulering, ca. 8 min
+TRAFIKK_PERIODE=ettermiddag python -m micro.run --rebuild-demand
+python run_all.py --sumo               # eller alt sammen
+```
+
+**Slik er modellen bygd**
+
+| Del | Hvordan | Kilde / antagelse |
+|---|---|---|
+| Veinett | `netconvert` fra samme OSM-utdrag (BBBike), felt, svingefelt, svingeforbud, rundkjøringer | OSM. 1980 kanter, 898 noder, 18 rundkjøringer |
+| Lyskryss | de 14 signalene i OSM (7 kryss + gangfeltlys). Programmet er ikke åpne data: trafikkstyrt, 90 s syklus | ANTAGELSE (`config/micro.yaml`) |
+| Biler | delområde-uttrekk fra makromodellens likevekt: hver OD-rute som går gjennom området blir en tur fra der den kommer inn (eller sonen) til der den går ut | kalibrert OD (morgen/ettermiddag) |
+| Rutevalg i området | dynamisk likevekt i SUMO (`duaIterate`, 10 runder). SUMO velger selv rute ut fra kø og kryss | |
+| Busser | 37 rutemønstre, 115 busser per time fra rutetabellen, stopper 20 s ved hver holdeplass | Entur GTFS; stopptid ANTAGELSE |
+| Tid | 15 min oppvarming, timen som måles, 10 min nedkjøring | |
+
+**Resultater** (`output/micro/`, `output/ettermiddag/micro/`): `kart.html` (tidstap per gate og
+de 15 verste kryssene), `kryss.csv`, `tilfarter.csv`, `tellinger.csv`, `busser.csv`,
+`kanter.geojson` og `summary.json`. Tidstap i en kø regnes til krysset som stopper køen,
+og alle nodene i en rundkjøring regnes som ett kryss.
+
+| | Morgen 07–08 | Ettermiddag 15–16 |
+|---|---|---|
+| Bilturer i området i timen | 7358 | 7693 |
+| Snitt reisetid i området / tidstap | 8,2 / 4,3 min | 8,1 / 4,2 min |
+| Sum tidstap (kjøretøytimer) | 527 | 534 |
+| Median GEH, 9 tellepunkter: SUMO / makro | 4,1 / 1,3 | 7,5 / 2,0 |
+| Kryss med mest tidstap | Rælingstunnelen mot Lillestrømbrua (126 t, kø ~900 m), Nedre Rælingsveg/Strandvegen, Nedre Rælingsveg nordover | rundkjøringene i begge ender av Lillestrømbrua, Jernbanegata/Dynoveien, Nedre Rælingsveg |
+
+**Hvor god er den?** Dette er en første versjon. Den er ikke kalibrert mot kø eller reisetid ennå.
+- Rælingstunnelen (2775 mot 3067 telt), Isakbekken, Åråsen, Nitelva bru og Kjeller ligger nær tellingene.
+- **Dammensvika får for lite trafikk om morgenen** (644 mot 1308). Bilene fra Nedre Rælingsveg slipper for
+  dårlig inn i rundkjøringen sør for Lillestrømbrua, så køen der blir trolig for lang.
+- Rv 159 ved Varemessa får for lite trafikk om ettermiddagen (1115 mot 2090).
+- Mot slutten av perioden er det fortsatt mange biler i kø (morgen ~1800, ettermiddag ~2200). Rushet
+  er altså overbelastet i SUMO.
+- Neste steg: kalibrere kryssene (vikepliktsoppførsel, lysprogram) og sammenligne bussenes kjøretid med
+  sanntidsdataene som samles inn (`data/sanntid`).
+
 ## Begrensninger
 
 - **Statisk modell for én time.** Kø som bygger seg opp og forplanter seg bakover
   modelleres ikke; v/c > 1 betyr «mer enn kapasitet», ikke en kølengde.
-- **Ingen kryssmodell.** Svingebevegelser, lyskryss og vikeplikt er ikke med.
-  Kapasiteten ligger på strekningene.
+- **Ingen kryssmodell i makromodellen.** Svingebevegelser, lyskryss og vikeplikt er ikke med;
+  kapasiteten ligger på strekningene. For Lillestrøm by finnes SUMO-modellen (over), som har kryss.
 - **Reisemiddelvalg bare mellom bil og kollektiv.** Folk bytter ikke reisemål eller
   tidspunkt, og sykkel og gange er ikke med. Kollektivandelen i dag er antatt ut fra
   reisevaneundersøkelser, ikke målt per OD-par. Ingen trengsel om bord.

@@ -1,6 +1,7 @@
 """Kjør alle stegene i rekkefølge (bruker cache der data allerede er lastet ned).
 
-  python run_all.py
+  python run_all.py           # makromodellen (ca. 15 min)
+  python run_all.py --sumo    # + mikrosimulering av Lillestrøm by i SUMO (ca. 20 min ekstra)
 """
 import os
 import subprocess
@@ -27,6 +28,13 @@ STEPS = [
     ("Ettermiddag: tiltakssøk", ["-m", "scenarios.tiltak"], PM),
     ("Ettermiddag: eksport til webappen", ["-m", "app.export_web"], PM),
 ]
+
+if "--sumo" in sys.argv:
+    STEPS += [
+        ("SUMO: veinett for Lillestrøm by", ["-m", "micro.build_net"]),
+        ("SUMO: morgenrush", ["-m", "micro.run", "--rebuild-demand"]),
+        ("SUMO: ettermiddagsrush", ["-m", "micro.run", "--rebuild-demand"], PM),
+    ]
 
 for title, args, *env in STEPS:
     print(f"\n===== {title} =====", flush=True)

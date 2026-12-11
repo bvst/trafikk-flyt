@@ -13,3 +13,5 @@ scipy
 fastapi
 uvicorn
 pytest
+eclipse-sumo>=1.29   # mikrosimulering (valgfritt: python run_all.py --sumo)
+sumolib
