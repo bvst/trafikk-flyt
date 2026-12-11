@@ -76,9 +76,9 @@ def _fmt(v, nd=0):
 
 
 def loading_map(res: gpd.GeoDataFrame, counts: gpd.GeoDataFrame | None = None,
-                title: str = "Belastning morgenrush 07–08") -> folium.Map:
+                title: str | None = None) -> folium.Map:
     c = config.model_params()["loading_colors"]
-    m = base_map(title)
+    m = base_map(title or f"Belastning {config.model_params()['period']['name'].lower()}")
     p = pair_links(res, ["volume", "vc"])
     p["vc_max"] = p[["vc_ab", "vc_ba"]].max(axis=1)
     p["vol_sum"] = p[["volume_ab", "volume_ba"]].sum(axis=1, min_count=1)
@@ -110,7 +110,7 @@ def loading_map(res: gpd.GeoDataFrame, counts: gpd.GeoDataFrame | None = None,
                 continue
             g = r.geh
             col = "#1a9850" if g < 5 else "#f5c400" if g < 10 else "#d73027"
-            html = (f"<b>{r.trp_name}</b> ({r.road_ref})<br>Telling 07–08: {_fmt(r.count_h)} kjt/t (to veier, målt)"
+            html = (f"<b>{r.trp_name}</b> ({r.road_ref})<br>Telling {config.model_params()['period']['short']}: {_fmt(r.count_h)} kjt/t (to veier, målt)"
                     f"<br>Modell: {_fmt(r.model_h)} kjt/t<br>Avvik: {_fmt(r.diff_pct, 0)} %, GEH {_fmt(g, 1)}"
                     f"<br>Brukt til: {r.used_for}<br>ÅDT {int(r.aadt_year) if np.isfinite(r.aadt_year) else ''}: {_fmt(r.aadt)}")
             folium.CircleMarker([r.lat, r.lon], radius=8, color="#000", weight=2 if r.used_for == "validering" else 1,
@@ -118,7 +118,7 @@ def loading_map(res: gpd.GeoDataFrame, counts: gpd.GeoDataFrame | None = None,
                                 fill=True, fill_color=col, fill_opacity=0.95,
                                 popup=folium.Popup(html, max_width=280), tooltip=r.trp_name).add_to(fg)
         fg.add_to(m)
-    legend(m, "Belastning (v/c), morgenrush", [
+    legend(m, f"Belastning (v/c), {config.model_params()['period']['name'].lower()}", [
         (COLORS["green"], f"v/c ≤ {c['green_max']}"), (COLORS["yellow"], f"{c['green_max']}–{c['yellow_max']}"),
         (COLORS["red"], f"> {c['yellow_max']}")],
         "Linjebredde = trafikkmengde. Sirkler = tellepunkter, farget etter GEH (&lt;5 grønn, 5–10 gul, &gt;10 rød). "
@@ -128,7 +128,7 @@ def loading_map(res: gpd.GeoDataFrame, counts: gpd.GeoDataFrame | None = None,
 
 
 def diff_map(base: gpd.GeoDataFrame, scen: gpd.GeoDataFrame, closed: list[int], title: str) -> folium.Map:
-    m = base_map(title)
+    m = base_map(title or f"Belastning {config.model_params()['period']['name'].lower()}")
     d = base[["link_id", "u", "v", "length_m", "name", "ref", "road_class", "geometry"]].copy()
     d["diff"] = scen.volume.to_numpy() - base.volume.to_numpy()
     d["base"] = base.volume.to_numpy()

@@ -42,7 +42,7 @@ from .run import EXAMPLES, line_table, load_context, run_scenario
 from .scenario import Change, Scenario
 
 log = logging.getLogger(__name__)
-TILTAK_DIR = Path(__file__).parent / "tiltak"
+TILTAK_DIR = Path(__file__).parent / ("tiltak" + config.period_suffix())
 # Ekstra stedsnavn bare for å navngi flaskehalser (omtrentlige koordinater)
 LANDMARKS = {"Hvam": [59.9700, 10.9890], "Karihaugen": [59.9400, 10.9340], "Sagdalen": [59.9640, 10.9970],
              "Leirsund": [59.9890, 11.0920], "Nitelva bru/Kjeller": [59.9600, 11.0300],
@@ -201,7 +201,7 @@ def main() -> None:
         edge = getattr(r, "naer_modellgrensen", False) is True
         d = {"name": f"Tiltak {k}: {s.name.removeprefix('Tiltak: ')}",
              "description": s.description + f" Modellen gir {r.spart_kjt_timer} sparte kjøretimer og netto "
-             f"{r.netto_timer} sparte reisetimer for alle reisende i morgenrushet."
+             f"{r.netto_timer} sparte reisetimer for alle reisende i {config.model_params()['period']['name'].lower()}."
              + (" NB: nær modellgrensen, usikkert resultat." if edge else ""),
              "changes": ch}
         (TILTAK_DIR / f"tiltak_{k}.yaml").write_text(yaml.safe_dump(d, allow_unicode=True, sort_keys=False))

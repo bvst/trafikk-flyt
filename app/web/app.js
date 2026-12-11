@@ -17,7 +17,7 @@ const ACTION = { close: "Stengt", capacity: "Halv kapasitet", speed: "30 km/t", 
   bus_lane_take: "Kollektivfelt (bilene mister et felt)", transit_only: "Kollektivgate (stengt for bil)" };
 const actLabel = c => c.action === "bus_lane" && c.take_lane !== false ? ACTION.bus_lane_take : ACTION[c.action];
 
-const S = { data: null, base: null, scen: null, view: "base", engine: "browser", baseIsJs: false,
+const S = { period: "morgen", dataCache: {}, data: null, base: null, scen: null, view: "base", engine: "browser", baseIsJs: false,
             changes: [], featLayers: [], linkFeat: null, overlay: null, counts: null, buses: null, delay: null, busy: false };
 
 // ---------------------------------------------------------------- lasting
@@ -181,7 +181,7 @@ function drawCounts() {
     L.circleMarker([c.lat, c.lon], { radius: 8, color: "#000", weight: 1, dashArray: c.used_for === "validering" ? "3" : null,
       fillColor: col, fillOpacity: .95 })
       .bindPopup(`<div class="pop"><h3>${esc(c.name)}</h3><div class="m">${esc(c.ref)}</div>
-        Målt 07–08: <b>${fmt(c.count)}</b> kjt/t (begge retninger)<br>Modell: <b>${fmt(m)}</b> kjt/t<br>
+        Målt ${S.data.meta.period_short || "07–08"}: <b>${fmt(c.count)}</b> kjt/t (begge retninger)<br>Modell: <b>${fmt(m)}</b> kjt/t<br>
         GEH ${fmt(g, 1)} · brukt til ${esc(c.used_for)}${c.aadt ? `<br>ÅDT: ${fmt(c.aadt)}` : ""}</div>`)
       .addTo(S.counts);
   }
@@ -432,16 +432,17 @@ function initTransitPanel() {
   }
   const sorted = [...lines.values()].sort((a, b) => (a.mode === b.mode ? 0 : a.mode === "rail" ? -1 : 1) ||
     a.line.localeCompare(b.line, "nb", { numeric: true }));
-  $("#pt-line").innerHTML = sorted.map(r => `<option value="${esc(r.line)}">${r.mode === "rail" ? "Tog" : "Buss"} ${esc(r.line)} – ${fmt(r.trips, 0)} avg./t 07–08${r.name ? " · " + esc(r.name) : ""}</option>`).join("");
+  $("#pt-line").innerHTML = sorted.map(r => `<option value="${esc(r.line)}">${r.mode === "rail" ? "Tog" : "Buss"} ${esc(r.line)} – ${fmt(r.trips, 0)} avg./t ${S.data.meta.period_short || "07–08"}${r.name ? " · " + esc(r.name) : ""}</option>`).join("");
   if (lines.has("bus|100")) $("#pt-line").value = "100";
   for (const o of document.querySelectorAll("#delay-src option[value]")) {
     if (!o.value) continue;
-    const d = T.delay && T.delay[o.value];
-    if (!d) { o.disabled = true; if (o.value.startsWith("rt")) o.textContent += " – samles inn, kommer snart"; }
-    else if (d.days) o.textContent = o.textContent.replace("(sanntid)", `(sanntid, ${d.days} dager)`);
+    const d = T.delay && T.delay[o.value], base = o.dataset.label || (o.dataset.label = o.textContent);
+    o.disabled = !d;
+    o.textContent = !d ? base + (o.value.startsWith("rt") ? " – samles inn, kommer snart" : "")
+      : d.days ? base.replace("(sanntid)", `(sanntid, ${d.days} dager)`) : base;
   }
   const mc = T.mc.info;
-  $("#pt-info").textContent = `Rutetider fra Entur (${T.date}). I dag ${fmt(mc.kollektivturer)} kollektivreiser og ${fmt(mc.bilturer_med_valg + mc.bilturer_uten_valg)} bilturer 07–08 i modellen.`;
+  $("#pt-info").textContent = `Rutetider fra Entur (${T.date}). I dag ${fmt(mc.kollektivturer)} kollektivreiser og ${fmt(mc.bilturer_med_valg + mc.bilturer_uten_valg)} bilturer ${S.data.meta.period_short || "07–08"} i modellen.`;
 }
 const addChange = ch => { S.changes.push(ch); changesChanged(); };
 document.addEventListener("click", ev => {
@@ -509,19 +510,49 @@ $("#delay").addEventListener("click", ev => {
   document.querySelector(".mapwrap").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
+// ---------------------------------------------------------------- periode (morgen/ettermiddag)
+const DATA_FILE = { morgen: "data.json", ettermiddag: "data_ettermiddag.json" };
+function applyData(d) {
+  S.data = d;
+  S.changes = []; S.scen = null; S.baseIsJs = false;
+  const ev = TrafikkSolver.evaluate(d, [], d.base.volume);
+  S.base = { ...ev, volume: Float64Array.from(d.base.volume), odTime: d.base.od_time };
+  $("#preset").innerHTML = '<option value="">Velg et ferdig scenario …</option>' +
+    d.presets.map((p, i) => `<option value="${i}">${esc(p.name)}</option>`).join("");
+  for (const el of document.querySelectorAll(".per-name")) el.textContent = d.meta.period_name || "Morgenrush 07–08";
+  for (const el of document.querySelectorAll(".per-short")) el.textContent = d.meta.period_short || "07–08";
+  for (const p of ["morgen", "ettermiddag"]) $("#p-" + p).setAttribute("aria-pressed", String(p === S.period));
+  $("#results").hidden = true; $("#v-scen").disabled = $("#v-diff").disabled = true; $("#status").textContent = "";
+  initTransitPanel();
+  drawCounts(); showModelInfo(); showRanking(); setView("base"); changesChanged(); drawDelay();
+}
+async function switchPeriod(p) {
+  if (S.busy || p === S.period) return;
+  S.busy = true; changesChanged();
+  try {
+    progress(0.2, `Laster ${p === "morgen" ? "morgenrushet" : "ettermiddagsrushet"} …`);
+    const d = S.dataCache[p] || (S.dataCache[p] = await (await fetch(DATA_FILE[p])).json());
+    S.period = p;
+    S.engine = S.serverOk && p === "morgen" ? "server" : "browser";
+    $("#engine").textContent = S.engine === "server" ? "Beregning: Python-server" : "Beregning: i nettleseren";
+    applyData(d);
+    progress(null, "");
+  } catch (e) { progress(null, "Kunne ikke laste perioden: " + e.message); console.error(e); }
+  finally { S.busy = false; changesChanged(); }
+}
+for (const p of ["morgen", "ettermiddag"]) $("#p-" + p).addEventListener("click", () => switchPeriod(p));
+
 // ---------------------------------------------------------------- start
-window.trafikkApp = { state: S, map: () => map, openPopup };  // for feilsøking og tester
+window.trafikkApp = { state: S, map: () => map, openPopup, switchPeriod };  // for feilsøking og tester
 (async () => {
   try {
-    S.data = await loadJSON("data.json");
-    S.engine = (await detectServer()) ? "server" : "browser";
+    const d = await loadJSON("data.json");
+    S.dataCache.morgen = d; S.data = d;
+    S.serverOk = await detectServer();
+    S.engine = S.serverOk ? "server" : "browser";
     $("#engine").textContent = S.engine === "server" ? "Beregning: Python-server" : "Beregning: i nettleseren";
-    const ev = TrafikkSolver.evaluate(S.data, [], S.data.base.volume);
-    S.base = { ...ev, volume: Float64Array.from(S.data.base.volume), odTime: S.data.base.od_time };
     initMap();
-    S.data.presets.forEach((p, i) => $("#preset").insertAdjacentHTML("beforeend", `<option value="${i}">${esc(p.name)}</option>`));
-    initTransitPanel();
-    drawCounts(); showModelInfo(); showRanking(); restyle(); changesChanged();
+    applyData(d);
     $("#loading").remove();
   } catch (e) {
     $("#loading").textContent = "Kunne ikke laste modellen: " + e.message; console.error(e);

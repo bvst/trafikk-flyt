@@ -157,7 +157,7 @@ def bus_vph(patterns: dict, seg_links: list, L: int, trips_h: np.ndarray | None 
 
 def load_bus_routes(net: Network, links, nodes, force: bool = False) -> tuple[dict, list]:
     patterns = build_patterns()
-    f = config.cache_dir("transit") / "bus_links.json"
+    f = config.cache_dir("transit") / f"bus_links{config.period_suffix()}.json"
     sig = [len(links), len(nodes), patterns["date"], len(patterns["patterns"])]
     if f.exists() and not force:
         d = json.loads(f.read_text())

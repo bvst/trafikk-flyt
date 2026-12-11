@@ -1,0 +1,10 @@
+name: 'Tiltak 2: dobbel frekvens linje 310'
+description: 'Buss 310: 9 -> 18 avganger i timen i området. Driftskostnaden er ikke
+  regnet med. Modellen gir 26.8 sparte kjøretimer og netto 230.8 sparte reisetimer
+  for alle reisende i ettermiddagsrush 15–16.'
+changes:
+- action: frequency
+  lines:
+  - '310'
+  factor: 2.0
+  both_directions: true

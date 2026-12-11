@@ -43,7 +43,8 @@ function slug(name) {
     if (!p) { console.log(`(fant ikke ${name})`); continue; }
     t = Date.now();
     const s = await S.solve(data, p.changes, { gap: 1e-4, maxIter: 200 });
-    const f = path.join("output/scenarios", slug(p.name), "summary.json");
+    const sdir = data.meta.period && data.meta.period !== "morgen" ? `output/${data.meta.period}/scenarios` : "output/scenarios";
+    const f = path.join(sdir, slug(p.name), "summary.json");
     const q = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : {};
     const dvh = s.vehHours - r.vehHours, dcar = s.carTrips - r.carTrips;
     console.log(`${p.name} (${(Date.now() - t) / 1000}s)\n` +

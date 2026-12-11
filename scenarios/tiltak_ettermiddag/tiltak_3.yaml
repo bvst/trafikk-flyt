@@ -1,0 +1,10 @@
+name: 'Tiltak 3: dobbel frekvens linje L1'
+description: 'Tog L1: 8 -> 16 avganger i timen i området. Driftskostnaden er ikke
+  regnet med. Modellen gir 32.4 sparte kjøretimer og netto 179.8 sparte reisetimer
+  for alle reisende i ettermiddagsrush 15–16.'
+changes:
+- action: frequency
+  lines:
+  - L1
+  factor: 2.0
+  both_directions: true

@@ -133,14 +133,38 @@ def stats(df: pd.DataFrame) -> dict:
             "R2": round(float(r**2), 3) if np.isfinite(r) else None}
 
 
+def p_all() -> dict:
+    return config.model_params()
+
+
+def _morning_transposed(net, counts) -> np.ndarray:
+    """Startmatrise for ettermiddagen: morgenens kalibrerte OD speilet (j -> i),
+    skalert med forholdet mellom tellingene i denne perioden og om morgenen."""
+    base = config.output_dir(any_period=True) / "base"
+    f = base / "od_calibrated.npy"
+    if not f.exists():
+        raise SystemExit("Kalibrer morgenrushet først: python -m model.calibration")
+    if not np.array_equal(np.load(base / "zone_ids.npy"), np.array(net.zone_ids)):
+        raise SystemExit("Sonene i morgenmodellen er ikke de samme – kalibrer morgenen på nytt")
+    od = np.load(f).T.copy()
+    am = gpd.read_file(base / "counts.gpkg")[["trp_id", "count_h"]].rename(columns={"count_h": "am"})
+    m = counts[["trp_id", "count_h"]].merge(am, on="trp_id").dropna()
+    scale = float(m.count_h.sum() / m.am.sum())
+    log.info("Startmatrise: morgenens OD speilet, skalert med %.3f (tellinger %d punkter)", scale, len(m))
+    return od * scale
+
+
 def calibrate() -> dict:
     p = config.model_params()["calibration"]
     links, nodes, zones, net = prepare()
-    o, d = trip_ends(zones)
-    skim = free_flow_skim(net)
-    od0 = gravity(o, d, skim)
-
     counts = match_counts(links, load_counts())
+    if p_all().get("prior") == "morning_transposed":
+        od0 = _morning_transposed(net, counts)
+    else:
+        o, d = trip_ends(zones)
+        skim = free_flow_skim(net)
+        od0 = gravity(o, d, skim)
+
     counts["used_for"] = np.where(_validation_mask(counts), "validering", "kalibrering")
     usable = counts.count_h.notna() & (counts.n_dirs > 0)
     calib = counts[usable & (counts.used_for == "kalibrering")].reset_index(drop=True)

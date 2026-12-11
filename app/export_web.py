@@ -101,7 +101,8 @@ def build_data(ctx) -> dict:
     places = report_zones(zones)
     presets = []
     sdir = Path(__file__).parent.parent / "scenarios"
-    files = sorted((sdir / "examples").glob("plan_*.yaml")) + sorted((sdir / "tiltak").glob("*.yaml")) \
+    files = sorted((sdir / "examples").glob("plan_*.yaml")) \
+        + sorted((sdir / ("tiltak" + config.period_suffix())).glob("*.yaml")) \
         + sorted(f for f in (sdir / "examples").glob("*.yaml") if not f.name.startswith("plan_"))
     for f in files:
         s = Scenario.load(f)
@@ -125,7 +126,8 @@ def build_data(ctx) -> dict:
     mp = config.model_params()
     return {
         "meta": {
-            "title": "Trafikkmodell Lillestrøm – morgenrush 07–08",
+            "title": f"Trafikkmodell Lillestrøm – {mp['period']['name'].lower()}",
+            "period": config.period(), "period_name": mp["period"]["name"], "period_short": mp["period"]["short"],
             "bbox": config.bbox(),
             "bpr": [mp["assignment"]["bpr_alpha"], mp["assignment"]["bpr_beta"]],
             "colors": mp["loading_colors"],
@@ -271,14 +273,15 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     ctx = load_context()
     data = build_data(ctx)
-    out = config.output_dir() / "webapp"
+    out = config.output_dir(any_period=True) / "webapp"
     out.mkdir(exist_ok=True)
-    (out / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    name = f"data{config.period_suffix()}.json"
+    (out / name).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     for f in WEB_SRC.iterdir():
         if f.is_file():
             shutil.copy(f, out / f.name)
-    size = (out / "data.json").stat().st_size / 1e6
-    print(f"Webapp skrevet til {out} (data.json {size:.1f} MB)")
+    size = (out / name).stat().st_size / 1e6
+    print(f"Webapp skrevet til {out} ({name} {size:.1f} MB)")
 
 
 if __name__ == "__main__":

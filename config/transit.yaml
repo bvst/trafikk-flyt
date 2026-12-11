@@ -50,3 +50,9 @@ mode_choice:
   # Løkke mellom trafikkfordeling og reisemiddelvalg
   max_iterations: 8
   tolerance: 0.0005            # stopp når bilturene endres mindre enn 0,05 %
+
+# Ettermiddagsrushet (TRAFIKK_PERIODE=ettermiddag)
+periods:
+  ettermiddag:
+    gtfs:
+      period_min: [900, 960]     # 15:00–16:00

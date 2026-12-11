@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trafikkmodell Lillestrøm</title>
-<meta name="claude:search" content="Interaktiv trafikkmodell for Lillestrøm i morgenrushet. Trykk på en vei i kartet for å stenge den eller endre kapasitet og fart, kjør modellen på nytt og se hvor trafikken øker og går ned. Viser belastning i grønt, gult og rødt, topp 10-liste og reisetider. Et trafikkplanleggingsverktøy med kart.">
+<meta name="claude:search" content="Interaktiv trafikkmodell for Lillestrøm i morgen- og ettermiddagsrushet. Trykk på en vei i kartet for å stenge den eller endre kapasitet og fart, kjør modellen på nytt og se hvor trafikken øker og går ned. Viser belastning i grønt, gult og rødt, topp 10-liste og reisetider. Et trafikkplanleggingsverktøy med kart.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
@@ -82,11 +82,15 @@ summary{cursor:pointer;font:600 15px "Inter Tight",Inter,sans-serif;min-height:4
 <body>
 <div class="app">
   <header>
-    <div><h1>Trafikkmodell Lillestrøm</h1><div class="sub">Morgenrush 07–08 · bil, buss og tog · trykk på en vei for å endre den</div></div>
+    <div><h1>Trafikkmodell Lillestrøm</h1><div class="sub"><span class="per-name">Morgenrush 07–08</span> · bil, buss og tog · trykk på en vei for å endre den</div></div>
     <div class="sub" id="engine">Laster …</div>
   </header>
   <div class="mapwrap"><div id="map"></div><div class="legend" id="legend"></div><div id="loading">Laster modellen …</div></div>
   <aside>
+    <div class="seg" role="group" aria-label="Rushperiode">
+      <button id="p-morgen" aria-pressed="true">Morgen 07–08</button>
+      <button id="p-ettermiddag" aria-pressed="false">Ettermiddag 15–16</button>
+    </div>
     <div class="seg" role="group" aria-label="Visning">
       <button id="v-base" aria-pressed="true">I dag</button>
       <button id="v-scen" aria-pressed="false" disabled>Scenario</button>
@@ -136,7 +140,7 @@ summary{cursor:pointer;font:600 15px "Inter Tight",Inter,sans-serif;min-height:4
     <details id="rank-box" open hidden>
       <summary>Planer og tiltak, rangert</summary>
       <div class="scroll"><table id="rank"><thead><tr><th>Tiltak / plan</th><th class="n">Spart kjt-timer</th><th class="n">Netto spart reisetid</th></tr></thead><tbody></tbody></table></div>
-      <p class="hint">Spart kjt-timer: bilenes kjøretimer i veinettet 07–08 (positivt = mindre kø). Netto spart reisetid: alle reisende,
+      <p class="hint">Spart kjt-timer: bilenes kjøretimer i veinettet i rushtimen (positivt = mindre kø). Netto spart reisetid: alle reisende,
         bil og kollektiv, i timer, inkludert endring i billett- og parkeringsinntekter regnet om med 100 kr/t. Sortert etter netto.
         Byggekostnader er ikke med. <i>G</i> = nær modellgrensen, usikkert. Trykk på en rad for å laste scenarioet.</p>
     </details>
@@ -148,7 +152,7 @@ summary{cursor:pointer;font:600 15px "Inter Tight",Inter,sans-serif;min-height:4
       <div id="lines-box" hidden>
         <h2>Kollektivlinjer</h2>
         <div class="scroll"><table id="lines"><thead><tr><th>Linje</th><th class="n">Avg./t</th><th class="n">Kjøretid</th><th class="n">Pass. i dag</th><th class="n">Endring</th></tr></thead><tbody></tbody></table></div>
-        <p class="hint">Kjøretid i minutter innenfor modellområdet, passasjerer 07–08 som går på i området. Største endringer først.</p>
+        <p class="hint">Kjøretid i minutter innenfor modellområdet, passasjerer i rushtimen som går på i området. Største endringer først.</p>
       </div>
       <h2>Topp 10: størst økning</h2>
       <div class="scroll"><table id="top"><thead><tr><th>Vei</th><th class="n">I dag</th><th class="n">Scenario</th><th class="n">Endring</th><th class="n">v/c</th></tr></thead><tbody></tbody></table></div>
@@ -163,7 +167,7 @@ summary{cursor:pointer;font:600 15px "Inter Tight",Inter,sans-serif;min-height:4
       <div id="calib"></div>
       <h2>Tellepunkter (målt) mot modellen</h2>
       <div class="scroll"><table id="counts"><thead><tr><th>Tellepunkt</th><th class="n">Målt</th><th class="n">Modell</th><th class="n">GEH</th></tr></thead><tbody></tbody></table></div>
-      <p class="hint">Timetrafikk 07–08 begge retninger, median av typiske hverdager. GEH under 5 regnes som godt. <i>V</i> = brukt kun til validering.</p>
+      <p class="hint">Timetrafikk <span class="per-short">07–08</span> begge retninger, median av typiske hverdager. GEH under 5 regnes som godt. <i>V</i> = brukt kun til validering.</p>
       <h2>Hva er målt og hva er antatt</h2>
       <ul class="hint">
         <li><b>Målt:</b> tellinger (trafikkdata.no), bosatte og sysselsatte (SSB).</li>

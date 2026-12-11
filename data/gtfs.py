@@ -147,7 +147,7 @@ def choose_date(feeds: dict) -> str:
 
 
 def build_patterns(force: bool = False) -> dict:
-    out_f = config.cache_dir("transit") / "patterns.json"
+    out_f = config.cache_dir("transit") / f"patterns{config.period_suffix()}.json"
     if out_f.exists() and not force:
         return json.loads(out_f.read_text())
     p = config.transit_params()["gtfs"]

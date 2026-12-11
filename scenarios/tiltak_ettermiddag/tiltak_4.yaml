@@ -1,0 +1,55 @@
+name: 'Tiltak 4: +50 % kapasitet Nordbyveien / Skjettenveien, vei 158 (ved Sagdalen)'
+description: Flaskehals (v/c 1.75, 46 lenker, 3922 m). Kapasiteten økes med 50 %,
+  f.eks. ett ekstra felt eller et bedre kryss. Modellen gir 15.5 sparte kjøretimer
+  og netto 18.1 sparte reisetimer for alle reisende i ettermiddagsrush 15–16.
+changes:
+- action: capacity
+  links:
+  - 449
+  - 451
+  - 453
+  - 455
+  - 456
+  - 458
+  - 462
+  - 465
+  - 468
+  - 471
+  - 978
+  - 999
+  - 1000
+  - 2332
+  - 2604
+  - 2669
+  - 2726
+  - 2728
+  - 2985
+  - 3022
+  - 3332
+  - 3427
+  - 3739
+  - 3741
+  - 4137
+  - 4138
+  - 4582
+  - 4641
+  - 4924
+  - 4926
+  - 4927
+  - 4929
+  - 4930
+  - 5153
+  - 5929
+  - 6857
+  - 6859
+  - 6863
+  - 6865
+  - 6869
+  - 6874
+  - 6876
+  - 7415
+  - 7416
+  - 7418
+  - 7433
+  factor: 1.5
+  both_directions: false

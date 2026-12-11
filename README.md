@@ -24,6 +24,7 @@ veinettet som fast last, og en logit-modell fordeler reisene mellom bil og kolle
 | 6 | Kjente planer som scenarioer + automatisk tiltakssøk | ferdig |
 | 7 | Kollektiv trinn 1: busser fra rutetidene i veinettet, kollektivfelt og kollektivgate | ferdig |
 | 8 | Kollektiv trinn 2: kollektivnett, valg mellom bil og kollektiv med tilbakekobling | ferdig |
+| 9 | Ettermiddagsrushet 15–16 (egne tellinger, rutetider, kalibrering, scenarioer) | ferdig |
 | – | NVDB-fartsgrenser (valgfritt) | ikke gjort |
 
 ## Oppsett og kjøring
@@ -395,6 +396,67 @@ morgenen, mens E6, Skedsmokorset og Hvam har mindre.
 alt-eller-ingenting: alle mellom to soner tar raskeste reisevei. Derfor kan
 passasjerer hoppe mellom parallelle linjer. Summen over flere linjer er sikrere enn
 tallet for én linje.
+
+## Ettermiddagsrushet (15–16)
+
+Hele modellen finnes også for ettermiddagen. Velg periode med en miljøvariabel:
+
+```bash
+TRAFIKK_PERIODE=ettermiddag python -m data.trafikkdata     # tellinger 15–16
+TRAFIKK_PERIODE=ettermiddag python -m model.calibration    # rutetider 15–16 + kalibrering
+TRAFIKK_PERIODE=ettermiddag python -m scenarios.run --all
+TRAFIKK_PERIODE=ettermiddag python -m scenarios.tiltak     # lagrer i scenarios/tiltak_ettermiddag/
+TRAFIKK_PERIODE=ettermiddag python -m app.export_web       # output/webapp/data_ettermiddag.json
+```
+
+Resultatene havner i `output/ettermiddag/`. Overstyringene står under `periods:` i
+`config/model.yaml` og `config/transit.yaml`. `run_all.py` kjører begge periodene.
+I webappen velger du **Morgen 07–08** eller **Ettermiddag 15–16** øverst.
+
+**Hvorfor 15–16:** timen med mest trafikk på tellepunktene i området (se over).
+
+**Startmatrise:** morgenens kalibrerte OD-matrise speilet (turen hjem er morgenturen
+motsatt vei), skalert med forholdet mellom tellingene 15–16 og 07–08 (1,12). Den treffer
+allerede ganske godt før kalibreringen (median GEH 9,0, R² 0,93), og kalibreringen mot
+tellingene 15–16 justerer resten (handel, henting, fritid).
+
+| | Punkter | Median GEH | GEH < 5 | Snitt abs. avvik | R² |
+|---|---|---|---|---|---|
+| Før, kalibreringspunkter | 27 | 9,0 | 33 % | 26 % | 0,93 |
+| Før, valideringspunkter | 8 | 8,3 | 38 % | 30 % | 0,92 |
+| Etter, kalibreringspunkter | 27 | 1,7 | 78 % | 6 % | 0,98 |
+| **Etter, valideringspunkter** | 8 | 11,0 | 38 % | 36 % | 0,91 |
+
+Valideringspunktene blir litt dårligere av kalibreringen (8,3 → 11,0): justeringen mot
+kalibreringspunktene flytter trafikk bort fra Solheimveien i Lørenskog sentrum (modellen
+har 400 mot 1258 talt) og til Nordbyveien (2315 mot 1368). Ettermiddagen er altså ikke
+sikrere enn morgenen; resultatene bør leses med samme forsiktighet.
+
+**Morgen og ettermiddag sammenlignet:**
+
+| | Morgen 07–08 | Ettermiddag 15–16 |
+|---|---|---|
+| Bilturer | 24 489 | 28 350 (+16 %) |
+| Kollektivreiser | 6 619 | 7 765 |
+| Kjøretimer i veinettet | 3 539 | 3 939 (+11 %) |
+| Lenker over kapasitet (v/c > 1) | 44 | 90 |
+
+| Scenario | Morgen: kjøretimer / netto | Ettermiddag: kjøretimer / netto |
+|---|---|---|
+| Halv billettpris | −184 t / 272 t | −215 t / 328 t |
+| Dobbel frekvens buss 100 og 110 | −33 t / 262 t | −38 t / 300 t |
+| L1-toget dobbelt så ofte | −30 t / 169 t | −32 t / 180 t |
+| Steng Lillestrømbrua | +109 t / −112 t | +124 t / −127 t |
+| Ny Glomma-bru Fetsund | −0,6 t / 0,7 t | −0,8 t / 0,9 t |
+| Jonas Lies gate kollektivgate | +4,8 t / −4,8 t | +9,7 t / −10,1 t |
+| Kollektivfelt Strømsveien, tar et bilfelt | +167 t / −160 t | +231 t / −214 t |
+
+Det samme mønsteret, men større utslag om ettermiddagen fordi det er mer trafikk.
+**Fetsund-brua gir fortsatt nesten ingenting** i modellen, også om ettermiddagen: brua
+har v/c rundt 0,6. Køen der sitter trolig i kryssene, som modellen ikke har.
+Tiltakssøket finner andre flaskehalser om ettermiddagen: **Nordbyveien/Skjettenveien ved
+Sagdalen** (+50 % kapasitet: 18 t netto) og Trondheimsveien ved Hvam (12 t, nær grensen).
+Hyppigere avganger på buss 100, 310 og L1 er fortsatt de beste tiltakene.
 
 ## Begrensninger
 

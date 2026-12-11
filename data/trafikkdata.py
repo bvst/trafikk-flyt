@@ -83,7 +83,7 @@ def fetch_point_volumes(trp_id: str, force=False, year: int | None = None) -> di
     q = ('{ trafficData(trafficRegistrationPointId: "%s") { volume { %s '
          "average { daily { byYear { year total { volume { average } coverage { percentage } } } } } } } }"
          % (trp_id, " ".join(parts)))
-    suffix = f"_{year}" if year else ""
+    suffix = (f"_{year}" if year else "") + (f"_h{hour}" if hour != 7 else "")
     return _cached(f"vol_{trp_id}{suffix}", lambda: _gql(q), force)
 
 
@@ -147,7 +147,7 @@ def main() -> None:
     c = load_counts()
     pd.set_option("display.width", 200)
     print(c[["trp_id", "trp_name", "road_ref", "count_h", "count_days", "count_period", "aadt", "aadt_year"]].to_string())
-    print(f"\n{c.count_h.notna().sum()} av {len(c)} punkter har gyldig timetrafikk 07–08")
+    print(f"\n{c.count_h.notna().sum()} av {len(c)} punkter har gyldig timetrafikk {config.model_params()['period']['short']}")
 
 
 if __name__ == "__main__":

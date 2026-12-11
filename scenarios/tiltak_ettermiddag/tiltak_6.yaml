@@ -1,0 +1,23 @@
+name: 'Tiltak 6: +50 % kapasitet Sykehusveien, vei 1524 (2 km fra Strømmen)'
+description: 'Flaskehals (v/c 1.73, 13 lenker, 508 m). Kapasiteten økes med 50 %,
+  f.eks. ett ekstra felt eller et bedre kryss. Modellen gir 2.9 sparte kjøretimer
+  og netto 4.8 sparte reisetimer for alle reisende i ettermiddagsrush 15–16. NB: nær
+  modellgrensen, usikkert resultat.'
+changes:
+- action: capacity
+  links:
+  - 144
+  - 145
+  - 147
+  - 1029
+  - 1031
+  - 1033
+  - 1037
+  - 3139
+  - 6349
+  - 6351
+  - 7239
+  - 7240
+  - 7462
+  factor: 1.5
+  both_directions: false

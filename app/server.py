@@ -23,7 +23,7 @@ from scenarios.run import _full, benefit_hours, line_table, load_context, report
 from scenarios.scenario import Change, Scenario
 
 log = logging.getLogger(__name__)
-WEB = config.output_dir() / "webapp"
+WEB = config.output_dir(any_period=True) / "webapp"
 
 
 class ChangeIn(BaseModel):

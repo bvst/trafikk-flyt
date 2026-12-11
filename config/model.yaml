@@ -4,7 +4,20 @@
 
 period:
   name: "Morgenrush 07–08"
+  short: "07–08"
   hours: 1.0
+
+# Ettermiddagsrushet (TRAFIKK_PERIODE=ettermiddag): overstyrer verdiene over.
+# Timen 15–16 har mest trafikk på tellepunktene i området (12 hverdager okt.–nov. 2026:
+# 15–16 = 100, 14–15 = 92, 16–17 = 93, 07–08 = 89).
+periods:
+  ettermiddag:
+    period: {name: "Ettermiddagsrush 15–16", short: "15–16"}
+    counts: {hour: 15}
+    # Startmatrise før kalibrering: morgenens kalibrerte OD-matrise speilet (turen hjem er
+    # morgenturen motsatt vei), skalert med forholdet mellom tellingene 15–16 og 07–08.
+    # Kalibreringen mot tellingene 15–16 justerer resten (handel, henting, fritid).
+    prior: morning_transposed
 
 ssb:
   # Målte data fra SSB (registerbasert), 250 m-ruter, EPSG:25833.
