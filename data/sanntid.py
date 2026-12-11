@@ -1,8 +1,13 @@
 """Målt bussforsinkelse fra Enturs sanntidsdata.
 
-  python -m data.sanntid hent rush      # kjør etter ca. 09:30: avganger 06:30–09:30 i dag
-  python -m data.sanntid hent ettermiddag  # kjør etter ca. 17:45: avganger 14:00–17:30 i dag
-  python -m data.sanntid hent kveld     # kjør etter ca. 21:30: avganger 18:30–21:30 i dag
+  python -m data.sanntid hent auto      # perioden som pågår eller nettopp er ferdig
+  python -m data.sanntid hent rush      # avganger 06:30–09:30 i dag
+  python -m data.sanntid hent ettermiddag  # avganger 14:00–17:30 i dag
+  python -m data.sanntid hent kveld     # avganger 18:30–21:30 i dag
+
+VIKTIG: API-et beholder faktiske tider bare i omtrent en time etter passeringen. Hent derfor
+hver time i perioden (f.eks. 07:41, 08:41, 09:41). Hver henting slås sammen med det som
+allerede ligger i dagens fil.
   python -m data.sanntid oppsummer      # forsinkelse per holdeplasspar, alle dager samlet
 
 Enturs reiseplanlegger-API (åpent, krever bare en klientnavn-header) gir for hver
@@ -111,11 +116,36 @@ def fetch(period: str, day: dt.date | None = None) -> Path:
     df = pd.DataFrame(rows).round(3)
     DIR.mkdir(exist_ok=True)
     f = DIR / f"{day.isoformat()}_{period}.csv.gz"
+    if f.exists() and len(df):
+        df = merge(pd.read_csv(f), df)
     with gzip.open(f, "wt", encoding="utf-8") as fh:
         df.to_csv(fh, index=False)
     n_act = int(df.actual_arr.notna().sum()) if len(df) else 0
     log.info("Lagret %s: %d passeringer, %d med faktisk tid", f.name, len(df), n_act)
     return f
+
+
+def merge(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
+    """Slå sammen to hentinger samme dag: én rad per (tur, holdeplass, posisjon), og faktisk
+    tid fra den hentingen som har den (API-et glemmer faktiske tider etter ca. en time)."""
+    key = ["journey", "quay", "pos"]
+    both = pd.concat([old, new], ignore_index=True)
+    both["_has"] = both.actual_arr.notna() | both.actual_dep.notna()
+    both = both.sort_values("_has", kind="stable")       # rader med faktisk tid sist
+    out = both.drop_duplicates(key, keep="last").drop(columns="_has")
+    return out.sort_values(["quay", "aimed_arr"]).reset_index(drop=True)
+
+
+def current_period(now: dt.datetime | None = None) -> str | None:
+    """Perioden som pågår eller sluttet for under en time siden (for timevis henting)."""
+    now = now or dt.datetime.now(TZ)
+    m = now.hour * 60 + now.minute
+    for name, (hhmm, rng) in PERIODS.items():
+        h, mi = map(int, hhmm.split(":"))
+        start = h * 60 + mi
+        if start <= m <= start + rng / 60 + 60:
+            return name
+    return None
 
 
 def runs() -> pd.DataFrame:
@@ -174,14 +204,18 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     h = sub.add_parser("hent")
-    h.add_argument("periode", choices=list(PERIODS))
+    h.add_argument("periode", choices=list(PERIODS) + ["auto"])
     h.add_argument("--dato", help="YYYY-MM-DD (standard i dag)")
     o = sub.add_parser("oppsummer")
     o.add_argument("periode", nargs="?", default="rush", choices=["rush", "ettermiddag"])
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if a.cmd == "hent":
-        fetch(a.periode, dt.date.fromisoformat(a.dato) if a.dato else None)
+        per = current_period() if a.periode == "auto" else a.periode
+        if per is None:
+            print("Ingen innsamlingsperiode nå (rush 06:30–10:30, ettermiddag 14:00–18:30, kveld 18:30–22:30)")
+            return
+        fetch(per, dt.date.fromisoformat(a.dato) if a.dato else None)
     else:
         d = realtime_delay(a.periode)
         if not d:
