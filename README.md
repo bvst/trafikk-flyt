@@ -364,6 +364,24 @@ kø, og fordi modellen ikke har kryss. I virkeligheten står bussene mest i kø 
 og ved påkjøringer, så gevinsten er trolig for lav. Tar kollektivfeltet et bilfelt,
 taper bilistene mye mer enn bussene vinner.
 
+### Hvor står bussene i kø?
+
+Modellen har ingen kryss, så den kan ikke selv si hvor bussene blir forsinket. Webappen
+har derfor et eget kartlag, **Hvor står bussene i kø?**, med to kilder:
+
+- **Planlagt rushforsinkelse** (`python -m data.gtfs`, `rush_delay`): Ruters planlagte
+  kjøretid mellom to holdeplasser kl. 07–08 minus samme strekning etter kl. 19.
+  Ruter legger inn ekstra tid der bussene pleier å bli forsinket. Grovt, fordi
+  rutetabellen er i hele minutter. Til sammen bare ca. 290 bussminutter ekstra i
+  timen i hele området. Mest på Lørenskog sentrum → Knatten, Ahus → Vittenberg,
+  Kjeller bru, Strømmen–Kjeller, Brauterkrysset og innkjøringen til bussterminalen.
+- **Målt rushforsinkelse** (`data/sanntid.py`): faktiske passeringstider fra Enturs
+  sanntidsdata (reiseplanlegger-API-et), hentet hver hverdag etter morgenrushet
+  (`python -m data.sanntid hent rush`) og om kvelden (`... hent kveld`). Lagres i
+  `data/sanntid/`. Forsinkelse = median faktisk kjøretid 07–08 minus median om
+  kvelden 19–21:30. Juleferien tas ikke med. `python -m data.sanntid oppsummer`
+  viser de verste strekningene; `python -m app.export_web` legger dem i kartet.
+
 **Passasjertall per linje** (`linjer.csv` i hvert scenario og i webappen) er fordelt
 alt-eller-ingenting: alle mellom to soner tar raskeste reisevei. Derfor kan
 passasjerer hoppe mellom parallelle linjer. Summen over flere linjer er sikrere enn

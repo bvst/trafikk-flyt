@@ -18,7 +18,7 @@ const ACTION = { close: "Stengt", capacity: "Halv kapasitet", speed: "30 km/t", 
 const actLabel = c => c.action === "bus_lane" && c.take_lane !== false ? ACTION.bus_lane_take : ACTION[c.action];
 
 const S = { data: null, base: null, scen: null, view: "base", engine: "browser", baseIsJs: false,
-            changes: [], featLayers: [], linkFeat: null, overlay: null, counts: null, buses: null, busy: false };
+            changes: [], featLayers: [], linkFeat: null, overlay: null, counts: null, buses: null, delay: null, busy: false };
 
 // ---------------------------------------------------------------- lasting
 async function loadJSON(url) {
@@ -76,6 +76,7 @@ function initMap() {
   const order = d.features.map((f, i) => i).sort((i, j) => d.links.cls[d.features[j][0]] - d.links.cls[d.features[i][0]]);
   for (const i of order) S.featLayers[i].addTo(map);
   S.buses = L.layerGroup();
+  S.delay = L.layerGroup().addTo(map);
   S.overlay = L.layerGroup().addTo(map);
   S.counts = L.layerGroup();
 }
@@ -165,6 +166,10 @@ function drawLegend() {
   }
   if ($("#show-bus") && $("#show-bus").checked)
     el.innerHTML += `<div><i style="background:#7b3294"></i>Busser (bredde = busser/t)</div>`;
+  if ($("#delay-src") && $("#delay-src").value)
+    el.innerHTML += `<b style="display:block;margin-top:4px">Bussforsinkelse 07–08</b>
+      <div><i style="background:${DELAY_COL[0]}"></i>&lt; 0,25 min per buss</div><div><i style="background:${DELAY_COL[1]}"></i>0,25–0,75</div>
+      <div><i style="background:${DELAY_COL[2]}"></i>0,75–1,5</div><div><i style="background:${DELAY_COL[3]}"></i>&gt; 1,5</div>`;
 }
 
 function drawCounts() {
@@ -429,6 +434,10 @@ function initTransitPanel() {
     a.line.localeCompare(b.line, "nb", { numeric: true }));
   $("#pt-line").innerHTML = sorted.map(r => `<option value="${esc(r.line)}">${r.mode === "rail" ? "Tog" : "Buss"} ${esc(r.line)} – ${fmt(r.trips, 0)} avg./t 07–08${r.name ? " · " + esc(r.name) : ""}</option>`).join("");
   if (lines.has("bus|100")) $("#pt-line").value = "100";
+  const rt = $("#delay-src option[value=rt]");
+  if (!T.delay_rt) { rt.disabled = true; rt.textContent = "Målt rushforsinkelse (sanntid) – samles inn, kommer snart"; }
+  else rt.textContent = `Målt rushforsinkelse (sanntid, ${T.delay_rt.days} dager)`;
+  if (!T.delay_plan) $("#delay-src option[value=plan]").disabled = true;
   const mc = T.mc.info;
   $("#pt-info").textContent = `Rutetider fra Entur (${T.date}). I dag ${fmt(mc.kollektivturer)} kollektivreiser og ${fmt(mc.bilturer_med_valg + mc.bilturer_uten_valg)} bilturer 07–08 i modellen.`;
 }
@@ -445,6 +454,56 @@ document.addEventListener("click", ev => {
   else if (k === "park") addChange({ action: "parking", zones: S.data.transit.sentrum_zones, nok: 50, label: "50 kr parkering i Lillestrøm sentrum" });
 });
 document.addEventListener("change", ev => { if (ev.target.id === "show-bus") restyle(); });
+
+// ---------------------------------------------------------------- bussforsinkelse
+const DELAY_COL = ["#9aa0a8", "#f2c14e", "#f07d1f", "#c0162c"];
+const delayCol = x => x < 0.25 ? DELAY_COL[0] : x < 0.75 ? DELAY_COL[1] : x < 1.5 ? DELAY_COL[2] : DELAY_COL[3];
+function delaySegLatLngs(g) {
+  if (!g.links || !g.links.length) return [g.line];
+  const seen = new Set(), out = [];
+  for (const l of g.links) {
+    const fi = S.linkFeat[l];
+    if (fi < 0 || seen.has(fi)) continue;
+    seen.add(fi); out.push(S.featLayers[fi].getLatLngs());
+  }
+  return out.length ? out : [g.line];
+}
+function drawDelay() {
+  S.delay.clearLayers();
+  const src = $("#delay-src").value, T = S.data.transit, box = $("#delay-box");
+  const layer = src && T && T["delay_" + src];
+  if (!layer) { box.hidden = true; drawLegend(); return; }
+  box.hidden = false;
+  $("#delay-info").textContent = src === "plan"
+    ? `Fra rutetabellen ${layer.date.replace(/(\d{4})(\d{2})(\d{2})/, "$3.$2.$1")}: tiden Ruter planlegger mellom holdeplassene kl. 07–08 minus samme strekning etter kl. 19. Rutetabellen er i hele minutter, så små forsinkelser forsvinner.`
+    : `Målt med sanntidsdata fra Entur, ${layer.days} hverdager (${layer.first} – ${layer.last}): faktisk kjøretid kl. 07–08 minus faktisk kjøretid kl. 19–21:30.`;
+  const segs = layer.segs.map((g, k) => ({ ...g, k, sum: Math.max(0, g.extra) * g.buses }))
+    .sort((a, b) => a.sum - b.sum);   // verste tegnes øverst
+  for (const g of segs) {
+    const w = 2 + Math.min(8, g.buses / 3);
+    const pl = L.polyline(delaySegLatLngs(g), { color: delayCol(g.extra), weight: g.extra < 0.25 ? 2 : w, opacity: g.extra < 0.25 ? .5 : .9 });
+    pl.bindPopup(`<div class="pop"><h3>${esc(g.from)} → ${esc(g.to)}</h3><div class="m">Linje ${esc(g.lines.join(", "))}</div>
+      Kjøretid 07–08: <b>${fmt(g.rush, 1)} min</b>, kveld: ${fmt(g.ref, 1)} min<br>
+      Ekstra i rushet: <b>${sgn(g.extra, 1)} min per buss</b> · ${fmt(g.buses, 0)} busser/t<br>
+      ${g.p90 != null ? `9 av 10 busser bruker under ${fmt(g.p90, 1)} min. ` : ""}${g.late != null ? `Forsinket mot rutetabellen ved ${esc(g.to)}: ${sgn(g.late, 1)} min (median).` : ""}
+      ${g.days ? `<div class="m">${g.days} dager med målinger</div>` : ""}</div>`);
+    pl.addTo(S.delay); g.pl = pl;
+  }
+  const top = segs.slice().sort((a, b) => b.sum - a.sum).slice(0, 10);
+  S.delayTop = top;
+  $("#delay tbody").innerHTML = top.map((g, i) => `<tr class="click" data-d="${i}"><td>${esc(g.from)} → ${esc(g.to)} <span class="hint">(${esc(g.lines.slice(0, 4).join(", "))}${g.lines.length > 4 ? " …" : ""})</span></td>
+    <td class="n">${sgn(g.extra, 1)}</td><td class="n">${fmt(g.buses, 0)}</td><td class="n">${fmt(g.sum, 0)}</td></tr>`).join("");
+  drawLegend();
+}
+$("#delay-src").addEventListener("change", drawDelay);
+$("#delay").addEventListener("click", ev => {
+  const tr = ev.target.closest("tr[data-d]");
+  if (!tr) return;
+  const g = S.delayTop[+tr.dataset.d];
+  map.fitBounds(g.pl.getBounds(), { maxZoom: 16, padding: [60, 60] });
+  g.pl.openPopup();
+  document.querySelector(".mapwrap").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 // ---------------------------------------------------------------- start
 window.trafikkApp = { state: S, map: () => map, openPopup };  // for feilsøking og tester

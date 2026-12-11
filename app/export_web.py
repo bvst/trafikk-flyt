@@ -23,6 +23,8 @@ from data import config
 from data.osm_network import download_rivers
 from data.ssb_grid import CRS
 from scenarios.run import load_context, report_zones
+from data.gtfs import rush_delay
+from data.sanntid import realtime_delay
 from model.transit import EPS, LOST_SEGMENT_MIN
 from scenarios.scenario import LINK_ACTIONS, Scenario, select_links, zones_in_area
 from .maps import pair_links
@@ -219,7 +221,35 @@ def _transit(ctx) -> dict:
                "idx": (mi * Z + mj).tolist(), "p0": _r(mc.p0[mi, mj], 5), "car0": _r(mc.car0[mi, mj], 4),
                "info": mc.info},
         "sentrum_zones": np.where(sentrum)[0].tolist(),
+        "delay_plan": _delay_layer(tm, rush_delay()),
+        "delay_rt": _delay_layer(tm, realtime_delay()),
     }
+
+
+def _delay_layer(tm, d: dict | None) -> dict | None:
+    """Bussforsinkelse per holdeplasspar, koblet til veilenkene bussen kjører."""
+    if not d or not d.get("pairs"):
+        return None
+    links_of = {}
+    for q, segs in zip(tm.patterns["patterns"], tm.seg_links):
+        if q["mode"] != "bus" or not segs:
+            continue
+        for k, sl in enumerate(segs):
+            if sl:
+                links_of.setdefault((q["stops"][k], q["stops"][k + 1]), sl)
+    S = tm.patterns["stops"]
+    out = []
+    for r in d["pairs"]:
+        a, b = S.get(r["a"]), S.get(r["b"])
+        if a is None or b is None:
+            continue
+        out.append({"links": links_of.get((r["a"], r["b"])), "from": a["name"], "to": b["name"],
+                    "line": [[a["lat"], a["lon"]], [b["lat"], b["lon"]]],
+                    **{k: r[k] for k in ("rush", "ref", "extra", "buses", "lines") if k in r},
+                    **({"days": r["days"]} if "days" in r else {}),
+                    **({"late": r["late"]} if "late" in r else {})})
+    meta = {k: v for k, v in d.items() if k != "pairs"}
+    return {**meta, "segs": out}
 
 
 def _ranking(presets: list[dict]) -> list[dict]:
