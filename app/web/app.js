@@ -167,7 +167,7 @@ function drawLegend() {
   if ($("#show-bus") && $("#show-bus").checked)
     el.innerHTML += `<div><i style="background:#7b3294"></i>Busser (bredde = busser/t)</div>`;
   if ($("#delay-src") && $("#delay-src").value)
-    el.innerHTML += `<b style="display:block;margin-top:4px">Bussforsinkelse 07–08</b>
+    el.innerHTML += `<b style="display:block;margin-top:4px">Bussforsinkelse ${S.delayPer || ""}</b>
       <div><i style="background:${DELAY_COL[0]}"></i>&lt; 0,25 min per buss</div><div><i style="background:${DELAY_COL[1]}"></i>0,25–0,75</div>
       <div><i style="background:${DELAY_COL[2]}"></i>0,75–1,5</div><div><i style="background:${DELAY_COL[3]}"></i>&gt; 1,5</div>`;
 }
@@ -434,10 +434,12 @@ function initTransitPanel() {
     a.line.localeCompare(b.line, "nb", { numeric: true }));
   $("#pt-line").innerHTML = sorted.map(r => `<option value="${esc(r.line)}">${r.mode === "rail" ? "Tog" : "Buss"} ${esc(r.line)} – ${fmt(r.trips, 0)} avg./t 07–08${r.name ? " · " + esc(r.name) : ""}</option>`).join("");
   if (lines.has("bus|100")) $("#pt-line").value = "100";
-  const rt = $("#delay-src option[value=rt]");
-  if (!T.delay_rt) { rt.disabled = true; rt.textContent = "Målt rushforsinkelse (sanntid) – samles inn, kommer snart"; }
-  else rt.textContent = `Målt rushforsinkelse (sanntid, ${T.delay_rt.days} dager)`;
-  if (!T.delay_plan) $("#delay-src option[value=plan]").disabled = true;
+  for (const o of document.querySelectorAll("#delay-src option[value]")) {
+    if (!o.value) continue;
+    const d = T.delay && T.delay[o.value];
+    if (!d) { o.disabled = true; if (o.value.startsWith("rt")) o.textContent += " – samles inn, kommer snart"; }
+    else if (d.days) o.textContent = o.textContent.replace("(sanntid)", `(sanntid, ${d.days} dager)`);
+  }
   const mc = T.mc.info;
   $("#pt-info").textContent = `Rutetider fra Entur (${T.date}). I dag ${fmt(mc.kollektivturer)} kollektivreiser og ${fmt(mc.bilturer_med_valg + mc.bilturer_uten_valg)} bilturer 07–08 i modellen.`;
 }
@@ -471,19 +473,21 @@ function delaySegLatLngs(g) {
 function drawDelay() {
   S.delay.clearLayers();
   const src = $("#delay-src").value, T = S.data.transit, box = $("#delay-box");
-  const layer = src && T && T["delay_" + src];
+  const layer = src && T && T.delay && T.delay[src];
   if (!layer) { box.hidden = true; drawLegend(); return; }
   box.hidden = false;
-  $("#delay-info").textContent = src === "plan"
-    ? `Fra rutetabellen ${layer.date.replace(/(\d{4})(\d{2})(\d{2})/, "$3.$2.$1")}: tiden Ruter planlegger mellom holdeplassene kl. 07–08 minus samme strekning etter kl. 19. Rutetabellen er i hele minutter, så små forsinkelser forsvinner.`
-    : `Målt med sanntidsdata fra Entur, ${layer.days} hverdager (${layer.first} – ${layer.last}): faktisk kjøretid kl. 07–08 minus faktisk kjøretid kl. 19–21:30.`;
+  const per = src.endsWith("ettermiddag") ? "kl. 14:30–17" : "kl. 07–08";
+  $("#delay-info").textContent = src.startsWith("plan")
+    ? `Fra rutetabellen ${layer.date.replace(/(\d{4})(\d{2})(\d{2})/, "$3.$2.$1")}: tiden Ruter planlegger mellom holdeplassene ${per} minus samme strekning etter kl. 19. Rutetabellen er i hele minutter, så små forsinkelser forsvinner.`
+    : `Målt med sanntidsdata fra Entur, ${layer.days} hverdager (${layer.first} – ${layer.last}): faktisk kjøretid ${per} minus faktisk kjøretid kl. 19–21:30.`;
+  S.delayPer = per;
   const segs = layer.segs.map((g, k) => ({ ...g, k, sum: Math.max(0, g.extra) * g.buses }))
     .sort((a, b) => a.sum - b.sum);   // verste tegnes øverst
   for (const g of segs) {
     const w = 2 + Math.min(8, g.buses / 3);
     const pl = L.polyline(delaySegLatLngs(g), { color: delayCol(g.extra), weight: g.extra < 0.25 ? 2 : w, opacity: g.extra < 0.25 ? .5 : .9 });
     pl.bindPopup(`<div class="pop"><h3>${esc(g.from)} → ${esc(g.to)}</h3><div class="m">Linje ${esc(g.lines.join(", "))}</div>
-      Kjøretid 07–08: <b>${fmt(g.rush, 1)} min</b>, kveld: ${fmt(g.ref, 1)} min<br>
+      Kjøretid ${S.delayPer}: <b>${fmt(g.rush, 1)} min</b>, kveld: ${fmt(g.ref, 1)} min<br>
       Ekstra i rushet: <b>${sgn(g.extra, 1)} min per buss</b> · ${fmt(g.buses, 0)} busser/t<br>
       ${g.p90 != null ? `9 av 10 busser bruker under ${fmt(g.p90, 1)} min. ` : ""}${g.late != null ? `Forsinket mot rutetabellen ved ${esc(g.to)}: ${sgn(g.late, 1)} min (median).` : ""}
       ${g.days ? `<div class="m">${g.days} dager med målinger</div>` : ""}</div>`);

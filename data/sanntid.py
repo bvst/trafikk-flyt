@@ -1,6 +1,7 @@
 """Målt bussforsinkelse fra Enturs sanntidsdata.
 
   python -m data.sanntid hent rush      # kjør etter ca. 09:30: avganger 06:30–09:30 i dag
+  python -m data.sanntid hent ettermiddag  # kjør etter ca. 17:45: avganger 14:00–17:30 i dag
   python -m data.sanntid hent kveld     # kjør etter ca. 21:30: avganger 18:30–21:30 i dag
   python -m data.sanntid oppsummer      # forsinkelse per holdeplasspar, alle dager samlet
 
@@ -10,8 +11,9 @@ Vi henter alle bussholdeplassene i modellområdet og lagrer passeringene i
 data/sanntid/<dato>_<periode>.csv.gz (i git, små filer).
 
 Forsinkelse per holdeplasspar = median faktisk kjøretid (avgang A -> ankomst B) for
-busser som går fra A 07–08, minus median faktisk kjøretid for samme par om kvelden
-(19–21:30), da det er lite kø. Alle innsamlede hverdager slås sammen.
+busser som går fra A i rushet (morgen 07–08, ettermiddag 14:30–17), minus median faktisk
+kjøretid for samme par om kvelden (19–21:30), da det er lite kø. Alle innsamlede
+hverdager slås sammen.
 """
 from __future__ import annotations
 
@@ -33,8 +35,9 @@ API = "https://api.entur.io/journey-planner/v3/graphql"
 HEADERS = {"ET-Client-Name": "trafikk-flyt-modell", "Content-Type": "application/json"}
 TZ = ZoneInfo("Europe/Oslo")
 DIR = Path(__file__).parent / "sanntid"
-PERIODS = {"rush": ("06:30", 3 * 3600), "kveld": ("18:30", 3 * 3600)}
-WINDOWS = {"rush": (7 * 60, 8 * 60), "kveld": (19 * 60, 21 * 60 + 30)}   # avgang fra A, minutter
+PERIODS = {"rush": ("06:30", 3 * 3600), "ettermiddag": ("14:00", int(3.5 * 3600)), "kveld": ("18:30", 3 * 3600)}
+WINDOWS = {"rush": (7 * 60, 8 * 60), "ettermiddag": (14 * 60 + 30, 17 * 60),
+           "kveld": (19 * 60, 21 * 60 + 30)}   # avgang fra A, minutter
 MIN_OBS = 5          # minst så mange passeringer i hver periode for å bruke et holdeplasspar
 
 QUERY = """query($ids: [String]!, $start: DateTime!, $range: Int!) {
@@ -138,13 +141,14 @@ def runs() -> pd.DataFrame:
     return pd.concat(out, ignore_index=True) if out else pd.DataFrame()
 
 
-def realtime_delay() -> dict | None:
+def realtime_delay(period: str = "rush") -> dict | None:
     r = runs()
     if r.empty:
         return None
     r = r.rename(columns={"quay": "a"})
-    lo, hi = WINDOWS["rush"]
-    rush = r[(r.period == "rush") & (r.actual_dep >= lo) & (r.actual_dep < hi)]
+    lo, hi = WINDOWS[period]
+    hours = (hi - lo) / 60
+    rush = r[(r.period == period) & (r.actual_dep >= lo) & (r.actual_dep < hi)]
     lo, hi = WINDOWS["kveld"]
     ref = r[(r.period == "kveld") & (r.actual_dep >= lo) & (r.actual_dep < hi)]
     if rush.empty or ref.empty:
@@ -159,11 +163,11 @@ def realtime_delay() -> dict | None:
     a = a[(a.n >= MIN_OBS) & (a.nref >= MIN_OBS)].reset_index()
     pairs = [{"a": x.a, "b": x.b, "rush": round(x.rush, 2), "ref": round(x.ref, 2),
               "extra": round(x.rush - x.ref, 2), "p90": round(x.p90, 2), "late": round(x.late, 2),
-              "buses": round(x.n / max(x.ndays, 1), 1), "days": int(x.ndays), "lines": x.lines}
+              "buses": round(x.n / max(x.ndays, 1) / hours, 1), "days": int(x.ndays), "lines": x.lines}
              for x in a.itertuples()]
-    return {"source": "Entur sanntid (reiseplanlegger-API), målte passeringer", "method":
-            "faktisk kjøretid 07–08 minus 19–21:30", "days": len(days), "first": days[0], "last": days[-1],
-            "pairs": pairs}
+    return {"source": "Entur sanntid (reiseplanlegger-API), målte passeringer", "period": period, "method":
+            f"faktisk kjøretid {lo / 60:g}–{hi / 60:g} minus 19–21:30", "days": len(days), "first": days[0],
+            "last": days[-1], "pairs": pairs}
 
 
 def main() -> None:
@@ -172,13 +176,14 @@ def main() -> None:
     h = sub.add_parser("hent")
     h.add_argument("periode", choices=list(PERIODS))
     h.add_argument("--dato", help="YYYY-MM-DD (standard i dag)")
-    sub.add_parser("oppsummer")
+    o = sub.add_parser("oppsummer")
+    o.add_argument("periode", nargs="?", default="rush", choices=["rush", "ettermiddag"])
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if a.cmd == "hent":
         fetch(a.periode, dt.date.fromisoformat(a.dato) if a.dato else None)
     else:
-        d = realtime_delay()
+        d = realtime_delay(a.periode)
         if not d:
             print("For lite data ennå: trenger både rush og kveld.")
             return

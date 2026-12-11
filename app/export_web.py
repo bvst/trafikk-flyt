@@ -221,8 +221,8 @@ def _transit(ctx) -> dict:
                "idx": (mi * Z + mj).tolist(), "p0": _r(mc.p0[mi, mj], 5), "car0": _r(mc.car0[mi, mj], 4),
                "info": mc.info},
         "sentrum_zones": np.where(sentrum)[0].tolist(),
-        "delay_plan": _delay_layer(tm, rush_delay()),
-        "delay_rt": _delay_layer(tm, realtime_delay()),
+        "delay": {f"{src}_{per}": _delay_layer(tm, fn(per)) for per in ("rush", "ettermiddag")
+                  for src, fn in (("plan", rush_delay), ("rt", realtime_delay))},
     }
 
 

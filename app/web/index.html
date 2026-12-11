@@ -113,13 +113,15 @@ summary{cursor:pointer;font:600 15px "Inter Tight",Inter,sans-serif;min-height:4
       <h2>Hvor står bussene i kø?</h2>
       <select id="delay-src" aria-label="Bussforsinkelse i rushet">
         <option value="">Vis ikke bussforsinkelse</option>
-        <option value="plan">Planlagt rushforsinkelse (rutetabellen)</option>
-        <option value="rt">Målt rushforsinkelse (sanntid)</option>
+        <option value="plan_rush">Planlagt, morgen 07–08 (rutetabellen)</option>
+        <option value="plan_ettermiddag">Planlagt, ettermiddag 14:30–17 (rutetabellen)</option>
+        <option value="rt_rush">Målt, morgen 07–08 (sanntid)</option>
+        <option value="rt_ettermiddag">Målt, ettermiddag 14:30–17 (sanntid)</option>
       </select>
       <div id="delay-box" hidden>
         <p class="hint" id="delay-info"></p>
         <div class="scroll"><table id="delay"><thead><tr><th>Strekning</th><th class="n">Ekstra/buss</th><th class="n">Busser/t</th><th class="n">Bussmin.</th></tr></thead><tbody></tbody></table></div>
-        <p class="hint">Ekstra kjøretid per buss mellom to holdeplasser kl. 07–08, sammenlignet med kvelden. Bussmin. = ekstra × busser i timen. Trykk på en rad for å se strekningen.</p>
+        <p class="hint">Ekstra kjøretid per buss mellom to holdeplasser i rushet, sammenlignet med kvelden. Bussmin. = ekstra × busser i timen. Trykk på en rad for å se strekningen.</p>
       </div>
       <p class="hint" id="pt-info"></p>
     </div>

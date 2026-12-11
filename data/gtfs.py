@@ -241,12 +241,18 @@ def build_patterns(force: bool = False) -> dict:
     return res
 
 
-def rush_delay(force: bool = False) -> dict:
+# Rushperioder (timer, fra-til) for bussforsinkelse: morgen og ettermiddag
+DELAY_PERIODS = {"rush": (7.0, 8.0), "ettermiddag": (14.5, 17.0)}
+
+
+def rush_delay(period: str = "rush", force: bool = False) -> dict:
     """Planlagt rushforsinkelse for buss: rutetabellens kjøretid mellom to holdeplasser
-    for avganger 07–08 minus samme strekning om kvelden (19–24), samme dag som
-    rutemønstrene. Ruter legger inn ekstra tid der bussene pleier å bli forsinket.
-    Bare busser i Ruter-feeden, bare holdeplasspar som følger rett etter hverandre."""
-    out_f = config.cache_dir("transit") / "rush_delay.json"
+    i rushet (morgen 07–08 eller ettermiddag 14:30–17) minus samme strekning om kvelden
+    (19–24), samme dag som rutemønstrene. Ruter legger inn ekstra tid der bussene pleier
+    å bli forsinket. Bare busser i Ruter-feeden, bare holdeplasspar som følger rett etter
+    hverandre. Busser per time = antall i perioden / periodens lengde."""
+    h0, h1 = DELAY_PERIODS[period]
+    out_f = config.cache_dir("transit") / f"delay_plan_{period}.json"
     if out_f.exists() and not force:
         return json.loads(out_f.read_text())
     date = build_patterns()["date"].replace("-", "")
@@ -267,7 +273,7 @@ def rush_delay(force: bool = False) -> dict:
     s["run"] = s.narr - s.dep
     s["line"] = s.trip_id.map(dict(zip(tr.trip_id, tr.route_id))).map(short)
     h = s.dep / 60
-    s["per"] = np.where((h >= 7) & (h < 8), "rush", np.where(h >= 19, "kveld", ""))
+    s["per"] = np.where((h >= h0) & (h < h1), "rush", np.where(h >= 19, "kveld", ""))
     s = s[s.per != ""]
     rows = []
     for (a, b), x in s.groupby(["stop_id", "nstop"]):
@@ -275,13 +281,13 @@ def rush_delay(force: bool = False) -> dict:
         if r.empty or k.empty:
             continue
         rows.append({"a": a, "b": b, "rush": round(float(r.run.median()), 2), "ref": round(float(k.run.median()), 2),
-                     "buses": int(len(r)), "lines": sorted({str(v) for v in r.line})})
+                     "buses": round(len(r) / (h1 - h0), 1), "lines": sorted({str(v) for v in r.line})})
     for r in rows:
         r["extra"] = round(r["rush"] - r["ref"], 2)
-    res = {"date": date, "source": "Entur, åpne rutedata (GTFS), Ruter", "method": "rutetabell 07–08 minus 19–24",
-           "pairs": rows}
+    res = {"date": date, "period": period, "source": "Entur, åpne rutedata (GTFS), Ruter",
+           "method": f"rutetabell {h0:g}–{h1:g} minus 19–24", "pairs": rows}
     out_f.write_text(json.dumps(res, ensure_ascii=False))
-    log.info("Planlagt rushforsinkelse: %d holdeplasspar, %.0f bussminutter ekstra 07–08", len(rows),
+    log.info("Planlagt rushforsinkelse %s: %d holdeplasspar, %.0f bussminutter ekstra per time", period, len(rows),
              sum(max(r["extra"], 0) * r["buses"] for r in rows))
     return res
 
@@ -289,7 +295,8 @@ def rush_delay(force: bool = False) -> dict:
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     res = build_patterns(force=True)
-    rush_delay(force=True)
+    for per in DELAY_PERIODS:
+        rush_delay(per, force=True)
     c = Counter()
     for q in res["patterns"]:
         c[(q["mode"], q["line"])] += q["trips_h"]
