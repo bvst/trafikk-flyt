@@ -363,6 +363,8 @@ def main() -> None:
         for day, g in bad.groupby("day"):
             print(day, ", ".join(f"{s // 60:02d}:{s % 60:02d} ({l:.0f} min, {n} passeringer)"
                                  for s, l, n in zip(g.slot, g.late, g.n)))
+            from .vaer import describe
+            print("   Vær:", describe(day, int(g.slot.min()) // 60, int(g.slot.max()) // 60))
             msgs = sx_messages(day, g.slot.min() - 60, g.slot.max() + 30)
             if not msgs and not (DIR / "avvik" / f"{day}.json").exists():
                 print("   (ingen avviksmeldinger lagret for dagen – innsamlingen startet 15.12.2026)")

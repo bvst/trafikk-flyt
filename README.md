@@ -401,7 +401,9 @@ morgenen, mens E6, Skedsmokorset og Hvam har mindre.
   dem, for eksempel mandag 14.12.2026 kl. 15:30–17:30 (8–14 min, kø fra Skjetten). Juleferien
   tas ikke med. **Avviksmeldinger** fra Ruter (Entur SIRI-SX, åpent) for områdets linjer,
   holdeplasser og busser lagres ved hver henting i `data/sanntid/avvik/` (API-et viser bare aktive
-  meldinger), og `hendelser` viser årsakene fra meldingene. `python -m data.sanntid oppsummer [rush|ettermiddag] [--med-hendelser]` viser
+  meldinger), og `hendelser` viser årsakene fra meldingene og **været** fra Meteorologisk institutt
+  (`data/vaer.py`, Frost-API-et, krever gratis klient-ID). Eksempel: mandag 14.12. kom snøen ca. kl. 16
+  i −8 °C, den første nedbøren den dagen – trolig årsaken til forsinkelsene. `python -m data.sanntid oppsummer [rush|ettermiddag] [--med-hendelser]` viser
   de verste strekningene; `python -m app.export_web` legger dem i kartet.
 
 **Passasjertall per linje** (`linjer.csv` i hvert scenario og i webappen) er fordelt
