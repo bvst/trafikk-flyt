@@ -199,7 +199,7 @@
    "RUT:ServiceJourney:4f9de887286546bb8c5f9944f6e8b03a"
   ],
   "first_seen": "2026-12-15T15:41+01:00",
-  "last_seen": "2026-12-15T17:41+01:00"
+  "last_seen": "2026-12-15T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-acb349ededc14a2cad509c6ba5f0587c",
@@ -241,7 +241,7 @@
    "RUT:ServiceJourney:e3d9109e755731af1a3f1124a4fda007"
   ],
   "first_seen": "2026-12-15T16:41+01:00",
-  "last_seen": "2026-12-15T17:41+01:00"
+  "last_seen": "2026-12-15T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79278-1",
@@ -262,7 +262,7 @@
    "RUT:ServiceJourney:063a5a6d17841657a6e5151349b95675"
   ],
   "first_seen": "2026-12-15T16:41+01:00",
-  "last_seen": "2026-12-15T17:41+01:00"
+  "last_seen": "2026-12-15T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79283-1",
@@ -298,7 +298,7 @@
    "RUT:ServiceJourney:21f698461a949f5aa5bcd41dcf4b25f5"
   ],
   "first_seen": "2026-12-15T16:41+01:00",
-  "last_seen": "2026-12-15T17:41+01:00"
+  "last_seen": "2026-12-15T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79283-2",
@@ -319,7 +319,7 @@
    "RUT:ServiceJourney:21f698461a949f5aa5bcd41dcf4b25f5"
   ],
   "first_seen": "2026-12-15T16:41+01:00",
-  "last_seen": "2026-12-15T17:41+01:00"
+  "last_seen": "2026-12-15T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-91b082b506bc4789be058f8f6007c218",
@@ -382,7 +382,7 @@
    "RUT:ServiceJourney:7c7c09d770e8f443fd0b2e1c0e00d890"
   ],
   "first_seen": "2026-12-15T16:41+01:00",
-  "last_seen": "2026-12-15T17:41+01:00"
+  "last_seen": "2026-12-15T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79289-2",
@@ -403,15 +403,15 @@
    "RUT:ServiceJourney:88d5370eafbd9c9db6efdfb780088220"
   ],
   "first_seen": "2026-12-15T16:41+01:00",
-  "last_seen": "2026-12-15T17:41+01:00"
+  "last_seen": "2026-12-15T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79290-1",
   "version": "",
-  "created": "2026-12-15T16:38:45.580876529+01:00",
-  "progress": "open",
+  "created": "2026-12-15T16:38:45.580877+01:00",
+  "progress": "closed",
   "start": "2026-12-15T16:40:00+01:00",
-  "end": "2026-12-15T18:05:00+01:00",
+  "end": "2026-12-15T23:05:13.55636731+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 22 minutter forsinket",
@@ -424,7 +424,7 @@
    "RUT:ServiceJourney:05fb801b244a71d357cd352b7258dda0"
   ],
   "first_seen": "2026-12-15T16:41+01:00",
-  "last_seen": "2026-12-15T17:41+01:00"
+  "last_seen": "2026-12-15T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-223ef7f806964a9b967774048aa18847",
@@ -450,10 +450,10 @@
  {
   "id": "RUT:SituationNumber:2026-79295-2",
   "version": "",
-  "created": "2026-12-15T16:47:17.864431985+01:00",
-  "progress": "open",
+  "created": "2026-12-15T16:47:17.864432+01:00",
+  "progress": "closed",
   "start": "2026-12-15T16:50:00+01:00",
-  "end": "2026-12-15T17:53:00+01:00",
+  "end": "2026-12-15T22:53:13.146961029+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen stopper ikke fra Oslo bussterminal til Etterstadgata",
@@ -466,7 +466,7 @@
    "RUT:ServiceJourney:1c2d93d692e882ef7fdadc2dafec18cb"
   ],
   "first_seen": "2026-12-15T17:41+01:00",
-  "last_seen": "2026-12-15T17:41+01:00"
+  "last_seen": "2026-12-15T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79298-1",
@@ -487,7 +487,7 @@
    "RUT:ServiceJourney:f191e1ea7ba49de131db3c4ecbebf092"
   ],
   "first_seen": "2026-12-15T17:41+01:00",
-  "last_seen": "2026-12-15T17:41+01:00"
+  "last_seen": "2026-12-15T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-75dd6987ab07461692c718158adbd13e",
@@ -513,14 +513,14 @@
  {
   "id": "RUT:SituationNumber:2026-79302-1",
   "version": "",
-  "created": "2026-12-15T17:18:07.910856798+01:00",
-  "progress": "open",
+  "created": "2026-12-15T17:18:07.910857+01:00",
+  "progress": "closed",
   "start": "2026-12-15T17:19:00+01:00",
-  "end": "2026-12-15T18:15:00+01:00",
+  "end": "2026-12-15T23:30:14.397924638+01:00",
   "type": "incident",
   "severity": "normal",
-  "summary": "Avgangen er ca. 20 minutter forsinket",
-  "description": "Avgangen fra Åsenhagen kl. 17:19 i retning Oslo bussterminal er ca. 20 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "summary": "Avgangen er ca. 35 minutter forsinket",
+  "description": "Avgangen fra Åsenhagen kl. 17:19 i retning Oslo bussterminal er ca. 35 minutter forsinket. Dette skyldes mye trafikk og kø.",
   "lines": [
    "400"
   ],
@@ -529,6 +529,48 @@
    "RUT:ServiceJourney:b8fb9d93e22fc8f0334ca89524bd5e64"
   ],
   "first_seen": "2026-12-15T17:41+01:00",
-  "last_seen": "2026-12-15T17:41+01:00"
+  "last_seen": "2026-12-15T19:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79306-1",
+  "version": "",
+  "created": "2026-12-15T17:50:49.7485+01:00",
+  "progress": "closed",
+  "start": "2026-12-15T17:54:00+01:00",
+  "end": "2026-12-16T00:01:15.496006301+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 21 minutter forsinket",
+  "description": "Avgangen fra Blystadlia kl. 17:54 i retning Vardefjellet er ca. 21 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "360"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:23d79201f902e35136ea3c47974dc669"
+  ],
+  "first_seen": "2026-12-15T19:41+01:00",
+  "last_seen": "2026-12-15T19:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79308-2",
+  "version": "",
+  "created": "2026-12-15T17:59:11.022232+01:00",
+  "progress": "closed",
+  "start": "2026-12-15T18:07:00+01:00",
+  "end": "2026-12-15T23:45:14.90124758+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen stopper ikke fra Oslo bussterminal til Bjørvika",
+  "description": "Avgangen fra Oslo bussterminal kl. 18:07 i retning Åsenhagen stopper ikke fra og med Oslo bussterminal kl. 18:07 til og med Bjørvika kl. 18:09. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "400"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:a65bb7c78905b29bb85bbde3f6bfb023"
+  ],
+  "first_seen": "2026-12-15T19:41+01:00",
+  "last_seen": "2026-12-15T19:41+01:00"
  }
 ]
