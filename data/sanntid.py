@@ -9,6 +9,7 @@ VIKTIG: API-et beholder faktiske tider bare i omtrent en time etter passeringen.
 hver time i perioden (f.eks. 07:41, 08:41, 09:41). Hver henting slås sammen med det som
 allerede ligger i dagens fil.
   python -m data.sanntid oppsummer      # forsinkelse per holdeplasspar, alle dager samlet
+  python -m data.sanntid hendelser      # halvtimer med unormalt store forsinkelser (holdes utenfor)
 
 Enturs reiseplanlegger-API (åpent, krever bare en klientnavn-header) gir for hver
 holdeplass når bussene faktisk kom og gikk, også for avganger tidligere samme dag.
@@ -17,8 +18,10 @@ data/sanntid/<dato>_<periode>.csv.gz (i git, små filer).
 
 Forsinkelse per holdeplasspar = median faktisk kjøretid (avgang A -> ankomst B) for
 busser som går fra A i rushet (morgen 07–08, ettermiddag 14:30–17), minus median faktisk
-kjøretid for samme par om kvelden (19–21:30), da det er lite kø. Alle innsamlede
-hverdager slås sammen.
+kjøretid for samme par om kvelden (19–21:30), da det er lite kø. Først median per dag,
+så median over dagene, slik at én dag med mange passeringer ikke styrer resultatet.
+Halvtimer med en hendelse (median forsinkelse over INCIDENT_LATE_MIN i hele området)
+holdes utenfor og listes for seg:  python -m data.sanntid hendelser
 """
 from __future__ import annotations
 
@@ -44,6 +47,10 @@ PERIODS = {"rush": ("06:30", 3 * 3600), "ettermiddag": ("14:00", int(3.5 * 3600)
 WINDOWS = {"rush": (7 * 60, 8 * 60), "ettermiddag": (14 * 60 + 30, 17 * 60),
            "kveld": (19 * 60, 21 * 60 + 30)}   # avgang fra A, minutter
 MIN_OBS = 5          # minst så mange passeringer i hver periode for å bruke et holdeplasspar
+# Hendelser (ulykke, snø, stengt vei): en halvtime der bussene i området i median er mer enn
+# så mange minutter forsinket, regnes som unormal og holdes utenfor. Vanlige hverdager ligger på
+# 2–6 min (des. 2026); mandag 14.12. kl. 15:30–17:30 lå på 8–14 min.
+INCIDENT_LATE_MIN = 7.0
 
 QUERY = """query($ids: [String]!, $start: DateTime!, $range: Int!) {
   quays(ids: $ids) { id estimatedCalls(startTime: $start, timeRange: $range, numberOfDepartures: 300,
@@ -168,36 +175,66 @@ def runs() -> pd.DataFrame:
         p = p[(p.run > 0) & (p.run < 30)]
         p["day"], p["period"] = day, period
         out.append(p[["day", "period", "quay", "b", "line", "journey", "actual_dep", "run", "late"]])
-    return pd.concat(out, ignore_index=True) if out else pd.DataFrame()
+    if not out:
+        return pd.DataFrame()
+    r = pd.concat(out, ignore_index=True)
+    r["slot"] = (r.actual_dep // 30 * 30).astype(int)
+    bad = incidents(r)
+    key = set(zip(bad.day, bad.slot))
+    r["incident"] = [(d, s) in key for d, s in zip(r.day, r.slot)]
+    return r
 
 
-def realtime_delay(period: str = "rush") -> dict | None:
+def incidents(r: pd.DataFrame) -> pd.DataFrame:
+    """Halvtimer der bussene i hele området i median er mer enn INCIDENT_LATE_MIN forsinket."""
+    g = r.groupby(["day", "slot"]).late.agg(["median", "size"]).reset_index()
+    return g[(g["median"] > INCIDENT_LATE_MIN) & (g["size"] >= 20)].rename(columns={"median": "late", "size": "n"})
+
+
+def _median_of_days(df: pd.DataFrame, col: str) -> pd.Series:
+    """Median per (a, b, dag), så median over dagene."""
+    return df.groupby(["a", "b", "day"])[col].median().groupby(level=[0, 1]).median()
+
+
+def realtime_delay(period: str = "rush", with_incidents: bool = False) -> dict | None:
     r = runs()
     if r.empty:
         return None
     r = r.rename(columns={"quay": "a"})
+    excluded = r[r.incident] if not with_incidents else r.iloc[:0]
+    if not with_incidents:
+        r = r[~r.incident]
     lo, hi = WINDOWS[period]
     hours = (hi - lo) / 60
     rush = r[(r.period == period) & (r.actual_dep >= lo) & (r.actual_dep < hi)]
-    lo, hi = WINDOWS["kveld"]
-    ref = r[(r.period == "kveld") & (r.actual_dep >= lo) & (r.actual_dep < hi)]
+    rlo, rhi = WINDOWS["kveld"]
+    ref = r[(r.period == "kveld") & (r.actual_dep >= rlo) & (r.actual_dep < rhi)]
     if rush.empty or ref.empty:
         return None
     days = sorted(rush.day.unique())
     gr = rush.groupby(["a", "b"])
-    a = pd.DataFrame({"rush": gr.run.median(), "n": gr.size(), "late": gr.late.median(),
+    a = pd.DataFrame({"rush": _median_of_days(rush, "run"), "n": gr.size(), "late": _median_of_days(rush, "late"),
                       "p90": gr.run.quantile(0.9), "ndays": gr.day.nunique(),
                       "lines": gr.line.agg(lambda x: sorted({str(v) for v in x}))})
-    k = ref.groupby(["a", "b"]).run.agg(["median", "size"]).rename(columns={"median": "ref", "size": "nref"})
+    k = pd.DataFrame({"ref": _median_of_days(ref, "run"), "nref": ref.groupby(["a", "b"]).size()})
     a = a.join(k, how="inner")
+    # Busser per time: timene som faktisk er med per dag (uten halvtimer med hendelse)
+    cut = excluded[(excluded.slot >= lo) & (excluded.slot < hi)].groupby("day").slot.nunique()
+    day_h = {d: hours - 0.5 * cut.get(d, 0) for d in days}
+    obs_h = rush.groupby(["a", "b"]).day.agg(lambda x: sum(day_h[d] for d in set(x)))
+    a = a.join(obs_h.rename("obs_h"))
     a = a[(a.n >= MIN_OBS) & (a.nref >= MIN_OBS)].reset_index()
     pairs = [{"a": x.a, "b": x.b, "rush": round(x.rush, 2), "ref": round(x.ref, 2),
               "extra": round(x.rush - x.ref, 2), "p90": round(x.p90, 2), "late": round(x.late, 2),
-              "buses": round(x.n / max(x.ndays, 1) / hours, 1), "days": int(x.ndays), "lines": x.lines}
+              "buses": round(x.n / max(x.obs_h, 0.5), 1), "days": int(x.ndays), "lines": x.lines}
              for x in a.itertuples()]
+    ex = excluded[excluded.period.isin([period, "kveld"])]
+    skipped = sorted({f"{d} {s // 60:02d}:{s % 60:02d}" for d, s in zip(ex.day, ex.slot)})
     return {"source": "Entur sanntid (reiseplanlegger-API), målte passeringer", "period": period, "method":
-            f"faktisk kjøretid {lo / 60:g}–{hi / 60:g} minus 19–21:30", "days": len(days), "first": days[0],
-            "last": days[-1], "pairs": pairs}
+            f"faktisk kjøretid {lo / 60:g}–{hi / 60:g} minus {rlo / 60:g}–{rhi / 60:g}; median per dag, "
+            f"så median over dagene; halvtimer med hendelse (median forsinkelse > {INCIDENT_LATE_MIN:g} min) "
+            f"holdt utenfor", "days": len(days), "first": days[0], "last": days[-1],
+            "excluded_slots": skipped, "pairs": pairs}
 
 
 def main() -> None:
@@ -208,6 +245,8 @@ def main() -> None:
     h.add_argument("--dato", help="YYYY-MM-DD (standard i dag)")
     o = sub.add_parser("oppsummer")
     o.add_argument("periode", nargs="?", default="rush", choices=["rush", "ettermiddag"])
+    o.add_argument("--med-hendelser", action="store_true", help="ta med halvtimer med hendelser")
+    sub.add_parser("hendelser", help="halvtimer med unormalt store forsinkelser")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if a.cmd == "hent":
@@ -216,12 +255,23 @@ def main() -> None:
             print("Ingen innsamlingsperiode nå (rush 06:30–10:30, ettermiddag 14:00–18:30, kveld 18:30–22:30)")
             return
         fetch(per, dt.date.fromisoformat(a.dato) if a.dato else None)
+    elif a.cmd == "hendelser":
+        r = runs()
+        bad = incidents(r) if not r.empty else r
+        if bad.empty:
+            print("Ingen hendelser funnet.")
+            return
+        for day, g in bad.groupby("day"):
+            print(day, ", ".join(f"{s // 60:02d}:{s % 60:02d} ({l:.0f} min, {n} passeringer)"
+                                 for s, l, n in zip(g.slot, g.late, g.n)))
     else:
-        d = realtime_delay(a.periode)
+        d = realtime_delay(a.periode, a.med_hendelser)
         if not d:
             print("For lite data ennå: trenger både rush og kveld.")
             return
         print(f"{d['days']} dager ({d['first']}–{d['last']}), {len(d['pairs'])} holdeplasspar")
+        if d["excluded_slots"]:
+            print("Holdt utenfor (hendelser):", ", ".join(d["excluded_slots"]))
         df = pd.DataFrame(d["pairs"])
         df["bussminutter"] = (df.extra.clip(lower=0) * df.buses).round(1)
         print(df.sort_values("bussminutter", ascending=False).head(25).to_string(index=False))

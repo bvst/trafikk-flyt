@@ -139,3 +139,17 @@ def test_select_direction_and_lanes():
     west = Change(action="close", select={"name_contains": "Gata", "direction": "west"}, both_directions=False)
     assert select_links(links, west) == [1]
     assert select_links(links, Change(action="capacity", select={"lanes": 2}, factor=2)) == [2]
+
+
+def test_sanntid_incident_and_median_of_days():
+    import pandas as pd
+    from data.sanntid import _median_of_days, incidents
+    # Én dag med mange passeringer skal ikke styre: median per dag, så over dagene
+    df = pd.DataFrame({"a": ["x"] * 6, "b": ["y"] * 6, "day": ["d1"] * 5 + ["d2"],
+                       "run": [10, 10, 10, 10, 10, 2]})
+    assert _median_of_days(df, "run").iloc[0] == 6
+    # Halvtime med median forsinkelse over grensen markeres
+    r = pd.DataFrame({"day": ["d1"] * 40, "slot": [960] * 20 + [990] * 20,
+                      "late": [12.0] * 20 + [3.0] * 20})
+    bad = incidents(r)
+    assert list(bad.slot) == [960]

@@ -391,11 +391,16 @@ morgenen, mens E6, Skedsmokorset og Hvam har mindre.
   bussterminalen. Ettermiddag: Hestefaret → Skedsmokorset (+4 min per buss), Strømmen
   stasjon, Ahus, Kjeller, Torgenholtet og Hovinbakken.
 - **Målt rushforsinkelse** (`data/sanntid.py`): faktiske passeringstider fra Enturs
-  sanntidsdata (reiseplanlegger-API-et), hentet hver hverdag etter morgenrushet
-  (`python -m data.sanntid hent rush`), etter ettermiddagsrushet (`... hent ettermiddag`)
-  og om kvelden (`... hent kveld`). Lagres i `data/sanntid/`. Forsinkelse = median
-  faktisk kjøretid i rushet minus median om kvelden 19–21:30. Juleferien tas ikke med. `python -m data.sanntid oppsummer`
-  viser de verste strekningene; `python -m app.export_web` legger dem i kartet.
+  sanntidsdata (reiseplanlegger-API-et). API-et beholder faktiske tider bare i omtrent en
+  time, så de hentes hver time i periodene (07:41–09:41, 14:41–17:41, 19:41–21:41) med
+  `python -m data.sanntid hent auto`, og hver henting slås sammen med dagens fil i `data/sanntid/`.
+  Forsinkelse = faktisk kjøretid i rushet minus kjøretid om kvelden 19–21:30, **først median
+  per dag, så median over dagene**, så én dag ikke styrer resultatet. **Hendelser** (ulykke,
+  snø, stengt vei) holdes utenfor: en halvtime der bussene i hele området i median er mer enn
+  7 min forsinket, tas ikke med (vanlig er 2–6 min). `python -m data.sanntid hendelser` lister
+  dem, for eksempel mandag 14.12.2026 kl. 15:30–17:30 (8–14 min, kø fra Skjetten). Juleferien
+  tas ikke med. `python -m data.sanntid oppsummer [rush|ettermiddag] [--med-hendelser]` viser
+  de verste strekningene; `python -m app.export_web` legger dem i kartet.
 
 **Passasjertall per linje** (`linjer.csv` i hvert scenario og i webappen) er fordelt
 alt-eller-ingenting: alle mellom to soner tar raskeste reisevei. Derfor kan

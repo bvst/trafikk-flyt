@@ -471,6 +471,17 @@ function delaySegLatLngs(g) {
   }
   return out.length ? out : [g.line];
 }
+function fmtSlots(slots) {
+  // ["2026-12-14 15:30", ...] -> "14.12. 15:30–17:30"
+  const byDay = {};
+  for (const x of slots) { const [d, t] = x.split(" "); (byDay[d] = byDay[d] || []).push(t); }
+  return Object.entries(byDay).map(([d, ts]) => {
+    const [y, m, dd] = d.split("-"); ts.sort();
+    const [h, mi] = ts[ts.length - 1].split(":").map(Number), end = h * 60 + mi + 30;
+    return `${dd}.${m}. ${ts[0]}–${String(Math.floor(end / 60)).padStart(2, "0")}:${String(end % 60).padStart(2, "0")}`;
+  }).join(", ");
+}
+
 function drawDelay() {
   S.delay.clearLayers();
   const src = $("#delay-src").value, T = S.data.transit, box = $("#delay-box");
@@ -480,7 +491,9 @@ function drawDelay() {
   const per = src.endsWith("ettermiddag") ? "kl. 14:30–17" : "kl. 07–08";
   $("#delay-info").textContent = src.startsWith("plan")
     ? `Fra rutetabellen ${layer.date.replace(/(\d{4})(\d{2})(\d{2})/, "$3.$2.$1")}: tiden Ruter planlegger mellom holdeplassene ${per} minus samme strekning etter kl. 19. Rutetabellen er i hele minutter, så små forsinkelser forsvinner.`
-    : `Målt med sanntidsdata fra Entur, ${layer.days} hverdager (${layer.first} – ${layer.last}): faktisk kjøretid ${per} minus faktisk kjøretid kl. 19–21:30.`;
+    : `Målt med sanntidsdata fra Entur, ${layer.days} hverdager (${layer.first} – ${layer.last}): faktisk kjøretid ${per} minus faktisk kjøretid kl. 19–21:30. Median per dag, så median over dagene.`
+      + (layer.excluded_slots && layer.excluded_slots.length
+        ? ` Holdt utenfor (hendelse, bussene i snitt mer enn 7 min forsinket): ${fmtSlots(layer.excluded_slots)}.` : "");
   S.delayPer = per;
   const segs = layer.segs.map((g, k) => ({ ...g, k, sum: Math.max(0, g.extra) * g.buses }))
     .sort((a, b) => a.sum - b.sum);   // verste tegnes øverst
