@@ -131,5 +131,26 @@
   ],
   "first_seen": "2026-12-15T10:42+01:00",
   "last_seen": "2026-12-15T10:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-1a0b66ae33a34b1a9c8a1014a6d187f8",
+  "version": "",
+  "created": "2026-12-15T14:26:22.915237+01:00",
+  "progress": "open",
+  "start": "2026-12-15T14:23:00+01:00",
+  "end": "2026-12-15T15:05:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 16 minutter forsinket",
+  "description": "Avgangen fra Vallerudtoppen kl. 14:23 i retning Oppsal er ca. 16 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:aa50de14932db3c02cd33b6718c5bf28"
+  ],
+  "first_seen": "2026-12-15T14:41+01:00",
+  "last_seen": "2026-12-15T14:41+01:00"
  }
 ]
