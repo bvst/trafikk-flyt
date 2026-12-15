@@ -10,6 +10,13 @@ hver time i perioden (f.eks. 07:41, 08:41, 09:41). Hver henting slås sammen med
 allerede ligger i dagens fil.
   python -m data.sanntid oppsummer      # forsinkelse per holdeplasspar, alle dager samlet
   python -m data.sanntid hendelser      # halvtimer med unormalt store forsinkelser (holdes utenfor)
+                                        # og avviksmeldingene fra Ruter i samme tidsrom
+  python -m data.sanntid avvik          # hent bare avviksmeldingene (gjøres også av «hent»)
+
+Avviksmeldinger: Enturs SIRI-SX (åpent) gir bare meldinger som er aktive nå eller nylig, så
+de lagres ved hver henting i data/sanntid/avvik/<dato>.json, for linjene og holdeplassene i
+området (data/sanntid/omraade.json). Meldingen sier ofte årsaken («mye trafikk og kø»,
+«uforutsette forhold», «veiarbeid»).
 
 Enturs reiseplanlegger-API (åpent, krever bare en klientnavn-header) gir for hver
 holdeplass når bussene faktisk kom og gikk, også for avganger tidligere samme dag.
@@ -31,6 +38,7 @@ import gzip
 import json
 import logging
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -42,6 +50,10 @@ log = logging.getLogger(__name__)
 API = "https://api.entur.io/journey-planner/v3/graphql"
 HEADERS = {"ET-Client-Name": "trafikk-flyt-modell", "Content-Type": "application/json"}
 TZ = ZoneInfo("Europe/Oslo")
+SX_API = "https://api.entur.io/realtime/v1/rest/sx"
+SX_DATASETS = ["RUT"]
+_NS = {"s": "http://www.siri.org.uk/siri"}
+_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 DIR = Path(__file__).parent / "sanntid"
 PERIODS = {"rush": ("06:30", 3 * 3600), "ettermiddag": ("14:00", int(3.5 * 3600)), "kveld": ("18:30", 3 * 3600)}
 WINDOWS = {"rush": (7 * 60, 8 * 60), "ettermiddag": (14 * 60 + 30, 17 * 60),
@@ -130,6 +142,85 @@ def fetch(period: str, day: dt.date | None = None) -> Path:
     n_act = int(df.actual_arr.notna().sum()) if len(df) else 0
     log.info("Lagret %s: %d passeringer, %d med faktisk tid", f.name, len(df), n_act)
     return f
+
+
+def _text(el, tag: str) -> str:
+    """Norsk tekst (bokmål) om den finnes, ellers første."""
+    items = el.findall(f"s:{tag}", _NS)
+    no = [x.text for x in items if x.get(_LANG) == "NO" and x.text]
+    return (no or [x.text for x in items if x.text] or [""])[0]
+
+
+def parse_sx(xml: bytes, lines: set, places: set, quays: set, journeys: set = frozenset()) -> list[dict]:
+    """Avviksmeldinger (SIRI-SX) som gjelder linjene, holdeplassene eller bussturene i området.
+    Meldinger om én avgang («ca. 12 minutter forsinket») viser bare til turen (ServiceJourney)."""
+    out = []
+    for el in ET.fromstring(xml).iter("{http://www.siri.org.uk/siri}PtSituationElement"):
+        raw = ET.tostring(el, encoding="unicode")
+        refs = lambda tag: {x.text for x in el.iter(f"{{http://www.siri.org.uk/siri}}{tag}") if x.text}
+        l, q, sp = refs("LineRef") & lines, refs("StopPointRef") & quays, refs("StopPlaceRef") & places
+        j = (refs("VehicleJourneyRef") | refs("DatedVehicleJourneyRef")) & journeys
+        if not (l or q or sp or j):
+            continue
+        vp = el.find("s:ValidityPeriod", _NS)
+        out.append({
+            "id": el.findtext("s:SituationNumber", "", _NS), "version": el.findtext("s:Version", "", _NS),
+            "created": el.findtext("s:CreationTime", "", _NS), "progress": el.findtext("s:Progress", "", _NS),
+            "start": vp.findtext("s:StartTime", "", _NS) if vp is not None else "",
+            "end": vp.findtext("s:EndTime", "", _NS) if vp is not None else "",
+            "type": el.findtext("s:ReportType", "", _NS), "severity": el.findtext("s:Severity", "", _NS),
+            "summary": _text(el, "Summary"), "description": _text(el, "Description"),
+            "lines": sorted(x.split(":")[-1] for x in l), "quays": sorted(q | sp),
+            "journeys": sorted(j), "_raw_len": len(raw)})
+    return out
+
+
+def fetch_sx(day: dt.date | None = None) -> Path | None:
+    """Lagrer avviksmeldingene for området; slår sammen med tidligere hentinger samme dag."""
+    day = day or dt.datetime.now(TZ).date()
+    area = json.loads((DIR / "omraade.json").read_text())
+    lines, places, quays = set(area["lines"]), set(area["places"]), set(bus_quays())
+    # Bussturene i området i dag (fra sanntidsfilene), med linjenummer
+    jl = {}
+    for f in DIR.glob(f"{day.isoformat()}_*.csv.gz"):
+        d = pd.read_csv(f, usecols=["journey", "line"]).drop_duplicates("journey")
+        jl.update(zip(d.journey, d.line.astype(str)))
+    found = []
+    for ds in SX_DATASETS:
+        r = requests.get(SX_API, params={"datasetId": ds}, headers={"ET-Client-Name": HEADERS["ET-Client-Name"]},
+                         timeout=60)
+        r.raise_for_status()
+        found += parse_sx(r.content, lines, places, quays, set(jl))
+    for m in found:   # linjenummer for meldinger som bare viser til en tur
+        m["lines"] = sorted(set(m["lines"]) | {jl[j] for j in m["journeys"] if j in jl})
+    d = DIR / "avvik"
+    d.mkdir(exist_ok=True)
+    f = d / f"{day.isoformat()}.json"
+    old = {m["id"]: m for m in json.loads(f.read_text())} if f.exists() else {}
+    now = dt.datetime.now(TZ).isoformat(timespec="minutes")
+    for m in found:
+        m.pop("_raw_len", None)
+        prev = old.get(m["id"], {})
+        old[m["id"]] = {**m, "first_seen": prev.get("first_seen", now), "last_seen": now}
+    f.write_text(json.dumps(sorted(old.values(), key=lambda m: m["created"]), indent=1, ensure_ascii=False))
+    log.info("Avviksmeldinger for området: %d nå, %d hittil i dag -> %s", len(found), len(old), f.name)
+    return f
+
+
+def sx_messages(day: str, start_min: float, end_min: float) -> list[dict]:
+    """Lagrede meldinger for dagen som var gyldige i tidsrommet (minutter etter midnatt)."""
+    f = DIR / "avvik" / f"{day}.json"
+    if not f.exists():
+        return []
+    d0 = dt.datetime.combine(dt.date.fromisoformat(day), dt.time(), TZ)
+    a, b = d0 + dt.timedelta(minutes=start_min), d0 + dt.timedelta(minutes=end_min)
+    out = []
+    for m in json.loads(f.read_text()):
+        s = dt.datetime.fromisoformat(m["start"]) if m["start"] else dt.datetime.fromisoformat(m["created"])
+        e = dt.datetime.fromisoformat(m["end"]) if m["end"] else b
+        if s < b and e > a:
+            out.append(m)
+    return out
 
 
 def merge(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
@@ -247,6 +338,7 @@ def main() -> None:
     o.add_argument("periode", nargs="?", default="rush", choices=["rush", "ettermiddag"])
     o.add_argument("--med-hendelser", action="store_true", help="ta med halvtimer med hendelser")
     sub.add_parser("hendelser", help="halvtimer med unormalt store forsinkelser")
+    sub.add_parser("avvik", help="hent avviksmeldingene for området nå")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if a.cmd == "hent":
@@ -255,6 +347,13 @@ def main() -> None:
             print("Ingen innsamlingsperiode nå (rush 06:30–10:30, ettermiddag 14:00–18:30, kveld 18:30–22:30)")
             return
         fetch(per, dt.date.fromisoformat(a.dato) if a.dato else None)
+        if not a.dato:
+            try:
+                fetch_sx()
+            except Exception as exc:   # avvik er tillegg: skal ikke stoppe innsamlingen
+                log.warning("Fikk ikke hentet avviksmeldinger: %s", exc)
+    elif a.cmd == "avvik":
+        fetch_sx()
     elif a.cmd == "hendelser":
         r = runs()
         bad = incidents(r) if not r.empty else r
@@ -264,6 +363,13 @@ def main() -> None:
         for day, g in bad.groupby("day"):
             print(day, ", ".join(f"{s // 60:02d}:{s % 60:02d} ({l:.0f} min, {n} passeringer)"
                                  for s, l, n in zip(g.slot, g.late, g.n)))
+            msgs = sx_messages(day, g.slot.min() - 60, g.slot.max() + 30)
+            if not msgs and not (DIR / "avvik" / f"{day}.json").exists():
+                print("   (ingen avviksmeldinger lagret for dagen – innsamlingen startet 15.12.2026)")
+            causes = pd.Series([m["description"].split(". ")[-1] if "skyldes" in m["description"] else
+                                m["summary"] for m in msgs]).value_counts()
+            for txt, n in causes.head(8).items():
+                print(f"   {n:3d} × {txt[:140]}")
     else:
         d = realtime_delay(a.periode, a.med_hendelser)
         if not d:

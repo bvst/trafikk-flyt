@@ -153,3 +153,22 @@ def test_sanntid_incident_and_median_of_days():
                       "late": [12.0] * 20 + [3.0] * 20})
     bad = incidents(r)
     assert list(bad.slot) == [960]
+
+
+def test_sanntid_parse_sx_matches_area():
+    from data.sanntid import parse_sx
+    xml = b"""<Siri xmlns="http://www.siri.org.uk/siri"><ServiceDelivery><SituationExchangeDelivery><Situations>
+    <PtSituationElement><CreationTime>2026-12-15T07:34:00+01:00</CreationTime>
+      <SituationNumber>RUT:SituationNumber:1</SituationNumber>
+      <Summary xml:lang="EN">Delayed</Summary><Summary xml:lang="NO">Forsinket</Summary>
+      <Description xml:lang="NO">Dette skyldes mye trafikk og k\xc3\xb8.</Description>
+      <Affects><VehicleJourneys><AffectedVehicleJourney><VehicleJourneyRef>J1</VehicleJourneyRef>
+      </AffectedVehicleJourney></VehicleJourneys></Affects></PtSituationElement>
+    <PtSituationElement><CreationTime>2026-12-15T07:00:00+01:00</CreationTime>
+      <SituationNumber>RUT:SituationNumber:2</SituationNumber>
+      <Affects><Networks><AffectedNetwork><AffectedLine><LineRef>RUT:Line:999</LineRef></AffectedLine>
+      </AffectedNetwork></Networks></Affects></PtSituationElement>
+    </Situations></SituationExchangeDelivery></ServiceDelivery></Siri>"""
+    out = parse_sx(xml, lines={"RUT:Line:100"}, places=set(), quays=set(), journeys={"J1"})
+    assert [m["id"] for m in out] == ["RUT:SituationNumber:1"]
+    assert out[0]["summary"] == "Forsinket" and out[0]["journeys"] == ["J1"]

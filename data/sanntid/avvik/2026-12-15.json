@@ -1,0 +1,135 @@
+[
+ {
+  "id": "RUT:SituationNumber:2026-79207-1",
+  "version": "",
+  "created": "2026-12-15T06:23:52.2825+01:00",
+  "progress": "closed",
+  "start": "2026-12-15T06:01:00+01:00",
+  "end": "2026-12-15T11:37:20.534627998+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "360"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:ed833e5691e8a0437e8c75d766c4c33f"
+  ],
+  "first_seen": "2026-12-15T10:42+01:00",
+  "last_seen": "2026-12-15T10:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79209-1",
+  "version": "",
+  "created": "2026-12-15T07:04:43.314117+01:00",
+  "progress": "closed",
+  "start": "2026-12-15T06:51:00+01:00",
+  "end": "2026-12-15T13:30:24.418075637+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 20 minutter forsinket",
+  "description": "Avgangen fra Oslo lufthavn kl. 06:51 i retning Oslo bussterminal er ca. 20 minutter forsinket. Dette skyldes uforutsette forhold.",
+  "lines": [
+   "400"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:2d7f3e369baedb185734187836be1d7f"
+  ],
+  "first_seen": "2026-12-15T10:42+01:00",
+  "last_seen": "2026-12-15T10:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79211-1",
+  "version": "",
+  "created": "2026-12-15T07:34:20.540985+01:00",
+  "progress": "closed",
+  "start": "2026-12-15T07:34:00+01:00",
+  "end": "2026-12-15T13:07:23.64098942+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 12 minutter forsinket",
+  "description": "Avgangen fra Løvenstad senter kl. 07:34 i retning Helsfyr T er ca. 12 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "300E"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:f69d9f4e5c21d5d22aff920b8c3bb7ae"
+  ],
+  "first_seen": "2026-12-15T10:42+01:00",
+  "last_seen": "2026-12-15T10:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79213-1",
+  "version": "",
+  "created": "2026-12-15T07:46:31.717618+01:00",
+  "progress": "closed",
+  "start": "2026-12-15T07:34:00+01:00",
+  "end": "2026-12-15T12:55:23.169032625+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen stopper ikke fra Løvenstad senter til Kurlandsveien",
+  "description": "Avgangen fra Løvenstad senter kl. 07:34 i retning Helsfyr T stopper ikke fra og med Løvenstad senter kl. 07:34 til og med Kurlandsveien kl. 07:35. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "300E"
+  ],
+  "quays": [
+   "NSR:Quay:9395",
+   "NSR:Quay:9423"
+  ],
+  "journeys": [
+   "RUT:ServiceJourney:f69d9f4e5c21d5d22aff920b8c3bb7ae"
+  ],
+  "first_seen": "2026-12-15T10:42+01:00",
+  "last_seen": "2026-12-15T10:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79216-1",
+  "version": "",
+  "created": "2026-12-15T08:14:43.192353+01:00",
+  "progress": "closed",
+  "start": "2026-12-15T08:04:00+01:00",
+  "end": "2026-12-15T13:25:24.247375565+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen stopper ikke mellom Løvenstad senter og Lørenskog sentrum",
+  "description": "Avgangen fra Løvenstad senter kl. 08:04 i retning Helsfyr T stopper ikke mellom Løvenstad senter kl. 08:04 og Lørenskog sentrum kl. 08:13. Dette skyldes driftsmessige forhold.",
+  "lines": [
+   "300E"
+  ],
+  "quays": [
+   "NSR:Quay:9423",
+   "NSR:Quay:9841",
+   "NSR:Quay:9953"
+  ],
+  "journeys": [
+   "RUT:ServiceJourney:661a2bc4d974102dd326652404e68d76"
+  ],
+  "first_seen": "2026-12-15T10:42+01:00",
+  "last_seen": "2026-12-15T10:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79221-1",
+  "version": "",
+  "created": "2026-12-15T08:53:24.552024+01:00",
+  "progress": "closed",
+  "start": "2026-12-15T09:00:00+01:00",
+  "end": "2026-12-15T14:18:20.868603365+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 22 minutter forsinket",
+  "description": "Avgangen fra Stovner T kl. 09:00 i retning Nesåsen er ca. 22 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:2b9fa6686167935f6ed2e9cda17c65a4"
+  ],
+  "first_seen": "2026-12-15T10:42+01:00",
+  "last_seen": "2026-12-15T10:42+01:00"
+ }
+]
