@@ -152,5 +152,74 @@
   ],
   "first_seen": "2026-12-15T14:41+01:00",
   "last_seen": "2026-12-15T14:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-759017fe4801405d872a11025fabd518",
+  "version": "",
+  "created": "2026-12-15T14:55:47.363224+01:00",
+  "progress": "open",
+  "start": "2026-12-15T15:09:00+01:00",
+  "end": "2026-12-15T15:51:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 18 minutter forsinket",
+  "description": "Avgangen fra Oppsal kl. 15:09 i retning Vallerudtoppen er ca. 18 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:51a2032ef67e00e64445ede76bcd597b"
+  ],
+  "first_seen": "2026-12-15T15:41+01:00",
+  "last_seen": "2026-12-15T15:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79266-2",
+  "version": "",
+  "created": "2026-12-15T15:03:47.803467+01:00",
+  "progress": "closed",
+  "start": "2026-12-15T15:03:00+01:00",
+  "end": "2026-12-15T20:29:08.405302857+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen stopper ikke fra Lørenskog sentrum til Postterminalen vest",
+  "description": "Avgangen fra Lørenskog sentrum kl. 15:03 i retning Økern T stopper ikke fra og med Lørenskog sentrum kl. 15:03 til og med Postterminalen vest kl. 15:09. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "67"
+  ],
+  "quays": [
+   "NSR:Quay:10045",
+   "NSR:Quay:9774",
+   "NSR:Quay:9779",
+   "NSR:Quay:9782",
+   "NSR:Quay:9812"
+  ],
+  "journeys": [
+   "RUT:ServiceJourney:4f9de887286546bb8c5f9944f6e8b03a"
+  ],
+  "first_seen": "2026-12-15T15:41+01:00",
+  "last_seen": "2026-12-15T15:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-acb349ededc14a2cad509c6ba5f0587c",
+  "version": "",
+  "created": "2026-12-15T15:32:23.618771+01:00",
+  "progress": "open",
+  "start": "2026-12-15T15:53:00+01:00",
+  "end": "2026-12-15T16:16:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 15 minutter forsinket",
+  "description": "Avgangen fra Vallerudtoppen kl. 15:53 i retning Ahus er ca. 15 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:331f3b197beb9295800b391f80010df4"
+  ],
+  "first_seen": "2026-12-15T15:41+01:00",
+  "last_seen": "2026-12-15T15:41+01:00"
  }
 ]
