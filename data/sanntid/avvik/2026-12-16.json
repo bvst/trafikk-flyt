@@ -569,7 +569,7 @@
    "RUT:ServiceJourney:a8de20e330c8ff3b8bca76293fc2ddb7"
   ],
   "first_seen": "2026-12-16T16:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79555-1",
@@ -590,7 +590,7 @@
    "RUT:ServiceJourney:11229712c931b448ad9bac7474fdc652"
   ],
   "first_seen": "2026-12-16T16:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79556-1",
@@ -611,7 +611,7 @@
    "RUT:ServiceJourney:88d5370eafbd9c9db6efdfb780088220"
   ],
   "first_seen": "2026-12-16T16:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79559-1",
@@ -632,7 +632,7 @@
    "RUT:ServiceJourney:2e988c226c2158ab03f79d59d18eaef8"
   ],
   "first_seen": "2026-12-16T16:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79560-1",
@@ -653,7 +653,7 @@
    "RUT:ServiceJourney:84596d32a5f0b18140a9ba445b4f4a50"
   ],
   "first_seen": "2026-12-16T16:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79562-1",
@@ -674,7 +674,7 @@
    "RUT:ServiceJourney:f191e1ea7ba49de131db3c4ecbebf092"
   ],
   "first_seen": "2026-12-16T16:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79568-1",
@@ -695,7 +695,7 @@
    "RUT:ServiceJourney:4bbc56d913072f48e51f14adfaddd2fc"
   ],
   "first_seen": "2026-12-16T17:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79568-2",
@@ -716,7 +716,7 @@
    "RUT:ServiceJourney:651c952930273d6e824f8b8290e02b91"
   ],
   "first_seen": "2026-12-16T17:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79568-4",
@@ -737,7 +737,7 @@
    "RUT:ServiceJourney:8c69d5a874e9578581e6597224ea3f4f"
   ],
   "first_seen": "2026-12-16T19:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79569-1",
@@ -758,7 +758,7 @@
    "RUT:ServiceJourney:d9e42c076920f47b673002f2925793dd"
   ],
   "first_seen": "2026-12-16T17:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79570-1",
@@ -779,7 +779,7 @@
    "RUT:ServiceJourney:4c02e7453ad88393f0a65a96ad658c68"
   ],
   "first_seen": "2026-12-16T17:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79578-1",
@@ -800,7 +800,7 @@
    "RUT:ServiceJourney:66dd7b5248c3615394d885235c90ccb9"
   ],
   "first_seen": "2026-12-16T17:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79586-1",
@@ -821,7 +821,7 @@
    "RUT:ServiceJourney:c55a2549ccb8b7c4bf0d4ae28d2bf8ea"
   ],
   "first_seen": "2026-12-16T19:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79587-1",
@@ -852,7 +852,7 @@
    "RUT:ServiceJourney:2242c749982fa1642364989f5ae93587"
   ],
   "first_seen": "2026-12-16T19:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79588-1",
@@ -873,6 +873,6 @@
    "RUT:ServiceJourney:1710d393f0284cebf12219e3eb97100c"
   ],
   "first_seen": "2026-12-16T19:41+01:00",
-  "last_seen": "2026-12-16T20:41+01:00"
+  "last_seen": "2026-12-16T21:41+01:00"
  }
 ]
