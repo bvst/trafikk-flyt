@@ -207,7 +207,7 @@
    "RUT:ServiceJourney:01760adb0572158d35c3e0491c4eee5e"
   ],
   "first_seen": "2026-12-16T14:41+01:00",
-  "last_seen": "2026-12-16T15:41+01:00"
+  "last_seen": "2026-12-16T16:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79326-2",
@@ -266,7 +266,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T15:41+01:00"
+  "last_seen": "2026-12-16T16:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-19",
@@ -285,7 +285,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T15:41+01:00"
+  "last_seen": "2026-12-16T16:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-21",
@@ -304,7 +304,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T15:41+01:00"
+  "last_seen": "2026-12-16T16:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-8",
@@ -323,7 +323,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T15:41+01:00"
+  "last_seen": "2026-12-16T16:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-9",
@@ -342,7 +342,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T15:41+01:00"
+  "last_seen": "2026-12-16T16:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-23",
@@ -361,7 +361,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T15:41+01:00"
+  "last_seen": "2026-12-16T16:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79360-1",
@@ -549,5 +549,131 @@
   ],
   "first_seen": "2026-12-16T09:42+01:00",
   "last_seen": "2026-12-16T09:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79541-1",
+  "version": "",
+  "created": "2026-12-16T15:59:31.121612677+01:00",
+  "progress": "open",
+  "start": "2026-12-16T15:59:00+01:00",
+  "end": "2026-12-16T16:51:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 21 minutter forsinket",
+  "description": "Avgangen fra Lillestrøm bussterminal kl. 15:59 i retning Skedsmokorset er ca. 21 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "340"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:a8de20e330c8ff3b8bca76293fc2ddb7"
+  ],
+  "first_seen": "2026-12-16T16:41+01:00",
+  "last_seen": "2026-12-16T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79555-1",
+  "version": "",
+  "created": "2026-12-16T16:33:01.675219364+01:00",
+  "progress": "open",
+  "start": "2026-12-16T16:19:00+01:00",
+  "end": "2026-12-16T16:56:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 21 minutter forsinket",
+  "description": "Avgangen fra Lillestrøm bussterminal kl. 16:19 i retning Fjerdingby er ca. 21 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "330"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:11229712c931b448ad9bac7474fdc652"
+  ],
+  "first_seen": "2026-12-16T16:41+01:00",
+  "last_seen": "2026-12-16T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79556-1",
+  "version": "",
+  "created": "2026-12-16T16:34:39.051021239+01:00",
+  "progress": "open",
+  "start": "2026-12-16T16:30:00+01:00",
+  "end": "2026-12-16T17:55:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 22 minutter forsinket",
+  "description": "Avgangen fra Oslo bussterminal kl. 16:30 i retning Fritidshuset er ca. 22 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "100"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:88d5370eafbd9c9db6efdfb780088220"
+  ],
+  "first_seen": "2026-12-16T16:41+01:00",
+  "last_seen": "2026-12-16T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79559-1",
+  "version": "",
+  "created": "2026-12-16T16:35:52.941161056+01:00",
+  "progress": "open",
+  "start": "2026-12-16T17:06:00+01:00",
+  "end": "2026-12-16T17:52:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 21 minutter forsinket",
+  "description": "Avgangen fra Skedsmokorset kl. 17:06 i retning Lillestrøm bussterminal er ca. 21 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "340"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:2e988c226c2158ab03f79d59d18eaef8"
+  ],
+  "first_seen": "2026-12-16T16:41+01:00",
+  "last_seen": "2026-12-16T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79560-1",
+  "version": "",
+  "created": "2026-12-16T16:38:18.171795653+01:00",
+  "progress": "open",
+  "start": "2026-12-16T16:44:00+01:00",
+  "end": "2026-12-16T17:41:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 22 minutter forsinket",
+  "description": "Avgangen fra Blystadlia kl. 16:44 i retning Oslo bussterminal er ca. 22 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "300"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:84596d32a5f0b18140a9ba445b4f4a50"
+  ],
+  "first_seen": "2026-12-16T16:41+01:00",
+  "last_seen": "2026-12-16T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79562-1",
+  "version": "",
+  "created": "2026-12-16T16:41:46.759997165+01:00",
+  "progress": "open",
+  "start": "2026-12-16T16:44:00+01:00",
+  "end": "2026-12-16T17:26:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 21 minutter forsinket",
+  "description": "Avgangen fra Branderud kl. 16:44 i retning Lillestrøm bussterminal er ca. 21 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "335"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:f191e1ea7ba49de131db3c4ecbebf092"
+  ],
+  "first_seen": "2026-12-16T16:41+01:00",
+  "last_seen": "2026-12-16T16:41+01:00"
  }
 ]
