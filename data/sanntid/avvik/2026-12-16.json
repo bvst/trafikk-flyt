@@ -569,7 +569,7 @@
    "RUT:ServiceJourney:a8de20e330c8ff3b8bca76293fc2ddb7"
   ],
   "first_seen": "2026-12-16T16:41+01:00",
-  "last_seen": "2026-12-16T17:41+01:00"
+  "last_seen": "2026-12-16T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79555-1",
@@ -590,15 +590,15 @@
    "RUT:ServiceJourney:11229712c931b448ad9bac7474fdc652"
   ],
   "first_seen": "2026-12-16T16:41+01:00",
-  "last_seen": "2026-12-16T17:41+01:00"
+  "last_seen": "2026-12-16T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79556-1",
   "version": "",
-  "created": "2026-12-16T16:34:39.051021239+01:00",
-  "progress": "open",
+  "created": "2026-12-16T16:34:39.051021+01:00",
+  "progress": "closed",
   "start": "2026-12-16T16:30:00+01:00",
-  "end": "2026-12-16T17:55:00+01:00",
+  "end": "2026-12-16T22:55:00.121696303+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 22 minutter forsinket",
@@ -611,15 +611,15 @@
    "RUT:ServiceJourney:88d5370eafbd9c9db6efdfb780088220"
   ],
   "first_seen": "2026-12-16T16:41+01:00",
-  "last_seen": "2026-12-16T17:41+01:00"
+  "last_seen": "2026-12-16T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79559-1",
   "version": "",
-  "created": "2026-12-16T16:35:52.941161056+01:00",
-  "progress": "open",
+  "created": "2026-12-16T16:35:52.941161+01:00",
+  "progress": "closed",
   "start": "2026-12-16T17:06:00+01:00",
-  "end": "2026-12-16T17:52:00+01:00",
+  "end": "2026-12-16T22:52:30.026522587+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 21 minutter forsinket",
@@ -632,7 +632,7 @@
    "RUT:ServiceJourney:2e988c226c2158ab03f79d59d18eaef8"
   ],
   "first_seen": "2026-12-16T16:41+01:00",
-  "last_seen": "2026-12-16T17:41+01:00"
+  "last_seen": "2026-12-16T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79560-1",
@@ -653,7 +653,7 @@
    "RUT:ServiceJourney:84596d32a5f0b18140a9ba445b4f4a50"
   ],
   "first_seen": "2026-12-16T16:41+01:00",
-  "last_seen": "2026-12-16T17:41+01:00"
+  "last_seen": "2026-12-16T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79562-1",
@@ -674,7 +674,7 @@
    "RUT:ServiceJourney:f191e1ea7ba49de131db3c4ecbebf092"
   ],
   "first_seen": "2026-12-16T16:41+01:00",
-  "last_seen": "2026-12-16T17:41+01:00"
+  "last_seen": "2026-12-16T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79568-1",
@@ -695,15 +695,15 @@
    "RUT:ServiceJourney:4bbc56d913072f48e51f14adfaddd2fc"
   ],
   "first_seen": "2026-12-16T17:41+01:00",
-  "last_seen": "2026-12-16T17:41+01:00"
+  "last_seen": "2026-12-16T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79568-2",
   "version": "",
-  "created": "2026-12-16T16:56:55.270058465+01:00",
-  "progress": "open",
+  "created": "2026-12-16T16:56:55.270058+01:00",
+  "progress": "closed",
   "start": "2026-12-16T17:19:00+01:00",
-  "end": "2026-12-16T17:46:00+01:00",
+  "end": "2026-12-16T22:46:30.009578797+01:00",
   "type": "general",
   "severity": "normal",
   "summary": "Sanntid er ute av drift",
@@ -716,15 +716,36 @@
    "RUT:ServiceJourney:651c952930273d6e824f8b8290e02b91"
   ],
   "first_seen": "2026-12-16T17:41+01:00",
-  "last_seen": "2026-12-16T17:41+01:00"
+  "last_seen": "2026-12-16T19:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79568-4",
+  "version": "",
+  "created": "2026-12-16T16:56:55.270058+01:00",
+  "progress": "closed",
+  "start": "2026-12-16T18:32:00+01:00",
+  "end": "2026-12-17T00:01:02.279009572+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "340"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:8c69d5a874e9578581e6597224ea3f4f"
+  ],
+  "first_seen": "2026-12-16T19:41+01:00",
+  "last_seen": "2026-12-16T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79569-1",
   "version": "",
-  "created": "2026-12-16T16:56:59.902693454+01:00",
-  "progress": "open",
+  "created": "2026-12-16T16:56:59.902693+01:00",
+  "progress": "closed",
   "start": "2026-12-16T17:13:00+01:00",
-  "end": "2026-12-16T17:59:00+01:00",
+  "end": "2026-12-16T22:59:00.256459741+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 21 minutter forsinket",
@@ -737,15 +758,15 @@
    "RUT:ServiceJourney:d9e42c076920f47b673002f2925793dd"
   ],
   "first_seen": "2026-12-16T17:41+01:00",
-  "last_seen": "2026-12-16T17:41+01:00"
+  "last_seen": "2026-12-16T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79570-1",
   "version": "",
-  "created": "2026-12-16T17:02:04.577549956+01:00",
-  "progress": "open",
+  "created": "2026-12-16T17:02:04.57755+01:00",
+  "progress": "closed",
   "start": "2026-12-16T16:54:00+01:00",
-  "end": "2026-12-16T17:51:00+01:00",
+  "end": "2026-12-16T22:51:29.989824499+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 22 minutter forsinket",
@@ -758,15 +779,15 @@
    "RUT:ServiceJourney:4c02e7453ad88393f0a65a96ad658c68"
   ],
   "first_seen": "2026-12-16T17:41+01:00",
-  "last_seen": "2026-12-16T17:41+01:00"
+  "last_seen": "2026-12-16T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79578-1",
   "version": "",
-  "created": "2026-12-16T17:15:08.753337344+01:00",
-  "progress": "open",
+  "created": "2026-12-16T17:15:08.753337+01:00",
+  "progress": "closed",
   "start": "2026-12-16T17:02:00+01:00",
-  "end": "2026-12-16T18:00:00+01:00",
+  "end": "2026-12-16T23:00:00.313640005+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 20 minutter forsinket",
@@ -779,6 +800,79 @@
    "RUT:ServiceJourney:66dd7b5248c3615394d885235c90ccb9"
   ],
   "first_seen": "2026-12-16T17:41+01:00",
-  "last_seen": "2026-12-16T17:41+01:00"
+  "last_seen": "2026-12-16T19:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79586-1",
+  "version": "",
+  "created": "2026-12-16T18:28:08.082693+01:00",
+  "progress": "closed",
+  "start": "2026-12-16T18:15:00+01:00",
+  "end": "2026-12-17T00:07:02.469039077+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 20 minutter forsinket",
+  "description": "Avgangen fra Lillestrøm bussterminal kl. 18:15 i retning Gjeddevannsveien er ca. 20 minutter forsinket. Dette skyldes en feil på transportmiddelet.",
+  "lines": [
+   "350"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:c55a2549ccb8b7c4bf0d4ae28d2bf8ea"
+  ],
+  "first_seen": "2026-12-16T19:41+01:00",
+  "last_seen": "2026-12-16T19:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79587-1",
+  "version": "",
+  "created": "2026-12-16T18:35:58.332509+01:00",
+  "progress": "closed",
+  "start": "2026-12-16T18:25:00+01:00",
+  "end": "2026-12-17T00:27:03.160271554+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen stopper ikke fra Fritidshuset til Lillestrøm bussterminal",
+  "description": "Avgangen fra Fritidshuset kl. 18:25 i retning Oslo bussterminal stopper ikke fra og med Fritidshuset kl. 18:25 til og med Lillestrøm bussterminal kl. 18:35. Dette skyldes uforutsette forhold.",
+  "lines": [
+   "100"
+  ],
+  "quays": [
+   "NSR:Quay:10204",
+   "NSR:Quay:10214",
+   "NSR:Quay:102393",
+   "NSR:Quay:107142",
+   "NSR:Quay:8127",
+   "NSR:Quay:8134",
+   "NSR:Quay:8147",
+   "NSR:Quay:8191",
+   "NSR:Quay:8196"
+  ],
+  "journeys": [
+   "RUT:ServiceJourney:2242c749982fa1642364989f5ae93587"
+  ],
+  "first_seen": "2026-12-16T19:41+01:00",
+  "last_seen": "2026-12-16T19:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79588-1",
+  "version": "",
+  "created": "2026-12-16T19:20:16.437305424+01:00",
+  "progress": "open",
+  "start": "2026-12-16T19:02:00+01:00",
+  "end": "2026-12-16T19:55:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 20 minutter forsinket",
+  "description": "Avgangen fra Gjeddevannsveien kl. 19:02 i retning Lillestrøm bussterminal er ca. 20 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "350"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:1710d393f0284cebf12219e3eb97100c"
+  ],
+  "first_seen": "2026-12-16T19:41+01:00",
+  "last_seen": "2026-12-16T19:41+01:00"
  }
 ]
