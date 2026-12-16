@@ -1,0 +1,454 @@
+[
+ {
+  "id": "RUT:SituationNumber:2026-79326-1",
+  "version": "",
+  "created": "2026-12-16T04:14:56.372507+01:00",
+  "progress": "open",
+  "start": "2026-12-16T04:11:00+01:00",
+  "end": "2026-12-16T08:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Linje 390 stopper ikke fra Hellerudhaugen til Rulse",
+  "description": "Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "390"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79327-1",
+  "version": "",
+  "created": "2026-12-16T04:28:19.090316+01:00",
+  "progress": "open",
+  "start": "2026-12-16T04:27:00+01:00",
+  "end": "2026-12-16T09:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Linje 390 stopper ikke fra Kongskog til Bliksrud",
+  "description": "Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "390"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79329-1",
+  "version": "",
+  "created": "2026-12-16T04:48:43.196389+01:00",
+  "progress": "closed",
+  "start": "2026-12-16T04:47:00+01:00",
+  "end": "2026-12-16T10:56:37.995917132+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Linje 385 stopper ikke fra Nittedal stasjon til Solliveien",
+  "description": "Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "385"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79328-6",
+  "version": "",
+  "created": "2026-12-16T05:02:58.741334+01:00",
+  "progress": "closed",
+  "start": "2026-12-16T04:32:00+01:00",
+  "end": "2026-12-16T12:39:44.617164052+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Linje 400 er innstilt",
+  "description": "Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "400"
+  ],
+  "quays": [
+   "NSR:Quay:10102",
+   "NSR:Quay:10193",
+   "NSR:Quay:10194",
+   "NSR:Quay:10199",
+   "NSR:Quay:10200",
+   "NSR:Quay:8211",
+   "NSR:Quay:8212",
+   "NSR:Quay:8222",
+   "NSR:Quay:8223",
+   "NSR:Quay:8238",
+   "NSR:Quay:8239",
+   "NSR:Quay:8243",
+   "NSR:Quay:8245",
+   "NSR:Quay:8250",
+   "NSR:Quay:8263",
+   "NSR:Quay:8264",
+   "NSR:Quay:8280",
+   "NSR:Quay:8281"
+  ],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79328-24",
+  "version": "",
+  "created": "2026-12-16T05:02:58.741334+01:00",
+  "progress": "open",
+  "start": "2026-12-16T04:32:00+01:00",
+  "end": "2026-12-16T09:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Linje 2871 er innstilt",
+  "description": "Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "2871"
+  ],
+  "quays": [
+   "NSR:Quay:102393",
+   "NSR:Quay:107142",
+   "NSR:Quay:8127",
+   "NSR:Quay:8134",
+   "NSR:Quay:8147",
+   "NSR:Quay:8185",
+   "NSR:Quay:8199",
+   "NSR:Quay:8227",
+   "NSR:Quay:8232",
+   "NSR:Quay:8237",
+   "NSR:Quay:8252",
+   "NSR:Quay:8280",
+   "NSR:Quay:9260",
+   "NSR:Quay:9264",
+   "NSR:Quay:9266",
+   "NSR:Quay:9269",
+   "NSR:Quay:9276",
+   "NSR:Quay:9282",
+   "NSR:Quay:9305",
+   "NSR:Quay:9312",
+   "NSR:Quay:9320",
+   "NSR:Quay:9325"
+  ],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79328-7",
+  "version": "",
+  "created": "2026-12-16T05:02:58.741334+01:00",
+  "progress": "closed",
+  "start": "2026-12-16T04:32:00+01:00",
+  "end": "2026-12-16T12:39:44.625405578+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Linje 400E er innstilt",
+  "description": "Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "2400"
+  ],
+  "quays": [
+   "NSR:Quay:8227",
+   "NSR:Quay:8228",
+   "NSR:Quay:8250",
+   "NSR:Quay:8280",
+   "NSR:Quay:8281"
+  ],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79328-20",
+  "version": "",
+  "created": "2026-12-16T05:02:58.741334+01:00",
+  "progress": "open",
+  "start": "2026-12-16T04:32:00+01:00",
+  "end": "2026-12-16T09:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Linje 3874 er innstilt",
+  "description": "Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "3874"
+  ],
+  "quays": [
+   "NSR:Quay:10167",
+   "NSR:Quay:10168",
+   "NSR:Quay:10176",
+   "NSR:Quay:10177",
+   "NSR:Quay:10182",
+   "NSR:Quay:10184",
+   "NSR:Quay:8250"
+  ],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79326-2",
+  "version": "",
+  "created": "2026-12-16T06:35:32.578258108+01:00",
+  "progress": "open",
+  "start": "2026-12-16T04:11:00+01:00",
+  "end": "2026-12-16T08:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Linje 390E stopper ikke fra Hellerudhaugen til Rulse",
+  "description": "Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "2390"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79353-1",
+  "version": "",
+  "created": "2026-12-16T06:53:57.704105+01:00",
+  "progress": "closed",
+  "start": "2026-12-16T06:44:00+01:00",
+  "end": "2026-12-16T12:25:09.694074897+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "360"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:6d6ea30f58af1bc4da2322a96800f09a"
+  ],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79357-20",
+  "version": "",
+  "created": "2026-12-16T06:58:18.247596202+01:00",
+  "progress": "open",
+  "start": "2026-12-16T06:55:00+01:00",
+  "end": "2026-12-16T09:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Forsinkelser på linje 470E",
+  "description": "Linje 470E er forsinket på grunn av glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "2470"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79357-19",
+  "version": "",
+  "created": "2026-12-16T06:58:18.247596202+01:00",
+  "progress": "open",
+  "start": "2026-12-16T06:55:00+01:00",
+  "end": "2026-12-16T09:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Forsinkelser på linje 470",
+  "description": "Linje 470 er forsinket på grunn av glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "470"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79357-21",
+  "version": "",
+  "created": "2026-12-16T06:58:18.247596202+01:00",
+  "progress": "open",
+  "start": "2026-12-16T06:55:00+01:00",
+  "end": "2026-12-16T09:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Forsinkelser på linje 480",
+  "description": "Linje 480 er forsinket på grunn av glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "480"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79357-8",
+  "version": "",
+  "created": "2026-12-16T06:58:18.247596202+01:00",
+  "progress": "open",
+  "start": "2026-12-16T06:55:00+01:00",
+  "end": "2026-12-16T09:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Forsinkelser på linje 400",
+  "description": "Linje 400 er forsinket på grunn av glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "400"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79357-9",
+  "version": "",
+  "created": "2026-12-16T06:58:18.247596202+01:00",
+  "progress": "open",
+  "start": "2026-12-16T06:55:00+01:00",
+  "end": "2026-12-16T09:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Forsinkelser på linje 400E",
+  "description": "Linje 400E er forsinket på grunn av glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "2400"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79357-23",
+  "version": "",
+  "created": "2026-12-16T06:58:18.247596202+01:00",
+  "progress": "open",
+  "start": "2026-12-16T06:55:00+01:00",
+  "end": "2026-12-16T09:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Forsinkelser på linje 490",
+  "description": "Linje 490 er forsinket på grunn av glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "490"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79360-1",
+  "version": "",
+  "created": "2026-12-16T07:08:48.152642055+01:00",
+  "progress": "open",
+  "start": "2026-12-16T07:10:00+01:00",
+  "end": "2026-12-16T08:16:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 12 minutter forsinket",
+  "description": "Avgangen fra Lillestrøm bussterminal kl. 07:10 i retning Oslo bussterminal er ca. 12 minutter forsinket. Dette skyldes en feil på transportmiddelet.",
+  "lines": [
+   "110"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:3542ad95dc389e2dceecefcf9a92aa12"
+  ],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79367-1",
+  "version": "",
+  "created": "2026-12-16T07:18:20.100910554+01:00",
+  "progress": "open",
+  "start": "2026-12-16T07:14:00+01:00",
+  "end": "2026-12-16T08:14:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Linje 400 stopper ikke mellom Ask terminal og Finstad sameie",
+  "description": "Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "400"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79367-2",
+  "version": "",
+  "created": "2026-12-16T07:18:20.100910554+01:00",
+  "progress": "open",
+  "start": "2026-12-16T07:14:00+01:00",
+  "end": "2026-12-16T08:14:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Linje 400E er innstilt",
+  "description": "Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "2400"
+  ],
+  "quays": [
+   "NSR:Quay:8227",
+   "NSR:Quay:8228",
+   "NSR:Quay:8250",
+   "NSR:Quay:8280",
+   "NSR:Quay:8281"
+  ],
+  "journeys": [],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79381-1",
+  "version": "",
+  "created": "2026-12-16T07:29:18.887483668+01:00",
+  "progress": "open",
+  "start": "2026-12-16T07:34:00+01:00",
+  "end": "2026-12-16T08:09:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 14 minutter forsinket",
+  "description": "Avgangen fra Løvenstad senter kl. 07:34 i retning Helsfyr T er ca. 14 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "300E"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:f69d9f4e5c21d5d22aff920b8c3bb7ae"
+  ],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79385-1",
+  "version": "",
+  "created": "2026-12-16T07:38:45.506414601+01:00",
+  "progress": "open",
+  "start": "2026-12-16T07:32:00+01:00",
+  "end": "2026-12-16T08:10:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen stopper ikke fra Oslo bussterminal til Olavsgaard",
+  "description": "Avgangen fra Oslo bussterminal kl. 07:32 i retning Åsenhagen stopper ikke fra og med Oslo bussterminal kl. 07:32 til og med Olavsgaard kl. 07:58. Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "400"
+  ],
+  "quays": [
+   "NSR:Quay:10102"
+  ],
+  "journeys": [
+   "RUT:ServiceJourney:dae6763735cabddbba2e66e0e171e9bc"
+  ],
+  "first_seen": "2026-12-16T07:42+01:00",
+  "last_seen": "2026-12-16T07:42+01:00"
+ }
+]
