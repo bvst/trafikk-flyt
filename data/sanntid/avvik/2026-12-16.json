@@ -3,9 +3,9 @@
   "id": "RUT:SituationNumber:2026-79326-1",
   "version": "",
   "created": "2026-12-16T04:14:56.372507+01:00",
-  "progress": "open",
+  "progress": "closed",
   "start": "2026-12-16T04:11:00+01:00",
-  "end": "2026-12-16T08:00:00+01:00",
+  "end": "2026-12-16T13:15:11.366503501+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Linje 390 stopper ikke fra Hellerudhaugen til Rulse",
@@ -16,15 +16,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79327-1",
   "version": "",
   "created": "2026-12-16T04:28:19.090316+01:00",
-  "progress": "open",
+  "progress": "closed",
   "start": "2026-12-16T04:27:00+01:00",
-  "end": "2026-12-16T09:00:00+01:00",
+  "end": "2026-12-16T13:15:11.356585364+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Linje 390 stopper ikke fra Kongskog til Bliksrud",
@@ -35,7 +35,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79329-1",
@@ -54,7 +54,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79328-6",
@@ -92,7 +92,7 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79328-24",
@@ -134,7 +134,7 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79328-7",
@@ -159,15 +159,15 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79328-20",
   "version": "",
   "created": "2026-12-16T05:02:58.741334+01:00",
-  "progress": "open",
+  "progress": "closed",
   "start": "2026-12-16T04:32:00+01:00",
-  "end": "2026-12-16T09:00:00+01:00",
+  "end": "2026-12-16T13:35:12.703933904+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Linje 3874 er innstilt",
@@ -186,15 +186,15 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79326-2",
   "version": "",
-  "created": "2026-12-16T06:35:32.578258108+01:00",
-  "progress": "open",
+  "created": "2026-12-16T06:35:32.578258+01:00",
+  "progress": "closed",
   "start": "2026-12-16T04:11:00+01:00",
-  "end": "2026-12-16T08:00:00+01:00",
+  "end": "2026-12-16T13:15:11.367967047+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Linje 390E stopper ikke fra Hellerudhaugen til Rulse",
@@ -205,7 +205,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79353-1",
@@ -226,15 +226,15 @@
    "RUT:ServiceJourney:6d6ea30f58af1bc4da2322a96800f09a"
   ],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-20",
   "version": "",
-  "created": "2026-12-16T06:58:18.247596202+01:00",
+  "created": "2026-12-16T06:58:18.247596+01:00",
   "progress": "open",
   "start": "2026-12-16T06:55:00+01:00",
-  "end": "2026-12-16T09:00:00+01:00",
+  "end": "2026-12-16T12:00:00+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Forsinkelser på linje 470E",
@@ -245,15 +245,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-19",
   "version": "",
-  "created": "2026-12-16T06:58:18.247596202+01:00",
+  "created": "2026-12-16T06:58:18.247596+01:00",
   "progress": "open",
   "start": "2026-12-16T06:55:00+01:00",
-  "end": "2026-12-16T09:00:00+01:00",
+  "end": "2026-12-16T12:00:00+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Forsinkelser på linje 470",
@@ -264,15 +264,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-21",
   "version": "",
-  "created": "2026-12-16T06:58:18.247596202+01:00",
+  "created": "2026-12-16T06:58:18.247596+01:00",
   "progress": "open",
   "start": "2026-12-16T06:55:00+01:00",
-  "end": "2026-12-16T09:00:00+01:00",
+  "end": "2026-12-16T12:00:00+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Forsinkelser på linje 480",
@@ -283,15 +283,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-8",
   "version": "",
-  "created": "2026-12-16T06:58:18.247596202+01:00",
+  "created": "2026-12-16T06:58:18.247596+01:00",
   "progress": "open",
   "start": "2026-12-16T06:55:00+01:00",
-  "end": "2026-12-16T09:00:00+01:00",
+  "end": "2026-12-16T12:00:00+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Forsinkelser på linje 400",
@@ -302,15 +302,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-9",
   "version": "",
-  "created": "2026-12-16T06:58:18.247596202+01:00",
+  "created": "2026-12-16T06:58:18.247596+01:00",
   "progress": "open",
   "start": "2026-12-16T06:55:00+01:00",
-  "end": "2026-12-16T09:00:00+01:00",
+  "end": "2026-12-16T12:00:00+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Forsinkelser på linje 400E",
@@ -321,15 +321,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-23",
   "version": "",
-  "created": "2026-12-16T06:58:18.247596202+01:00",
+  "created": "2026-12-16T06:58:18.247596+01:00",
   "progress": "open",
   "start": "2026-12-16T06:55:00+01:00",
-  "end": "2026-12-16T09:00:00+01:00",
+  "end": "2026-12-16T12:00:00+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Forsinkelser på linje 490",
@@ -340,15 +340,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79360-1",
   "version": "",
-  "created": "2026-12-16T07:08:48.152642055+01:00",
-  "progress": "open",
+  "created": "2026-12-16T07:08:48.152642+01:00",
+  "progress": "closed",
   "start": "2026-12-16T07:10:00+01:00",
-  "end": "2026-12-16T08:16:00+01:00",
+  "end": "2026-12-16T13:16:11.393839055+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 12 minutter forsinket",
@@ -361,15 +361,15 @@
    "RUT:ServiceJourney:3542ad95dc389e2dceecefcf9a92aa12"
   ],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79367-1",
   "version": "",
-  "created": "2026-12-16T07:18:20.100910554+01:00",
-  "progress": "open",
+  "created": "2026-12-16T07:18:20.100911+01:00",
+  "progress": "closed",
   "start": "2026-12-16T07:14:00+01:00",
-  "end": "2026-12-16T08:14:00+01:00",
+  "end": "2026-12-16T13:14:11.32755117+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Linje 400 stopper ikke mellom Ask terminal og Finstad sameie",
@@ -380,15 +380,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79367-2",
   "version": "",
-  "created": "2026-12-16T07:18:20.100910554+01:00",
-  "progress": "open",
+  "created": "2026-12-16T07:18:20.100911+01:00",
+  "progress": "closed",
   "start": "2026-12-16T07:14:00+01:00",
-  "end": "2026-12-16T08:14:00+01:00",
+  "end": "2026-12-16T13:14:11.316020886+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Linje 400E er innstilt",
@@ -405,15 +405,15 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79381-1",
   "version": "",
-  "created": "2026-12-16T07:29:18.887483668+01:00",
-  "progress": "open",
+  "created": "2026-12-16T07:29:18.887484+01:00",
+  "progress": "closed",
   "start": "2026-12-16T07:34:00+01:00",
-  "end": "2026-12-16T08:09:00+01:00",
+  "end": "2026-12-16T13:09:11.153299222+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 14 minutter forsinket",
@@ -426,15 +426,15 @@
    "RUT:ServiceJourney:f69d9f4e5c21d5d22aff920b8c3bb7ae"
   ],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79385-1",
   "version": "",
-  "created": "2026-12-16T07:38:45.506414601+01:00",
-  "progress": "open",
+  "created": "2026-12-16T07:38:45.506415+01:00",
+  "progress": "closed",
   "start": "2026-12-16T07:32:00+01:00",
-  "end": "2026-12-16T08:10:00+01:00",
+  "end": "2026-12-16T13:10:11.186306189+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen stopper ikke fra Oslo bussterminal til Olavsgaard",
@@ -449,6 +449,52 @@
    "RUT:ServiceJourney:dae6763735cabddbba2e66e0e171e9bc"
   ],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T07:42+01:00"
+  "last_seen": "2026-12-16T08:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-e5fa1ac55d9c4a3e932c0e48b5266988",
+  "version": "",
+  "created": "2026-12-16T07:52:18.391103+01:00",
+  "progress": "open",
+  "start": "2026-12-16T07:48:00+01:00",
+  "end": "2026-12-16T08:52:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 15 minutter forsinket",
+  "description": "Avgangen fra Kongskog kl. 07:48 i retning Oslo bussterminal er ca. 15 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "390"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:23565f2f59a963c3e9b3d5842c19ed5d"
+  ],
+  "first_seen": "2026-12-16T08:42+01:00",
+  "last_seen": "2026-12-16T08:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79409-1",
+  "version": "",
+  "created": "2026-12-16T08:10:19.429369679+01:00",
+  "progress": "open",
+  "start": "2026-12-16T07:52:00+01:00",
+  "end": "2026-12-16T08:42:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er innstilt",
+  "description": "Avgangen kl. 07:52 fra Eltonåsen i retning Helsfyr T er innstilt. Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "400E"
+  ],
+  "quays": [
+   "NSR:Quay:8227",
+   "NSR:Quay:8250",
+   "NSR:Quay:8280"
+  ],
+  "journeys": [
+   "RUT:ServiceJourney:9c12f873233fecc31c86d63c7b3f40e0"
+  ],
+  "first_seen": "2026-12-16T08:42+01:00",
+  "last_seen": "2026-12-16T08:42+01:00"
  }
 ]
