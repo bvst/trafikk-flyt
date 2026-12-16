@@ -189,6 +189,27 @@
   "last_seen": "2026-12-16T09:42+01:00"
  },
  {
+  "id": "RUT:SituationNumber:SM-6c5512fa35704ad8a4f207a097c014be",
+  "version": "",
+  "created": "2026-12-16T06:14:51.785169+01:00",
+  "progress": "closed",
+  "start": "2026-12-16T06:17:00+01:00",
+  "end": "2026-12-16T18:46:26.119417541+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 18 minutter forsinket",
+  "description": "Avgangen fra Sørlihavna kl. 06:17 i retning Helsfyr T er ca. 18 minutter forsinket. Dette skyldes en feil på transportmiddelet.",
+  "lines": [
+   "110E"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:01760adb0572158d35c3e0491c4eee5e"
+  ],
+  "first_seen": "2026-12-16T14:41+01:00",
+  "last_seen": "2026-12-16T14:41+01:00"
+ },
+ {
   "id": "RUT:SituationNumber:2026-79326-2",
   "version": "",
   "created": "2026-12-16T06:35:32.578258+01:00",
@@ -232,9 +253,9 @@
   "id": "RUT:SituationNumber:2026-79357-20",
   "version": "",
   "created": "2026-12-16T06:58:18.247596+01:00",
-  "progress": "open",
+  "progress": "closed",
   "start": "2026-12-16T06:55:00+01:00",
-  "end": "2026-12-16T12:00:00+01:00",
+  "end": "2026-12-16T17:00:18.963114977+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Forsinkelser på linje 470E",
@@ -245,15 +266,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T09:42+01:00"
+  "last_seen": "2026-12-16T14:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-19",
   "version": "",
   "created": "2026-12-16T06:58:18.247596+01:00",
-  "progress": "open",
+  "progress": "closed",
   "start": "2026-12-16T06:55:00+01:00",
-  "end": "2026-12-16T12:00:00+01:00",
+  "end": "2026-12-16T17:00:18.955974659+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Forsinkelser på linje 470",
@@ -264,15 +285,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T09:42+01:00"
+  "last_seen": "2026-12-16T14:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-21",
   "version": "",
   "created": "2026-12-16T06:58:18.247596+01:00",
-  "progress": "open",
+  "progress": "closed",
   "start": "2026-12-16T06:55:00+01:00",
-  "end": "2026-12-16T12:00:00+01:00",
+  "end": "2026-12-16T17:00:18.963485833+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Forsinkelser på linje 480",
@@ -283,15 +304,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T09:42+01:00"
+  "last_seen": "2026-12-16T14:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-8",
   "version": "",
   "created": "2026-12-16T06:58:18.247596+01:00",
-  "progress": "open",
+  "progress": "closed",
   "start": "2026-12-16T06:55:00+01:00",
-  "end": "2026-12-16T12:00:00+01:00",
+  "end": "2026-12-16T17:00:18.976418904+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Forsinkelser på linje 400",
@@ -302,15 +323,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T09:42+01:00"
+  "last_seen": "2026-12-16T14:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-9",
   "version": "",
   "created": "2026-12-16T06:58:18.247596+01:00",
-  "progress": "open",
+  "progress": "closed",
   "start": "2026-12-16T06:55:00+01:00",
-  "end": "2026-12-16T12:00:00+01:00",
+  "end": "2026-12-16T17:00:18.877699474+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Forsinkelser på linje 400E",
@@ -321,15 +342,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T09:42+01:00"
+  "last_seen": "2026-12-16T14:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-23",
   "version": "",
   "created": "2026-12-16T06:58:18.247596+01:00",
-  "progress": "open",
+  "progress": "closed",
   "start": "2026-12-16T06:55:00+01:00",
-  "end": "2026-12-16T12:00:00+01:00",
+  "end": "2026-12-16T17:00:18.964208736+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Forsinkelser på linje 490",
@@ -340,7 +361,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T09:42+01:00"
+  "last_seen": "2026-12-16T14:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79360-1",
