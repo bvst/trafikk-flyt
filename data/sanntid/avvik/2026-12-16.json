@@ -16,7 +16,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79327-1",
@@ -35,7 +35,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79329-1",
@@ -54,7 +54,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79328-6",
@@ -92,15 +92,15 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79328-24",
   "version": "",
   "created": "2026-12-16T05:02:58.741334+01:00",
-  "progress": "open",
+  "progress": "closed",
   "start": "2026-12-16T04:32:00+01:00",
-  "end": "2026-12-16T09:00:00+01:00",
+  "end": "2026-12-16T13:58:02.372313344+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Linje 2871 er innstilt",
@@ -134,7 +134,7 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79328-7",
@@ -159,7 +159,7 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79328-20",
@@ -186,7 +186,7 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79326-2",
@@ -205,7 +205,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79353-1",
@@ -226,7 +226,7 @@
    "RUT:ServiceJourney:6d6ea30f58af1bc4da2322a96800f09a"
   ],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-20",
@@ -245,7 +245,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-19",
@@ -264,7 +264,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-21",
@@ -283,7 +283,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-8",
@@ -302,7 +302,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-9",
@@ -321,7 +321,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79357-23",
@@ -340,7 +340,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79360-1",
@@ -361,7 +361,7 @@
    "RUT:ServiceJourney:3542ad95dc389e2dceecefcf9a92aa12"
   ],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79367-1",
@@ -380,7 +380,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79367-2",
@@ -405,7 +405,7 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79381-1",
@@ -426,7 +426,7 @@
    "RUT:ServiceJourney:f69d9f4e5c21d5d22aff920b8c3bb7ae"
   ],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79385-1",
@@ -449,7 +449,7 @@
    "RUT:ServiceJourney:dae6763735cabddbba2e66e0e171e9bc"
   ],
   "first_seen": "2026-12-16T07:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-e5fa1ac55d9c4a3e932c0e48b5266988",
@@ -475,10 +475,10 @@
  {
   "id": "RUT:SituationNumber:2026-79409-1",
   "version": "",
-  "created": "2026-12-16T08:10:19.429369679+01:00",
-  "progress": "open",
+  "created": "2026-12-16T08:10:19.42937+01:00",
+  "progress": "closed",
   "start": "2026-12-16T07:52:00+01:00",
-  "end": "2026-12-16T08:42:00+01:00",
+  "end": "2026-12-16T13:42:12.219760047+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er innstilt",
@@ -495,6 +495,38 @@
    "RUT:ServiceJourney:9c12f873233fecc31c86d63c7b3f40e0"
   ],
   "first_seen": "2026-12-16T08:42+01:00",
-  "last_seen": "2026-12-16T08:42+01:00"
+  "last_seen": "2026-12-16T09:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79445-1",
+  "version": "",
+  "created": "2026-12-16T09:04:33.156925+01:00",
+  "progress": "closed",
+  "start": "2026-12-16T08:49:00+01:00",
+  "end": "2026-12-16T14:25:13.576162247+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er innstilt",
+  "description": "Avgangen kl. 08:49 fra Åsenhagen i retning Oslo bussterminal er innstilt. Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "400"
+  ],
+  "quays": [
+   "NSR:Quay:10102",
+   "NSR:Quay:10194",
+   "NSR:Quay:10199",
+   "NSR:Quay:8212",
+   "NSR:Quay:8222",
+   "NSR:Quay:8239",
+   "NSR:Quay:8245",
+   "NSR:Quay:8250",
+   "NSR:Quay:8264",
+   "NSR:Quay:8280"
+  ],
+  "journeys": [
+   "RUT:ServiceJourney:ac6eb3a90896596b140d0abe66dbc04e"
+  ],
+  "first_seen": "2026-12-16T09:42+01:00",
+  "last_seen": "2026-12-16T09:42+01:00"
  }
 ]
