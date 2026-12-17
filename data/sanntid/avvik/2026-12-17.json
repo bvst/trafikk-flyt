@@ -149,7 +149,7 @@
    "RUT:ServiceJourney:f72b9a95258a7eb2965834cb1d003363"
   ],
   "first_seen": "2026-12-17T14:41+01:00",
-  "last_seen": "2026-12-17T17:41+01:00"
+  "last_seen": "2026-12-17T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79670-1",
@@ -170,7 +170,7 @@
    "RUT:ServiceJourney:4deb3bc29310fc98ac5cebfe1a99429e"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T17:41+01:00"
+  "last_seen": "2026-12-17T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79671-1",
@@ -191,15 +191,15 @@
    "RUT:ServiceJourney:168bdb2e53b78adbb7cb38b2ae6ff844"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T17:41+01:00"
+  "last_seen": "2026-12-17T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79673-1",
   "version": "",
-  "created": "2026-12-17T15:46:40.925551982+01:00",
-  "progress": "open",
+  "created": "2026-12-17T15:46:40.925552+01:00",
+  "progress": "closed",
   "start": "2026-12-17T16:10:00+01:00",
-  "end": "2026-12-17T17:42:00+01:00",
+  "end": "2026-12-17T22:42:24.024045648+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 21 minutter forsinket",
@@ -212,7 +212,7 @@
    "RUT:ServiceJourney:089f28f1b377cc17d7d5f39305b81969"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T17:41+01:00"
+  "last_seen": "2026-12-17T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79676-1",
@@ -233,7 +233,7 @@
    "RUT:ServiceJourney:9469a7c7d4e3921574e6231b47cc4c12"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T17:41+01:00"
+  "last_seen": "2026-12-17T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-2b2c96ac3a2e465491e578bcfc91c579",
@@ -275,7 +275,7 @@
    "RUT:ServiceJourney:1353bfad371f66f2516f326d4c87f924"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T17:41+01:00"
+  "last_seen": "2026-12-17T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79680-1",
@@ -300,7 +300,7 @@
    "RUT:ServiceJourney:e3d9109e755731af1a3f1124a4fda007"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T17:41+01:00"
+  "last_seen": "2026-12-17T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-7404e4c253d3466a86e54ba1d3a1995c",
@@ -405,7 +405,7 @@
    "RUT:ServiceJourney:a7fd6036ff474b02b41ce2dca72ffd85"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T17:41+01:00"
+  "last_seen": "2026-12-17T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-7b318be7a05b4f9faf025795e9344416",
@@ -431,10 +431,10 @@
  {
   "id": "RUT:SituationNumber:2026-79688-1",
   "version": "",
-  "created": "2026-12-17T16:37:00.654471149+01:00",
-  "progress": "open",
+  "created": "2026-12-17T16:37:00.654471+01:00",
+  "progress": "closed",
   "start": "2026-12-17T17:01:00+01:00",
-  "end": "2026-12-17T17:58:00+01:00",
+  "end": "2026-12-17T22:58:24.52898151+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 21 minutter forsinket",
@@ -447,7 +447,7 @@
    "RUT:ServiceJourney:487b2c6c1e4e9ad7536157a5b218d9f9"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T17:41+01:00"
+  "last_seen": "2026-12-17T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-f16187ff4aa64aeb91e40faf7b6a17bd",
@@ -494,10 +494,10 @@
  {
   "id": "RUT:SituationNumber:2026-79693-1",
   "version": "",
-  "created": "2026-12-17T17:00:16.090179041+01:00",
-  "progress": "open",
+  "created": "2026-12-17T17:00:16.090179+01:00",
+  "progress": "closed",
   "start": "2026-12-17T16:53:00+01:00",
-  "end": "2026-12-17T17:43:00+01:00",
+  "end": "2026-12-17T22:43:24.072375557+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 25 minutter forsinket",
@@ -510,15 +510,15 @@
    "RUT:ServiceJourney:0d1c77dfcf259265ad8784ad6d72f586"
   ],
   "first_seen": "2026-12-17T17:41+01:00",
-  "last_seen": "2026-12-17T17:41+01:00"
+  "last_seen": "2026-12-17T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79697-1",
   "version": "",
-  "created": "2026-12-17T17:23:12.028485105+01:00",
-  "progress": "open",
+  "created": "2026-12-17T17:23:12.028485+01:00",
+  "progress": "closed",
   "start": "2026-12-17T17:20:00+01:00",
-  "end": "2026-12-17T18:22:00+01:00",
+  "end": "2026-12-17T23:22:25.296240116+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 22 minutter forsinket",
@@ -531,15 +531,15 @@
    "RUT:ServiceJourney:1b5716bedc172627614ddb1b1dac0074"
   ],
   "first_seen": "2026-12-17T17:41+01:00",
-  "last_seen": "2026-12-17T17:41+01:00"
+  "last_seen": "2026-12-17T19:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79698-1",
   "version": "",
-  "created": "2026-12-17T17:23:29.851552392+01:00",
-  "progress": "open",
+  "created": "2026-12-17T17:23:29.851552+01:00",
+  "progress": "closed",
   "start": "2026-12-17T17:26:00+01:00",
-  "end": "2026-12-17T18:16:00+01:00",
+  "end": "2026-12-17T23:11:47.055242026+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 25 minutter forsinket",
@@ -552,6 +552,69 @@
    "RUT:ServiceJourney:327c0ceeb3d91ea08bf2a9e3b337b2ac"
   ],
   "first_seen": "2026-12-17T17:41+01:00",
-  "last_seen": "2026-12-17T17:41+01:00"
+  "last_seen": "2026-12-17T19:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79706-1",
+  "version": "",
+  "created": "2026-12-17T17:44:00.607504+01:00",
+  "progress": "closed",
+  "start": "2026-12-17T17:25:00+01:00",
+  "end": "2026-12-17T23:27:25.450747711+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "100"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:756a8ebf62756edbc59b6639f08b3343"
+  ],
+  "first_seen": "2026-12-17T19:41+01:00",
+  "last_seen": "2026-12-17T19:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79710-1",
+  "version": "",
+  "created": "2026-12-17T18:19:55.791549+01:00",
+  "progress": "closed",
+  "start": "2026-12-17T18:14:00+01:00",
+  "end": "2026-12-18T00:22:27.186520769+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 22 minutter forsinket",
+  "description": "Avgangen fra Blystadlia kl. 18:14 i retning Vardefjellet er ca. 22 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "360"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:0b27e3038f6307d3a36e74a636627161"
+  ],
+  "first_seen": "2026-12-17T19:41+01:00",
+  "last_seen": "2026-12-17T19:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79712-1",
+  "version": "",
+  "created": "2026-12-17T19:00:39.635891799+01:00",
+  "progress": "open",
+  "start": "2026-12-17T18:45:00+01:00",
+  "end": "2026-12-17T20:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 13 minutter forsinket",
+  "description": "Avgangen fra Fritidshuset kl. 18:45 i retning Oslo bussterminal er ca. 13 minutter forsinket. Dette skyldes en feil på transportmiddelet.",
+  "lines": [
+   "100"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:0a8c8826340143be5fe4ff6181ae4d8a"
+  ],
+  "first_seen": "2026-12-17T19:41+01:00",
+  "last_seen": "2026-12-17T19:41+01:00"
  }
 ]
