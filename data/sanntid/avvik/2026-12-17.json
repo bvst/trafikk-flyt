@@ -128,19 +128,19 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-17T14:41+01:00",
-  "last_seen": "2026-12-17T14:41+01:00"
+  "last_seen": "2026-12-17T15:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79664-1",
   "version": "",
-  "created": "2026-12-17T14:34:33.10269205+01:00",
+  "created": "2026-12-17T14:34:33.102692+01:00",
   "progress": "open",
   "start": "2026-12-17T14:39:00+01:00",
-  "end": "2026-12-17T15:23:00+01:00",
+  "end": "2026-12-17T15:45:00+01:00",
   "type": "incident",
   "severity": "normal",
-  "summary": "Avgangen er ca. 18 minutter forsinket",
-  "description": "Avgangen fra Økern T kl. 14:39 i retning Vestvollen er ca. 18 minutter forsinket. Dette skyldes driftsmessige forhold.",
+  "summary": "Avgangen er ca. 40 minutter forsinket",
+  "description": "Avgangen fra Økern T kl. 14:39 i retning Vestvollen er ca. 40 minutter forsinket. Dette skyldes driftsmessige forhold.",
   "lines": [
    "345"
   ],
@@ -149,6 +149,6 @@
    "RUT:ServiceJourney:f72b9a95258a7eb2965834cb1d003363"
   ],
   "first_seen": "2026-12-17T14:41+01:00",
-  "last_seen": "2026-12-17T14:41+01:00"
+  "last_seen": "2026-12-17T15:41+01:00"
  }
 ]
