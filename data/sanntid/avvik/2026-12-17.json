@@ -18,15 +18,15 @@
    "RUT:ServiceJourney:ed833e5691e8a0437e8c75d766c4c33f"
   ],
   "first_seen": "2026-12-17T07:42+01:00",
-  "last_seen": "2026-12-17T07:42+01:00"
+  "last_seen": "2026-12-17T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79597-2",
   "version": "",
-  "created": "2026-12-17T06:52:06.111080786+01:00",
-  "progress": "open",
+  "created": "2026-12-17T06:52:06.111081+01:00",
+  "progress": "closed",
   "start": "2026-12-17T07:05:00+01:00",
-  "end": "2026-12-17T07:59:00+01:00",
+  "end": "2026-12-17T12:59:05.301999879+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen stopper ikke fra Oslo bussterminal til Etterstadgata",
@@ -39,7 +39,7 @@
    "RUT:ServiceJourney:721359a6e0483b9f64072f56943b5319"
   ],
   "first_seen": "2026-12-17T07:42+01:00",
-  "last_seen": "2026-12-17T07:42+01:00"
+  "last_seen": "2026-12-17T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79598-1",
@@ -47,7 +47,7 @@
   "created": "2026-12-17T07:05:52.629476+01:00",
   "progress": "closed",
   "start": "2026-12-17T06:44:00+01:00",
-  "end": "2026-12-17T12:25:04.171570014+01:00",
+  "end": "2026-12-17T13:00:23.443176009+01:00",
   "type": "general",
   "severity": "normal",
   "summary": "Sanntid er ute av drift",
@@ -60,6 +60,48 @@
    "RUT:ServiceJourney:6d6ea30f58af1bc4da2322a96800f09a"
   ],
   "first_seen": "2026-12-17T07:42+01:00",
-  "last_seen": "2026-12-17T07:42+01:00"
+  "last_seen": "2026-12-17T08:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79598-2",
+  "version": "",
+  "created": "2026-12-17T08:00:23.411448+01:00",
+  "progress": "closed",
+  "start": "2026-12-17T07:40:00+01:00",
+  "end": "2026-12-17T13:24:06.076781398+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "360"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:e5dd40367f95ad1f97c1c0d01bf7aa90"
+  ],
+  "first_seen": "2026-12-17T08:41+01:00",
+  "last_seen": "2026-12-17T08:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79598-3",
+  "version": "",
+  "created": "2026-12-17T08:00:23.411448385+01:00",
+  "progress": "open",
+  "start": "2026-12-17T08:34:00+01:00",
+  "end": "2026-12-17T09:20:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "360"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:4626892cceb9f69940a161bbba12dd26"
+  ],
+  "first_seen": "2026-12-17T08:41+01:00",
+  "last_seen": "2026-12-17T08:41+01:00"
  }
 ]
