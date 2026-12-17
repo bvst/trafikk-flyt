@@ -103,5 +103,52 @@
   ],
   "first_seen": "2026-12-17T08:41+01:00",
   "last_seen": "2026-12-17T09:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79644-1",
+  "version": "",
+  "created": "2026-12-17T13:11:41.517061+01:00",
+  "progress": "closed",
+  "start": "2026-12-17T12:20:00+01:00",
+  "end": "2026-12-17T18:26:15.86196673+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen stopper ikke fra Lillestrøm kirke til Fritidshuset",
+  "description": "Avgangen fra Oslo bussterminal kl. 12:20 i retning Fritidshuset stopper ikke fra og med Lillestrøm kirke kl. 13:16 til og med Fritidshuset kl. 13:26. Dette skyldes en feil på transportmiddelet.",
+  "lines": [],
+  "quays": [
+   "NSR:Quay:10206",
+   "NSR:Quay:10216",
+   "NSR:Quay:107143",
+   "NSR:Quay:8126",
+   "NSR:Quay:8135",
+   "NSR:Quay:8148",
+   "NSR:Quay:8192",
+   "NSR:Quay:8195"
+  ],
+  "journeys": [],
+  "first_seen": "2026-12-17T14:41+01:00",
+  "last_seen": "2026-12-17T14:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79664-1",
+  "version": "",
+  "created": "2026-12-17T14:34:33.10269205+01:00",
+  "progress": "open",
+  "start": "2026-12-17T14:39:00+01:00",
+  "end": "2026-12-17T15:23:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 18 minutter forsinket",
+  "description": "Avgangen fra Økern T kl. 14:39 i retning Vestvollen er ca. 18 minutter forsinket. Dette skyldes driftsmessige forhold.",
+  "lines": [
+   "345"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:f72b9a95258a7eb2965834cb1d003363"
+  ],
+  "first_seen": "2026-12-17T14:41+01:00",
+  "last_seen": "2026-12-17T14:41+01:00"
  }
 ]
