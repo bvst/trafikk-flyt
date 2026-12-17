@@ -128,7 +128,7 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-17T14:41+01:00",
-  "last_seen": "2026-12-17T16:41+01:00"
+  "last_seen": "2026-12-17T17:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79664-1",
@@ -149,15 +149,15 @@
    "RUT:ServiceJourney:f72b9a95258a7eb2965834cb1d003363"
   ],
   "first_seen": "2026-12-17T14:41+01:00",
-  "last_seen": "2026-12-17T16:41+01:00"
+  "last_seen": "2026-12-17T17:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79670-1",
   "version": "",
   "created": "2026-12-17T15:42:48.662083+01:00",
-  "progress": "open",
+  "progress": "closed",
   "start": "2026-12-17T15:50:00+01:00",
-  "end": "2026-12-17T17:12:00+01:00",
+  "end": "2026-12-17T22:12:23.035281983+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 11 minutter forsinket",
@@ -170,7 +170,7 @@
    "RUT:ServiceJourney:4deb3bc29310fc98ac5cebfe1a99429e"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T16:41+01:00"
+  "last_seen": "2026-12-17T17:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79671-1",
@@ -191,7 +191,7 @@
    "RUT:ServiceJourney:168bdb2e53b78adbb7cb38b2ae6ff844"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T16:41+01:00"
+  "last_seen": "2026-12-17T17:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79673-1",
@@ -212,15 +212,15 @@
    "RUT:ServiceJourney:089f28f1b377cc17d7d5f39305b81969"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T16:41+01:00"
+  "last_seen": "2026-12-17T17:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79676-1",
   "version": "",
-  "created": "2026-12-17T15:55:36.865152092+01:00",
-  "progress": "open",
+  "created": "2026-12-17T15:55:36.865152+01:00",
+  "progress": "closed",
   "start": "2026-12-17T15:48:00+01:00",
-  "end": "2026-12-17T17:01:00+01:00",
+  "end": "2026-12-17T22:01:22.680353757+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 21 minutter forsinket",
@@ -233,7 +233,7 @@
    "RUT:ServiceJourney:9469a7c7d4e3921574e6231b47cc4c12"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T16:41+01:00"
+  "last_seen": "2026-12-17T17:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-2b2c96ac3a2e465491e578bcfc91c579",
@@ -259,10 +259,10 @@
  {
   "id": "RUT:SituationNumber:2026-79679-1",
   "version": "",
-  "created": "2026-12-17T16:05:05.862503921+01:00",
-  "progress": "open",
+  "created": "2026-12-17T16:05:05.862504+01:00",
+  "progress": "closed",
   "start": "2026-12-17T16:06:00+01:00",
-  "end": "2026-12-17T17:17:00+01:00",
+  "end": "2026-12-17T22:17:23.238955103+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 30 minutter forsinket",
@@ -275,15 +275,15 @@
    "RUT:ServiceJourney:1353bfad371f66f2516f326d4c87f924"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T16:41+01:00"
+  "last_seen": "2026-12-17T17:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79680-1",
   "version": "",
-  "created": "2026-12-17T16:06:07.101621161+01:00",
-  "progress": "open",
+  "created": "2026-12-17T16:06:07.101621+01:00",
+  "progress": "closed",
   "start": "2026-12-17T16:02:00+01:00",
-  "end": "2026-12-17T16:58:00+01:00",
+  "end": "2026-12-17T21:58:22.585543781+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen stopper ikke fra Vardefjellet til Hestefaret",
@@ -300,7 +300,7 @@
    "RUT:ServiceJourney:e3d9109e755731af1a3f1124a4fda007"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T16:41+01:00"
+  "last_seen": "2026-12-17T17:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-7404e4c253d3466a86e54ba1d3a1995c",
@@ -363,7 +363,7 @@
    "RUT:ServiceJourney:e42bc4f3ccb2b79a3b9a2137ef65005a"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T16:41+01:00"
+  "last_seen": "2026-12-17T17:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-58bfadad49c942e49cabcd7036546ea4",
@@ -389,10 +389,10 @@
  {
   "id": "RUT:SituationNumber:2026-79685-1",
   "version": "",
-  "created": "2026-12-17T16:24:49.217259418+01:00",
-  "progress": "open",
+  "created": "2026-12-17T16:24:49.217259+01:00",
+  "progress": "closed",
   "start": "2026-12-17T16:17:00+01:00",
-  "end": "2026-12-17T17:30:00+01:00",
+  "end": "2026-12-17T22:30:23.641829428+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 22 minutter forsinket",
@@ -405,7 +405,7 @@
    "RUT:ServiceJourney:a7fd6036ff474b02b41ce2dca72ffd85"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T16:41+01:00"
+  "last_seen": "2026-12-17T17:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-7b318be7a05b4f9faf025795e9344416",
@@ -447,6 +447,111 @@
    "RUT:ServiceJourney:487b2c6c1e4e9ad7536157a5b218d9f9"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T16:41+01:00"
+  "last_seen": "2026-12-17T17:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-f16187ff4aa64aeb91e40faf7b6a17bd",
+  "version": "",
+  "created": "2026-12-17T16:43:34.192129+01:00",
+  "progress": "open",
+  "start": "2026-12-17T16:50:00+01:00",
+  "end": "2026-12-17T17:37:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 17 minutter forsinket",
+  "description": "Avgangen fra Ahus kl. 16:50 i retning Vallerudtoppen er ca. 17 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:9f56711666e65d1846dfec38d25f443a"
+  ],
+  "first_seen": "2026-12-17T17:41+01:00",
+  "last_seen": "2026-12-17T17:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-88bc4a7519574272b070fac56390b6e9",
+  "version": "",
+  "created": "2026-12-17T16:52:01.348377+01:00",
+  "progress": "open",
+  "start": "2026-12-17T16:55:00+01:00",
+  "end": "2026-12-17T17:33:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 17 minutter forsinket",
+  "description": "Avgangen fra Guldhaug-Tømte kl. 16:55 i retning Lillestrøm bussterminal er ca. 17 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "381"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:dae0d269daed1a40c4c5de301f3e21e6"
+  ],
+  "first_seen": "2026-12-17T17:41+01:00",
+  "last_seen": "2026-12-17T17:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79693-1",
+  "version": "",
+  "created": "2026-12-17T17:00:16.090179041+01:00",
+  "progress": "open",
+  "start": "2026-12-17T16:53:00+01:00",
+  "end": "2026-12-17T17:43:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 25 minutter forsinket",
+  "description": "Avgangen fra Lillestrøm bussterminal kl. 16:53 i retning Skedsmokorset er ca. 25 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "340"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:0d1c77dfcf259265ad8784ad6d72f586"
+  ],
+  "first_seen": "2026-12-17T17:41+01:00",
+  "last_seen": "2026-12-17T17:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79697-1",
+  "version": "",
+  "created": "2026-12-17T17:23:12.028485105+01:00",
+  "progress": "open",
+  "start": "2026-12-17T17:20:00+01:00",
+  "end": "2026-12-17T18:22:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 22 minutter forsinket",
+  "description": "Avgangen fra Vardeåsen kl. 17:20 i retning Blystadlia er ca. 22 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "360"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:1b5716bedc172627614ddb1b1dac0074"
+  ],
+  "first_seen": "2026-12-17T17:41+01:00",
+  "last_seen": "2026-12-17T17:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79698-1",
+  "version": "",
+  "created": "2026-12-17T17:23:29.851552392+01:00",
+  "progress": "open",
+  "start": "2026-12-17T17:26:00+01:00",
+  "end": "2026-12-17T18:16:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 25 minutter forsinket",
+  "description": "Avgangen fra Skedsmokorset kl. 17:26 i retning Lillestrøm bussterminal er ca. 25 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "340"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:327c0ceeb3d91ea08bf2a9e3b337b2ac"
+  ],
+  "first_seen": "2026-12-17T17:41+01:00",
+  "last_seen": "2026-12-17T17:41+01:00"
  }
 ]
