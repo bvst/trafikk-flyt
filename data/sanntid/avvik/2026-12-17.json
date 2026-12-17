@@ -128,15 +128,15 @@
   ],
   "journeys": [],
   "first_seen": "2026-12-17T14:41+01:00",
-  "last_seen": "2026-12-17T15:41+01:00"
+  "last_seen": "2026-12-17T16:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79664-1",
   "version": "",
   "created": "2026-12-17T14:34:33.102692+01:00",
-  "progress": "open",
+  "progress": "closed",
   "start": "2026-12-17T14:39:00+01:00",
-  "end": "2026-12-17T15:45:00+01:00",
+  "end": "2026-12-17T20:45:20.218704192+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 40 minutter forsinket",
@@ -149,6 +149,304 @@
    "RUT:ServiceJourney:f72b9a95258a7eb2965834cb1d003363"
   ],
   "first_seen": "2026-12-17T14:41+01:00",
-  "last_seen": "2026-12-17T15:41+01:00"
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79670-1",
+  "version": "",
+  "created": "2026-12-17T15:42:48.662083+01:00",
+  "progress": "open",
+  "start": "2026-12-17T15:50:00+01:00",
+  "end": "2026-12-17T17:12:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 11 minutter forsinket",
+  "description": "Avgangen fra Oslo bussterminal kl. 15:50 i retning Fritidshuset er ca. 11 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "100"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:4deb3bc29310fc98ac5cebfe1a99429e"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79671-1",
+  "version": "",
+  "created": "2026-12-17T15:43:23.511318+01:00",
+  "progress": "closed",
+  "start": "2026-12-17T15:26:00+01:00",
+  "end": "2026-12-17T21:24:21.437766239+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 30 minutter forsinket",
+  "description": "Avgangen fra Skedsmokorset kl. 15:26 i retning Lillestrøm bussterminal er ca. 30 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "340"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:168bdb2e53b78adbb7cb38b2ae6ff844"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79673-1",
+  "version": "",
+  "created": "2026-12-17T15:46:40.925551982+01:00",
+  "progress": "open",
+  "start": "2026-12-17T16:10:00+01:00",
+  "end": "2026-12-17T17:42:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 21 minutter forsinket",
+  "description": "Avgangen fra Oslo bussterminal kl. 16:10 i retning Fritidshuset er ca. 21 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "100"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:089f28f1b377cc17d7d5f39305b81969"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79676-1",
+  "version": "",
+  "created": "2026-12-17T15:55:36.865152092+01:00",
+  "progress": "open",
+  "start": "2026-12-17T15:48:00+01:00",
+  "end": "2026-12-17T17:01:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 21 minutter forsinket",
+  "description": "Avgangen fra Blystadlia kl. 15:48 i retning Vardefjellet er ca. 21 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "360"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:9469a7c7d4e3921574e6231b47cc4c12"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-2b2c96ac3a2e465491e578bcfc91c579",
+  "version": "",
+  "created": "2026-12-17T15:58:43.459557+01:00",
+  "progress": "open",
+  "start": "2026-12-17T15:55:00+01:00",
+  "end": "2026-12-17T16:46:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 30 minutter forsinket",
+  "description": "Avgangen fra Guldhaug-Tømte kl. 15:55 i retning Lillestrøm bussterminal er ca. 30 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "381"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:d6d891b40a6dba0b879acf5e4fa08f32"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79679-1",
+  "version": "",
+  "created": "2026-12-17T16:05:05.862503921+01:00",
+  "progress": "open",
+  "start": "2026-12-17T16:06:00+01:00",
+  "end": "2026-12-17T17:17:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 30 minutter forsinket",
+  "description": "Avgangen fra Lillestrøm bussterminal kl. 16:06 i retning Lillestrøm bussterminal er ca. 30 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "320"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:1353bfad371f66f2516f326d4c87f924"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79680-1",
+  "version": "",
+  "created": "2026-12-17T16:06:07.101621161+01:00",
+  "progress": "open",
+  "start": "2026-12-17T16:02:00+01:00",
+  "end": "2026-12-17T16:58:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen stopper ikke fra Vardefjellet til Hestefaret",
+  "description": "Avgangen fra Vardefjellet kl. 16:02 i retning Blystadlia stopper ikke fra og med Vardefjellet kl. 16:02 til og med Hestefaret kl. 16:12. Dette skyldes driftsmessige forhold.",
+  "lines": [
+   "360"
+  ],
+  "quays": [
+   "NSR:Quay:10167",
+   "NSR:Quay:10177",
+   "NSR:Quay:10184"
+  ],
+  "journeys": [
+   "RUT:ServiceJourney:e3d9109e755731af1a3f1124a4fda007"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-7404e4c253d3466a86e54ba1d3a1995c",
+  "version": "",
+  "created": "2026-12-17T16:07:18.38725+01:00",
+  "progress": "open",
+  "start": "2026-12-17T16:24:00+01:00",
+  "end": "2026-12-17T17:20:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 17 minutter forsinket",
+  "description": "Avgangen fra Oppsal kl. 16:24 i retning Vallerudtoppen er ca. 17 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:61380e823fb4c058ef818a0eef70a757"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-a796b5f9d18548e09aea9fb5d417863e",
+  "version": "",
+  "created": "2026-12-17T16:17:40.723982+01:00",
+  "progress": "open",
+  "start": "2026-12-17T16:20:00+01:00",
+  "end": "2026-12-17T17:11:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 21 minutter forsinket",
+  "description": "Avgangen fra Ahus kl. 16:20 i retning Vallerudtoppen er ca. 21 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:f8911f4792c604f59df6eb7a0dc01e90"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-1f24ef7f1c0d46c9a38fc6a3e9ad7e06",
+  "version": "",
+  "created": "2026-12-17T16:24:10.133488+01:00",
+  "progress": "open",
+  "start": "2026-12-17T16:39:00+01:00",
+  "end": "2026-12-17T17:35:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 17 minutter forsinket",
+  "description": "Avgangen fra Oppsal kl. 16:39 i retning Vallerudtoppen er ca. 17 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:e42bc4f3ccb2b79a3b9a2137ef65005a"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-58bfadad49c942e49cabcd7036546ea4",
+  "version": "",
+  "created": "2026-12-17T16:24:21.985747+01:00",
+  "progress": "open",
+  "start": "2026-12-17T16:23:00+01:00",
+  "end": "2026-12-17T17:03:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 17 minutter forsinket",
+  "description": "Avgangen fra Vallerudtoppen kl. 16:23 i retning Ahus er ca. 17 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:ae28a10b04fc56d10fce4ac663af75fd"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79685-1",
+  "version": "",
+  "created": "2026-12-17T16:24:49.217259418+01:00",
+  "progress": "open",
+  "start": "2026-12-17T16:17:00+01:00",
+  "end": "2026-12-17T17:30:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 22 minutter forsinket",
+  "description": "Avgangen fra Vardeåsen kl. 16:17 i retning Blystadlia er ca. 22 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "360"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:a7fd6036ff474b02b41ce2dca72ffd85"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-7b318be7a05b4f9faf025795e9344416",
+  "version": "",
+  "created": "2026-12-17T16:25:18.24966+01:00",
+  "progress": "open",
+  "start": "2026-12-17T16:30:00+01:00",
+  "end": "2026-12-17T17:06:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 16 minutter forsinket",
+  "description": "Avgangen fra Lillestrøm bussterminal kl. 16:30 i retning Guldhaug-Tømte er ca. 16 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "381"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:5a275f8de7f4b3fd12292b8c332fb42d"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79688-1",
+  "version": "",
+  "created": "2026-12-17T16:37:00.654471149+01:00",
+  "progress": "open",
+  "start": "2026-12-17T17:01:00+01:00",
+  "end": "2026-12-17T17:58:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 21 minutter forsinket",
+  "description": "Avgangen fra Oslo bussterminal kl. 17:01 i retning Blystadlia er ca. 21 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "300"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:487b2c6c1e4e9ad7536157a5b218d9f9"
+  ],
+  "first_seen": "2026-12-17T16:41+01:00",
+  "last_seen": "2026-12-17T16:41+01:00"
  }
 ]
