@@ -170,7 +170,7 @@
    "RUT:ServiceJourney:4deb3bc29310fc98ac5cebfe1a99429e"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79671-1",
@@ -212,7 +212,7 @@
    "RUT:ServiceJourney:089f28f1b377cc17d7d5f39305b81969"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79676-1",
@@ -233,7 +233,7 @@
    "RUT:ServiceJourney:9469a7c7d4e3921574e6231b47cc4c12"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-2b2c96ac3a2e465491e578bcfc91c579",
@@ -275,7 +275,7 @@
    "RUT:ServiceJourney:1353bfad371f66f2516f326d4c87f924"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79680-1",
@@ -300,7 +300,7 @@
    "RUT:ServiceJourney:e3d9109e755731af1a3f1124a4fda007"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-7404e4c253d3466a86e54ba1d3a1995c",
@@ -405,7 +405,7 @@
    "RUT:ServiceJourney:a7fd6036ff474b02b41ce2dca72ffd85"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-7b318be7a05b4f9faf025795e9344416",
@@ -447,7 +447,7 @@
    "RUT:ServiceJourney:487b2c6c1e4e9ad7536157a5b218d9f9"
   ],
   "first_seen": "2026-12-17T16:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-f16187ff4aa64aeb91e40faf7b6a17bd",
@@ -510,7 +510,7 @@
    "RUT:ServiceJourney:0d1c77dfcf259265ad8784ad6d72f586"
   ],
   "first_seen": "2026-12-17T17:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79697-1",
@@ -531,7 +531,7 @@
    "RUT:ServiceJourney:1b5716bedc172627614ddb1b1dac0074"
   ],
   "first_seen": "2026-12-17T17:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79698-1",
@@ -552,7 +552,7 @@
    "RUT:ServiceJourney:327c0ceeb3d91ea08bf2a9e3b337b2ac"
   ],
   "first_seen": "2026-12-17T17:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79706-1",
@@ -573,7 +573,7 @@
    "RUT:ServiceJourney:756a8ebf62756edbc59b6639f08b3343"
   ],
   "first_seen": "2026-12-17T19:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79710-1",
@@ -594,7 +594,7 @@
    "RUT:ServiceJourney:0b27e3038f6307d3a36e74a636627161"
   ],
   "first_seen": "2026-12-17T19:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79712-1",
@@ -615,6 +615,27 @@
    "RUT:ServiceJourney:0a8c8826340143be5fe4ff6181ae4d8a"
   ],
   "first_seen": "2026-12-17T19:41+01:00",
-  "last_seen": "2026-12-17T20:41+01:00"
+  "last_seen": "2026-12-17T21:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79721-1",
+  "version": "",
+  "created": "2026-12-17T20:42:54.832654+01:00",
+  "progress": "closed",
+  "start": "2026-12-17T20:32:00+01:00",
+  "end": "2026-12-18T02:23:00.989472727+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 21 minutter forsinket",
+  "description": "Avgangen fra Lillestrøm bussterminal kl. 20:32 i retning Skedsmokorset er ca. 21 minutter forsinket. Dette skyldes en feil på transportmiddelet.",
+  "lines": [
+   "340"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:d017fafd403fe841813c138ea85b69b1"
+  ],
+  "first_seen": "2026-12-17T21:41+01:00",
+  "last_seen": "2026-12-17T21:41+01:00"
  }
 ]
