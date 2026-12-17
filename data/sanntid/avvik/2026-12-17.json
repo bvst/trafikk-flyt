@@ -18,7 +18,7 @@
    "RUT:ServiceJourney:ed833e5691e8a0437e8c75d766c4c33f"
   ],
   "first_seen": "2026-12-17T07:42+01:00",
-  "last_seen": "2026-12-17T08:41+01:00"
+  "last_seen": "2026-12-17T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79597-2",
@@ -39,7 +39,7 @@
    "RUT:ServiceJourney:721359a6e0483b9f64072f56943b5319"
   ],
   "first_seen": "2026-12-17T07:42+01:00",
-  "last_seen": "2026-12-17T08:41+01:00"
+  "last_seen": "2026-12-17T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79598-1",
@@ -60,7 +60,7 @@
    "RUT:ServiceJourney:6d6ea30f58af1bc4da2322a96800f09a"
   ],
   "first_seen": "2026-12-17T07:42+01:00",
-  "last_seen": "2026-12-17T08:41+01:00"
+  "last_seen": "2026-12-17T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79598-2",
@@ -81,15 +81,15 @@
    "RUT:ServiceJourney:e5dd40367f95ad1f97c1c0d01bf7aa90"
   ],
   "first_seen": "2026-12-17T08:41+01:00",
-  "last_seen": "2026-12-17T08:41+01:00"
+  "last_seen": "2026-12-17T09:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79598-3",
   "version": "",
-  "created": "2026-12-17T08:00:23.411448385+01:00",
-  "progress": "open",
+  "created": "2026-12-17T08:00:23.411448+01:00",
+  "progress": "closed",
   "start": "2026-12-17T08:34:00+01:00",
-  "end": "2026-12-17T09:20:00+01:00",
+  "end": "2026-12-17T14:20:07.836384199+01:00",
   "type": "general",
   "severity": "normal",
   "summary": "Sanntid er ute av drift",
@@ -102,6 +102,6 @@
    "RUT:ServiceJourney:4626892cceb9f69940a161bbba12dd26"
   ],
   "first_seen": "2026-12-17T08:41+01:00",
-  "last_seen": "2026-12-17T08:41+01:00"
+  "last_seen": "2026-12-17T09:42+01:00"
  }
 ]
