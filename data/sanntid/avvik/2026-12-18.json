@@ -688,7 +688,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T09:42+01:00"
+  "last_seen": "2026-12-18T14:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79742-3",
@@ -707,7 +707,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T09:42+01:00"
+  "last_seen": "2026-12-18T14:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79742-4",
@@ -726,7 +726,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T09:42+01:00"
+  "last_seen": "2026-12-18T14:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79742-2",
@@ -745,7 +745,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T09:42+01:00"
+  "last_seen": "2026-12-18T14:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-d4d83582c8b64ca6ac0d067c6c04b8a3",
@@ -1947,10 +1947,10 @@
  {
   "id": "RUT:SituationNumber:2026-79771-1",
   "version": "",
-  "created": "2026-12-18T09:06:24.196976101+01:00",
-  "progress": "open",
+  "created": "2026-12-18T09:06:24.196976+01:00",
+  "progress": "closed",
   "start": "2026-12-18T09:04:00+01:00",
-  "end": "2026-12-18T12:00:00+01:00",
+  "end": "2026-12-18T17:00:29.27158928+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Linje 315 stopper ikke mellom Vallerudtoppen og Røykås",
@@ -1961,7 +1961,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T09:42+01:00",
-  "last_seen": "2026-12-18T09:42+01:00"
+  "last_seen": "2026-12-18T14:42+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-6e34125c84654ae4afba92199c84c04f",
@@ -2040,5 +2040,66 @@
   ],
   "first_seen": "2026-12-18T09:42+01:00",
   "last_seen": "2026-12-18T09:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79783-1",
+  "version": "",
+  "created": "2026-12-18T11:07:29.495072618+01:00",
+  "progress": "open",
+  "start": "2026-12-18T12:00:00+01:00",
+  "end": "2026-12-19T02:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Linje 315 stopper ikke mellom Rasta senter og Vallerudtoppen",
+  "description": "Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-18T14:42+01:00",
+  "last_seen": "2026-12-18T14:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79820-1",
+  "version": "",
+  "created": "2026-12-18T14:32:16.210960255+01:00",
+  "progress": "open",
+  "start": "2026-12-18T14:24:00+01:00",
+  "end": "2026-12-18T15:27:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 22 minutter forsinket",
+  "description": "Avgangen fra Blystadlia kl. 14:24 i retning Vardeåsen er ca. 22 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "360"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:25f71fcaa1df6e015e8e31d3efcd7a31"
+  ],
+  "first_seen": "2026-12-18T14:42+01:00",
+  "last_seen": "2026-12-18T14:42+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79821-1",
+  "version": "",
+  "created": "2026-12-18T14:36:33.318192114+01:00",
+  "progress": "open",
+  "start": "2026-12-18T14:22:00+01:00",
+  "end": "2026-12-18T14:42:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "335"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:c79462d00a56930edc451e29b2f6698c"
+  ],
+  "first_seen": "2026-12-18T14:42+01:00",
+  "last_seen": "2026-12-18T14:42+01:00"
  }
 ]
