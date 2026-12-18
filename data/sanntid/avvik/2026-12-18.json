@@ -2,10 +2,10 @@
  {
   "id": "RUT:SituationNumber:2026-79728-3",
   "version": "",
-  "created": "2026-12-18T05:41:56.775594856+01:00",
-  "progress": "open",
+  "created": "2026-12-18T05:41:56.775595+01:00",
+  "progress": "closed",
   "start": "2026-12-18T07:07:00+01:00",
-  "end": "2026-12-18T07:50:00+01:00",
+  "end": "2026-12-18T12:50:21.640132897+01:00",
   "type": "general",
   "severity": "normal",
   "summary": "Sanntid er ute av drift",
@@ -18,15 +18,15 @@
    "RUT:ServiceJourney:1336f7373280dee87429e70368f213de"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79728-4",
   "version": "",
-  "created": "2026-12-18T05:41:56.775594856+01:00",
-  "progress": "open",
+  "created": "2026-12-18T05:41:56.775595+01:00",
+  "progress": "closed",
   "start": "2026-12-18T07:54:00+01:00",
-  "end": "2026-12-18T08:36:00+01:00",
+  "end": "2026-12-18T13:36:23.050452679+01:00",
   "type": "general",
   "severity": "normal",
   "summary": "Sanntid er ute av drift",
@@ -39,7 +39,7 @@
    "RUT:ServiceJourney:bd610777785ebc7c357a6bb8e9d01df2"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79728-2",
@@ -60,15 +60,15 @@
    "RUT:ServiceJourney:14085525d38b9742f9b2961413cb4e55"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79729-4",
   "version": "",
-  "created": "2026-12-18T05:42:24.713803708+01:00",
-  "progress": "open",
+  "created": "2026-12-18T05:42:24.713804+01:00",
+  "progress": "closed",
   "start": "2026-12-18T07:24:00+01:00",
-  "end": "2026-12-18T08:06:00+01:00",
+  "end": "2026-12-18T13:06:22.148149529+01:00",
   "type": "general",
   "severity": "normal",
   "summary": "Sanntid er ute av drift",
@@ -81,7 +81,7 @@
    "RUT:ServiceJourney:3b9de4d7c8cc8a6eb5cd46148002bd0e"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79729-3",
@@ -102,7 +102,7 @@
    "RUT:ServiceJourney:609c484fc201ec23b6617fee9087f69d"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79730-3",
@@ -123,7 +123,7 @@
    "RUT:ServiceJourney:0a1b1970c738e392305e8396db2d57ff"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79730-4",
@@ -144,15 +144,15 @@
    "RUT:ServiceJourney:88fd1d3f88b4b371d6d840a83fcb6413"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79730-5",
   "version": "",
-  "created": "2026-12-18T05:43:19.599791434+01:00",
-  "progress": "open",
+  "created": "2026-12-18T05:43:19.599791+01:00",
+  "progress": "closed",
   "start": "2026-12-18T07:26:00+01:00",
-  "end": "2026-12-18T07:51:00+01:00",
+  "end": "2026-12-18T12:51:21.681764861+01:00",
   "type": "general",
   "severity": "normal",
   "summary": "Sanntid er ute av drift",
@@ -165,70 +165,7 @@
    "RUT:ServiceJourney:c489ce699a0ab4dca6b07003181e9daa"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
- },
- {
-  "id": "RUT:SituationNumber:2026-79733-9",
-  "version": "",
-  "created": "2026-12-18T06:01:00.191753944+01:00",
-  "progress": "open",
-  "start": "2026-12-18T07:09:00+01:00",
-  "end": "2026-12-18T07:48:00+01:00",
-  "type": "general",
-  "severity": "normal",
-  "summary": "Sanntid er ute av drift",
-  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
-  "lines": [
-   "310"
-  ],
-  "quays": [],
-  "journeys": [
-   "RUT:ServiceJourney:f4aa840a6df2cf7544f60073b1b920c2"
-  ],
-  "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
- },
- {
-  "id": "RUT:SituationNumber:2026-79733-10",
-  "version": "",
-  "created": "2026-12-18T06:01:00.191753944+01:00",
-  "progress": "open",
-  "start": "2026-12-18T07:53:00+01:00",
-  "end": "2026-12-18T08:24:00+01:00",
-  "type": "general",
-  "severity": "normal",
-  "summary": "Sanntid er ute av drift",
-  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
-  "lines": [
-   "315"
-  ],
-  "quays": [],
-  "journeys": [
-   "RUT:ServiceJourney:b505fbbf79f3e26804b7fbee70be64c4"
-  ],
-  "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
- },
- {
-  "id": "RUT:SituationNumber:2026-79733-14",
-  "version": "",
-  "created": "2026-12-18T06:01:00.191753944+01:00",
-  "progress": "open",
-  "start": "2026-12-18T07:28:00+01:00",
-  "end": "2026-12-18T07:49:00+01:00",
-  "type": "general",
-  "severity": "normal",
-  "summary": "Sanntid er ute av drift",
-  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
-  "lines": [
-   "315"
-  ],
-  "quays": [],
-  "journeys": [
-   "RUT:ServiceJourney:58aeb46b93a2552ad9cd8553040aabe5"
-  ],
-  "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79733-15",
@@ -249,7 +186,70 @@
    "RUT:ServiceJourney:697856f3a10a967842748bd6acf9dddf"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-9",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191754+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T07:09:00+01:00",
+  "end": "2026-12-18T12:48:21.5753382+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:f4aa840a6df2cf7544f60073b1b920c2"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T08:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-10",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191754+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T07:53:00+01:00",
+  "end": "2026-12-18T13:24:22.694139547+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:b505fbbf79f3e26804b7fbee70be64c4"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T08:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-14",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191754+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T07:28:00+01:00",
+  "end": "2026-12-18T12:49:21.608111141+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:58aeb46b93a2552ad9cd8553040aabe5"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79733-17",
@@ -270,7 +270,7 @@
    "RUT:ServiceJourney:0205f24d0157c571c827e9d68f44a152"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79733-5",
@@ -291,7 +291,7 @@
    "RUT:ServiceJourney:eacd3005a384c9849bedd83be364b0e2"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79733-3",
@@ -312,7 +312,7 @@
    "RUT:ServiceJourney:eccb70a31aef057eb7629e9568d2641b"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79733-12",
@@ -333,7 +333,7 @@
    "RUT:ServiceJourney:6251756fb98d26f298808fc8aecbdc9b"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79733-8",
@@ -354,7 +354,7 @@
    "RUT:ServiceJourney:77f0b1f56968813a5a4f42a27e2cce7b"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79733-11",
@@ -375,7 +375,7 @@
    "RUT:ServiceJourney:8baaa7a197ba4759928889cf3b5342f7"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79733-18",
@@ -396,7 +396,7 @@
    "RUT:ServiceJourney:ee9d4d68c92d8b1b50a502c16f98e365"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79733-4",
@@ -417,7 +417,7 @@
    "RUT:ServiceJourney:c47a42620c53f73d02b64b50bd7b93df"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79733-13",
@@ -438,28 +438,7 @@
    "RUT:ServiceJourney:43eaadb12e47f3b1d6ca74172c0627b9"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
- },
- {
-  "id": "RUT:SituationNumber:2026-79736-4",
-  "version": "",
-  "created": "2026-12-18T06:19:26.918749952+01:00",
-  "progress": "open",
-  "start": "2026-12-18T07:39:00+01:00",
-  "end": "2026-12-18T08:21:00+01:00",
-  "type": "general",
-  "severity": "normal",
-  "summary": "Sanntid er ute av drift",
-  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
-  "lines": [
-   "310"
-  ],
-  "quays": [],
-  "journeys": [
-   "RUT:ServiceJourney:041ed7eab18faad44c9006ad6616820d"
-  ],
-  "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79736-5",
@@ -480,7 +459,7 @@
    "RUT:ServiceJourney:fcf7e865420895fa1fbc09b7df9f7982"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79736-6",
@@ -501,7 +480,28 @@
    "RUT:ServiceJourney:8bebf971a1dce60ff4d42a50c2eaf70a"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79736-4",
+  "version": "",
+  "created": "2026-12-18T06:19:26.91875+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T07:39:00+01:00",
+  "end": "2026-12-18T13:21:22.60005241+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:041ed7eab18faad44c9006ad6616820d"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79736-2",
@@ -522,7 +522,7 @@
    "RUT:ServiceJourney:e35b4d3755dd0d6de955aac512799b15"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79736-3",
@@ -543,7 +543,7 @@
    "RUT:ServiceJourney:40955a940521bca08c3dce092492e0af"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79737-2",
@@ -564,7 +564,7 @@
    "RUT:ServiceJourney:966002538212557f6c44478bdcf04cfa"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79737-1",
@@ -585,28 +585,7 @@
    "RUT:ServiceJourney:9eb857d5683205cbe10dc9c0658e3d85"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
- },
- {
-  "id": "RUT:SituationNumber:2026-79738-3",
-  "version": "",
-  "created": "2026-12-18T06:20:23.449602783+01:00",
-  "progress": "open",
-  "start": "2026-12-18T07:37:00+01:00",
-  "end": "2026-12-18T08:20:00+01:00",
-  "type": "general",
-  "severity": "normal",
-  "summary": "Sanntid er ute av drift",
-  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
-  "lines": [
-   "310"
-  ],
-  "quays": [],
-  "journeys": [
-   "RUT:ServiceJourney:6c97f784aa7b4feae060dcb94650ade3"
-  ],
-  "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79738-4",
@@ -627,7 +606,28 @@
    "RUT:ServiceJourney:bff31983d0fbdce55c1a1543607ca79c"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79738-3",
+  "version": "",
+  "created": "2026-12-18T06:20:23.449603+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T07:37:00+01:00",
+  "end": "2026-12-18T13:20:22.572848765+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:6c97f784aa7b4feae060dcb94650ade3"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79738-1",
@@ -648,7 +648,7 @@
    "RUT:ServiceJourney:951a05b15bbe9b5c09bdc4a53e926d28"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79738-2",
@@ -669,15 +669,15 @@
    "RUT:ServiceJourney:787246d53afae8f16d413e6046fc2c10"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79742-1",
   "version": "",
-  "created": "2026-12-18T06:39:05.387054103+01:00",
+  "created": "2026-12-18T06:39:05.387054+01:00",
   "progress": "open",
   "start": "2026-12-18T06:37:00+01:00",
-  "end": "2026-12-18T10:00:00+01:00",
+  "end": "2026-12-19T02:00:00+01:00",
   "type": "general",
   "severity": "normal",
   "summary": "Sanntid er ute av drift",
@@ -688,15 +688,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79742-3",
   "version": "",
-  "created": "2026-12-18T06:39:05.387054103+01:00",
+  "created": "2026-12-18T06:39:05.387054+01:00",
   "progress": "open",
   "start": "2026-12-18T06:37:00+01:00",
-  "end": "2026-12-18T10:00:00+01:00",
+  "end": "2026-12-19T02:00:00+01:00",
   "type": "general",
   "severity": "normal",
   "summary": "Sanntid er ute av drift",
@@ -707,15 +707,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79742-4",
   "version": "",
-  "created": "2026-12-18T06:39:05.387054103+01:00",
+  "created": "2026-12-18T06:39:05.387054+01:00",
   "progress": "open",
   "start": "2026-12-18T06:37:00+01:00",
-  "end": "2026-12-18T10:00:00+01:00",
+  "end": "2026-12-19T02:00:00+01:00",
   "type": "general",
   "severity": "normal",
   "summary": "Sanntid er ute av drift",
@@ -726,15 +726,15 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79742-2",
   "version": "",
-  "created": "2026-12-18T06:39:05.387054103+01:00",
+  "created": "2026-12-18T06:39:05.387054+01:00",
   "progress": "open",
   "start": "2026-12-18T06:37:00+01:00",
-  "end": "2026-12-18T10:00:00+01:00",
+  "end": "2026-12-19T02:00:00+01:00",
   "type": "general",
   "severity": "normal",
   "summary": "Sanntid er ute av drift",
@@ -745,7 +745,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-d4d83582c8b64ca6ac0d067c6c04b8a3",
@@ -1102,7 +1102,7 @@
    "RUT:ServiceJourney:5cff311105ab104aa3ce866c1c089766"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-ddc20e1f4bdd46a183ffb888a7676403",
@@ -1144,7 +1144,7 @@
    "RUT:ServiceJourney:bd610777785ebc7c357a6bb8e9d01df2"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-0c61fdbcb8c748c18ff406c72ae2bc56",
@@ -1249,7 +1249,7 @@
    "RUT:ServiceJourney:697856f3a10a967842748bd6acf9dddf"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-a66612976ed44e52b3c1c71c3e7bee39",
@@ -1270,7 +1270,7 @@
    "RUT:ServiceJourney:1d0f57d6a9043f22c6d3cbe5a2e106fd"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-dafe28fe5478450e9aa2a9428cd4504e",
@@ -1291,7 +1291,7 @@
    "RUT:ServiceJourney:e83a08c7229c33c1216dacc64c4edf3e"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-ac889067956d4c4eb014cfe3879a0d6e",
@@ -1312,7 +1312,7 @@
    "RUT:ServiceJourney:f1827bcbd712062470a9996ee4a74bf1"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-8eb06396d2bc4c87952d62a8e8b9a1c4",
@@ -1333,7 +1333,7 @@
    "RUT:ServiceJourney:fcf7e865420895fa1fbc09b7df9f7982"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-c77665f0424b4ba799e2fd0b76d62fc1",
@@ -1354,7 +1354,7 @@
    "RUT:ServiceJourney:5374e669827db5ad3e62c178fc610935"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-237ed0cabccb4f26a9ede2f85414a414",
@@ -1375,7 +1375,7 @@
    "RUT:ServiceJourney:bff31983d0fbdce55c1a1543607ca79c"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-a7aee954d6aa4ab698a039592d02d7d4",
@@ -1396,7 +1396,7 @@
    "RUT:ServiceJourney:e40b3bbe60f3386dc34f32484092e0b4"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-51cf7f8b372f4d28bbc5a5a2c5a18e58",
@@ -1417,7 +1417,7 @@
    "RUT:ServiceJourney:3c9ed6fb440ba90087508dcb72d70201"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-f9ad79f22f28477ab7df5284c8f2373f",
@@ -1438,7 +1438,7 @@
    "RUT:ServiceJourney:60aa99307613bd0ae7a192558ad1cb10"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-bb26ee8bd6374754af35fb8c663d3854",
@@ -1459,7 +1459,7 @@
    "RUT:ServiceJourney:b87f9f850109ca2f1585a86cbef0f375"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-caaa7a8f5bd3443cb332264c48fb54a4",
@@ -1480,7 +1480,7 @@
    "RUT:ServiceJourney:0ba5929e981d0679f8183d9b75ba30fc"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-1d08b3d2b5694627bc40187fbdc244fb",
@@ -1501,7 +1501,7 @@
    "RUT:ServiceJourney:dae19d103468e424a0292cfffc61f099"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-8b6f21bdae0143c58c9bad175009a57b",
@@ -1522,7 +1522,7 @@
    "RUT:ServiceJourney:6685422598173c774fb0c75764ecea6e"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-bc638cfd400f4f7eb51edd3ab412b067",
@@ -1543,7 +1543,7 @@
    "RUT:ServiceJourney:0cd6f3a2f7132472e158dfbd529bf2fb"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-cdfb862a9da949dcbf4bfcf48b0b9103",
@@ -1564,7 +1564,7 @@
    "RUT:ServiceJourney:f95f8c2f88f6447ed917c657409226f8"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-61b08944e76f47d49d20021c1a4c6a0e",
@@ -1585,7 +1585,7 @@
    "RUT:ServiceJourney:527d22ba59494e175ff9b83f6aff9a64"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-04d5407e19734eff9b36d1a62cf27de2",
@@ -1606,7 +1606,7 @@
    "RUT:ServiceJourney:43c9c574bbe928f63a889f026d8a8b82"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-49f233a1d71b49b48bf0ed882418721b",
@@ -1627,7 +1627,7 @@
    "RUT:ServiceJourney:8bebf971a1dce60ff4d42a50c2eaf70a"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-f3dffc7b852040f8b98101ef1fce7df1",
@@ -1648,7 +1648,7 @@
    "RUT:ServiceJourney:5aae4067ef623d31b75906a736be68fe"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-b5e22089617c445c99f1fea2500d470f",
@@ -1669,7 +1669,7 @@
    "RUT:ServiceJourney:2b9fa6686167935f6ed2e9cda17c65a4"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-309d2ee13c8c449a9963d381ffbff3df",
@@ -1690,7 +1690,7 @@
    "RUT:ServiceJourney:a467c4bf982a75109037a908ff02f922"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-40a3247a307043ffbf40789ad5e2f0bd",
@@ -1711,7 +1711,7 @@
    "RUT:ServiceJourney:e1e626768aac27685ea6e4ddf9ad834e"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-ad6e6459a9aa482492b25d19c9274b28",
@@ -1732,7 +1732,7 @@
    "RUT:ServiceJourney:fff1cc87546729819d4b88d1b3e5decb"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-284c32ea71d3409592fe44eeb5adbb21",
@@ -1753,7 +1753,7 @@
    "RUT:ServiceJourney:19055c9cda0d8f7a5fda8589f0854063"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-fcb9f5912c264265a4aa5fdbde055947",
@@ -1774,7 +1774,7 @@
    "RUT:ServiceJourney:5b0bad74d44a8159605110abd99dc7a9"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-64fbef5755ca43dbb2efa8c492025fcd",
@@ -1795,7 +1795,7 @@
    "RUT:ServiceJourney:9ee8f491345bc4dcf38e72a4a50ccc73"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-e71580ab4c924060a157dbe014430767",
@@ -1816,15 +1816,15 @@
    "RUT:ServiceJourney:7b6a66312880b6efc33f47facca4173d"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79745-1",
   "version": "",
-  "created": "2026-12-18T07:11:52.25291933+01:00",
-  "progress": "open",
+  "created": "2026-12-18T07:11:52.252919+01:00",
+  "progress": "closed",
   "start": "2026-12-18T06:50:00+01:00",
-  "end": "2026-12-18T07:54:00+01:00",
+  "end": "2026-12-18T12:54:21.766329172+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 10 minutter forsinket",
@@ -1837,15 +1837,15 @@
    "RUT:ServiceJourney:d224e3e1c68ac960819aac611a15b61f"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79753-1",
   "version": "",
-  "created": "2026-12-18T07:40:17.872682776+01:00",
-  "progress": "open",
+  "created": "2026-12-18T07:40:17.872683+01:00",
+  "progress": "closed",
   "start": "2026-12-18T07:34:00+01:00",
-  "end": "2026-12-18T08:08:00+01:00",
+  "end": "2026-12-18T13:08:22.204779243+01:00",
   "type": "incident",
   "severity": "normal",
   "summary": "Avgangen er ca. 13 minutter forsinket",
@@ -1858,6 +1858,90 @@
    "RUT:ServiceJourney:f69d9f4e5c21d5d22aff920b8c3bb7ae"
   ],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T07:41+01:00"
+  "last_seen": "2026-12-18T08:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-955d804517b547c68a10e5179c592a29",
+  "version": "",
+  "created": "2026-12-18T07:46:50.439221+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:52:00+01:00",
+  "end": "2026-12-18T08:45:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 10 minutter forsinket",
+  "description": "Avgangen fra Vallerudtoppen kl. 07:52 i retning Oppsal er ca. 10 minutter forsinket. Dette skyldes en feil på transportmiddelet.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:5cff311105ab104aa3ce866c1c089766"
+  ],
+  "first_seen": "2026-12-18T08:41+01:00",
+  "last_seen": "2026-12-18T08:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-ba78f14c666649f7857558c352e6454a",
+  "version": "",
+  "created": "2026-12-18T08:07:08.451636+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:39:00+01:00",
+  "end": "2026-12-18T09:30:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 12 minutter forsinket",
+  "description": "Avgangen fra Oppsal kl. 08:39 i retning Vallerudtoppen er ca. 12 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:dae19d103468e424a0292cfffc61f099"
+  ],
+  "first_seen": "2026-12-18T08:41+01:00",
+  "last_seen": "2026-12-18T08:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-59cb0b5d8e6e406eade0cbbbf3c9691f",
+  "version": "",
+  "created": "2026-12-18T08:18:00.239315+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:07:00+01:00",
+  "end": "2026-12-18T08:56:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 11 minutter forsinket",
+  "description": "Avgangen fra Vallerudtoppen kl. 08:07 i retning Fjerdingby er ca. 11 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:697856f3a10a967842748bd6acf9dddf"
+  ],
+  "first_seen": "2026-12-18T08:41+01:00",
+  "last_seen": "2026-12-18T08:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79764-1",
+  "version": "",
+  "created": "2026-12-18T08:28:26.716153+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:04:00+01:00",
+  "end": "2026-12-18T08:50:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 30 minutter forsinket",
+  "description": "Avgangen fra Vinsnes kl. 08:04 i retning Gamle Fet rådhus er ca. 30 minutter forsinket. Dette skyldes glatt vei og vanskelige kjøreforhold.",
+  "lines": [
+   "2731"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:911e3c3d780b02ee26882f3c490c0399"
+  ],
+  "first_seen": "2026-12-18T08:41+01:00",
+  "last_seen": "2026-12-18T08:41+01:00"
  }
 ]
