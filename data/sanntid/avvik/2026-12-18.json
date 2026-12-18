@@ -688,7 +688,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T20:41+01:00"
+  "last_seen": "2026-12-18T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79742-3",
@@ -707,7 +707,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T20:41+01:00"
+  "last_seen": "2026-12-18T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79742-4",
@@ -726,7 +726,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T20:41+01:00"
+  "last_seen": "2026-12-18T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79742-2",
@@ -745,7 +745,7 @@
   "quays": [],
   "journeys": [],
   "first_seen": "2026-12-18T07:41+01:00",
-  "last_seen": "2026-12-18T20:41+01:00"
+  "last_seen": "2026-12-18T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-d4d83582c8b64ca6ac0d067c6c04b8a3",
@@ -2050,15 +2050,20 @@
   "end": "2026-12-19T12:00:00+01:00",
   "type": "incident",
   "severity": "normal",
-  "summary": "Linje 315 stopper ikke mellom Rasta senter og Vallerudtoppen",
+  "summary": "Linje 315 stopper ikke fra Vallerudtoppen til Røykås nordre og fra Vallerudtoppen til Rasta skole",
   "description": "Dette skyldes glatt vei og vanskelige kjøreforhold.",
   "lines": [
    "315"
   ],
-  "quays": [],
+  "quays": [
+   "NSR:Quay:10008",
+   "NSR:Quay:10016",
+   "NSR:Quay:10029",
+   "NSR:Quay:9924"
+  ],
   "journeys": [],
   "first_seen": "2026-12-18T14:42+01:00",
-  "last_seen": "2026-12-18T20:41+01:00"
+  "last_seen": "2026-12-18T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79820-1",
@@ -2214,7 +2219,7 @@
    "RUT:ServiceJourney:e29370cef4a280c419138d98f6439d56"
   ],
   "first_seen": "2026-12-18T15:41+01:00",
-  "last_seen": "2026-12-18T20:41+01:00"
+  "last_seen": "2026-12-18T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-e857d7b2d4cb4024a0127c45f8337002",
@@ -2533,7 +2538,7 @@
    "RUT:ServiceJourney:0aefd39445f4974acbed943f97601c8b"
   ],
   "first_seen": "2026-12-18T16:41+01:00",
-  "last_seen": "2026-12-18T20:41+01:00"
+  "last_seen": "2026-12-18T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-82c4c161da8c4e67ab1808dbba177e2d",
@@ -2638,7 +2643,7 @@
    "RUT:ServiceJourney:c5a609e62ee26a7ddc4129627f226fa7"
   ],
   "first_seen": "2026-12-18T16:41+01:00",
-  "last_seen": "2026-12-18T20:41+01:00"
+  "last_seen": "2026-12-18T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:SM-f8529db27e02499baedf8c94338e6667",
@@ -2836,7 +2841,7 @@
    "RUT:ServiceJourney:756a8ebf62756edbc59b6639f08b3343"
   ],
   "first_seen": "2026-12-18T17:41+01:00",
-  "last_seen": "2026-12-18T20:41+01:00"
+  "last_seen": "2026-12-18T21:41+01:00"
  },
  {
   "id": "RUT:SituationNumber:2026-79860-1",
@@ -2857,6 +2862,25 @@
    "RUT:ServiceJourney:89c54ac257e50220334f1bc54788f324"
   ],
   "first_seen": "2026-12-18T19:42+01:00",
-  "last_seen": "2026-12-18T20:41+01:00"
+  "last_seen": "2026-12-18T21:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79869-1",
+  "version": "",
+  "created": "2026-12-18T21:33:19.99728801+01:00",
+  "progress": "open",
+  "start": "2026-12-18T21:32:00+01:00",
+  "end": "2026-12-19T02:00:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Linje 310 stopper ikke fra Rasta skole til Vallerudtoppen",
+  "description": "Dette skyldes mye snø og vanskelige kjøreforhold.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-18T21:41+01:00",
+  "last_seen": "2026-12-18T21:41+01:00"
  }
 ]
