@@ -1,0 +1,1863 @@
+[
+ {
+  "id": "RUT:SituationNumber:2026-79728-3",
+  "version": "",
+  "created": "2026-12-18T05:41:56.775594856+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:07:00+01:00",
+  "end": "2026-12-18T07:50:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:1336f7373280dee87429e70368f213de"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79728-4",
+  "version": "",
+  "created": "2026-12-18T05:41:56.775594856+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:54:00+01:00",
+  "end": "2026-12-18T08:36:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:bd610777785ebc7c357a6bb8e9d01df2"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79728-2",
+  "version": "",
+  "created": "2026-12-18T05:41:56.775595+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:24:00+01:00",
+  "end": "2026-12-18T12:03:20.128109054+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:14085525d38b9742f9b2961413cb4e55"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79729-4",
+  "version": "",
+  "created": "2026-12-18T05:42:24.713803708+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:24:00+01:00",
+  "end": "2026-12-18T08:06:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:3b9de4d7c8cc8a6eb5cd46148002bd0e"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79729-3",
+  "version": "",
+  "created": "2026-12-18T05:42:24.713804+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:38:00+01:00",
+  "end": "2026-12-18T12:20:20.681418038+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:609c484fc201ec23b6617fee9087f69d"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79730-3",
+  "version": "",
+  "created": "2026-12-18T05:43:19.599791+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:26:00+01:00",
+  "end": "2026-12-18T11:51:19.734657251+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:0a1b1970c738e392305e8396db2d57ff"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79730-4",
+  "version": "",
+  "created": "2026-12-18T05:43:19.599791+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T07:00:00+01:00",
+  "end": "2026-12-18T12:24:20.803564442+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:88fd1d3f88b4b371d6d840a83fcb6413"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79730-5",
+  "version": "",
+  "created": "2026-12-18T05:43:19.599791434+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:26:00+01:00",
+  "end": "2026-12-18T07:51:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:c489ce699a0ab4dca6b07003181e9daa"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-9",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191753944+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:09:00+01:00",
+  "end": "2026-12-18T07:48:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:f4aa840a6df2cf7544f60073b1b920c2"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-10",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191753944+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:53:00+01:00",
+  "end": "2026-12-18T08:24:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:b505fbbf79f3e26804b7fbee70be64c4"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-14",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191753944+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:28:00+01:00",
+  "end": "2026-12-18T07:49:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:58aeb46b93a2552ad9cd8553040aabe5"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-15",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191753944+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:07:00+01:00",
+  "end": "2026-12-18T08:45:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:697856f3a10a967842748bd6acf9dddf"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-17",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191754+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:55:00+01:00",
+  "end": "2026-12-18T11:18:17.232160244+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "390"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:0205f24d0157c571c827e9d68f44a152"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-5",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191754+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:56:00+01:00",
+  "end": "2026-12-18T12:21:20.713929376+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:eacd3005a384c9849bedd83be364b0e2"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-3",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191754+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T05:56:00+01:00",
+  "end": "2026-12-18T11:21:18.788003143+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:eccb70a31aef057eb7629e9568d2641b"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-12",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191754+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:09:00+01:00",
+  "end": "2026-12-18T11:48:19.611136512+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:6251756fb98d26f298808fc8aecbdc9b"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-8",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191754+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:23:00+01:00",
+  "end": "2026-12-18T12:05:20.195395674+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:77f0b1f56968813a5a4f42a27e2cce7b"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-11",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191754+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T05:38:00+01:00",
+  "end": "2026-12-18T11:18:16.939788196+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:8baaa7a197ba4759928889cf3b5342f7"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-18",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191754+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T08:06:00+01:00",
+  "end": "2026-12-18T11:18:17.239082007+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "390"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:ee9d4d68c92d8b1b50a502c16f98e365"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-4",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191754+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:30:00+01:00",
+  "end": "2026-12-18T11:54:19.827733207+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:c47a42620c53f73d02b64b50bd7b93df"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79733-13",
+  "version": "",
+  "created": "2026-12-18T06:01:00.191754+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:53:00+01:00",
+  "end": "2026-12-18T12:24:20.814720306+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:43eaadb12e47f3b1d6ca74172c0627b9"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79736-4",
+  "version": "",
+  "created": "2026-12-18T06:19:26.918749952+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:39:00+01:00",
+  "end": "2026-12-18T08:21:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:041ed7eab18faad44c9006ad6616820d"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79736-5",
+  "version": "",
+  "created": "2026-12-18T06:19:26.918749952+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:23:00+01:00",
+  "end": "2026-12-18T08:54:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:fcf7e865420895fa1fbc09b7df9f7982"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79736-6",
+  "version": "",
+  "created": "2026-12-18T06:19:26.918749952+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:58:00+01:00",
+  "end": "2026-12-18T09:19:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:8bebf971a1dce60ff4d42a50c2eaf70a"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79736-2",
+  "version": "",
+  "created": "2026-12-18T06:19:26.91875+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:28:00+01:00",
+  "end": "2026-12-18T11:49:19.638225804+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:e35b4d3755dd0d6de955aac512799b15"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79736-3",
+  "version": "",
+  "created": "2026-12-18T06:19:26.91875+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:52:00+01:00",
+  "end": "2026-12-18T12:35:21.165730733+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:40955a940521bca08c3dce092492e0af"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79737-2",
+  "version": "",
+  "created": "2026-12-18T06:19:56.237677+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:39:00+01:00",
+  "end": "2026-12-18T12:18:20.61993354+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:966002538212557f6c44478bdcf04cfa"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79737-1",
+  "version": "",
+  "created": "2026-12-18T06:19:56.237677+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T05:53:00+01:00",
+  "end": "2026-12-18T11:35:19.214914032+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:9eb857d5683205cbe10dc9c0658e3d85"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79738-3",
+  "version": "",
+  "created": "2026-12-18T06:20:23.449602783+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:37:00+01:00",
+  "end": "2026-12-18T08:20:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:6c97f784aa7b4feae060dcb94650ade3"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79738-4",
+  "version": "",
+  "created": "2026-12-18T06:20:23.449602783+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:24:00+01:00",
+  "end": "2026-12-18T09:03:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:bff31983d0fbdce55c1a1543607ca79c"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79738-1",
+  "version": "",
+  "created": "2026-12-18T06:20:23.449603+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:08:00+01:00",
+  "end": "2026-12-18T11:50:19.67190163+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:951a05b15bbe9b5c09bdc4a53e926d28"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79738-2",
+  "version": "",
+  "created": "2026-12-18T06:20:23.449603+01:00",
+  "progress": "closed",
+  "start": "2026-12-18T06:54:00+01:00",
+  "end": "2026-12-18T12:33:21.108275674+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:787246d53afae8f16d413e6046fc2c10"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79742-1",
+  "version": "",
+  "created": "2026-12-18T06:39:05.387054103+01:00",
+  "progress": "open",
+  "start": "2026-12-18T06:37:00+01:00",
+  "end": "2026-12-18T10:00:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne linjen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79742-3",
+  "version": "",
+  "created": "2026-12-18T06:39:05.387054103+01:00",
+  "progress": "open",
+  "start": "2026-12-18T06:37:00+01:00",
+  "end": "2026-12-18T10:00:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne linjen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79742-4",
+  "version": "",
+  "created": "2026-12-18T06:39:05.387054103+01:00",
+  "progress": "open",
+  "start": "2026-12-18T06:37:00+01:00",
+  "end": "2026-12-18T10:00:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne linjen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "381"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79742-2",
+  "version": "",
+  "created": "2026-12-18T06:39:05.387054103+01:00",
+  "progress": "open",
+  "start": "2026-12-18T06:37:00+01:00",
+  "end": "2026-12-18T10:00:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne linjen. Dette skyldes tekniske problemer.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-d4d83582c8b64ca6ac0d067c6c04b8a3",
+  "version": "",
+  "created": "2026-12-18T06:39:57.081578+01:00",
+  "progress": "open",
+  "start": "2026-12-18T06:52:00+01:00",
+  "end": "2026-12-18T07:35:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:40955a940521bca08c3dce092492e0af"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-d840192ca6c0414687154ad56c917440",
+  "version": "",
+  "created": "2026-12-18T06:39:57.304341+01:00",
+  "progress": "open",
+  "start": "2026-12-18T06:54:00+01:00",
+  "end": "2026-12-18T07:33:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:787246d53afae8f16d413e6046fc2c10"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-8fc190b8b1f7424f99df11ed3112406a",
+  "version": "",
+  "created": "2026-12-18T06:39:57.762596+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:07:00+01:00",
+  "end": "2026-12-18T07:50:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:1336f7373280dee87429e70368f213de"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-575c6e2e23884579b73069fb03224586",
+  "version": "",
+  "created": "2026-12-18T06:39:57.883255+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:22:00+01:00",
+  "end": "2026-12-18T08:05:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:7c513e486d7939678dd88dc1c93fa2f4"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-5a902902076f4f8e931068a2f94a7dba",
+  "version": "",
+  "created": "2026-12-18T06:39:57.996886+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:09:00+01:00",
+  "end": "2026-12-18T07:48:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:f4aa840a6df2cf7544f60073b1b920c2"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-877ed729613f4c8fac0adde08448276b",
+  "version": "",
+  "created": "2026-12-18T06:39:58.123312+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:11:00+01:00",
+  "end": "2026-12-18T07:36:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:c4cba75e1204a7414870b4606283568e"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-fb96b3f84b7547f48add09a26cd6c378",
+  "version": "",
+  "created": "2026-12-18T06:39:58.240215+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:15:00+01:00",
+  "end": "2026-12-18T07:39:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:bf605d532432f386e2ba66cc46904c75"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-391ef334315e41c9ae11f6676961e77f",
+  "version": "",
+  "created": "2026-12-18T06:39:58.357481+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:23:00+01:00",
+  "end": "2026-12-18T07:54:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:e01fd4219d2e8ef0707a6cebefd9312f"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-6f76260a82da4ff59308c02dbfe662ac",
+  "version": "",
+  "created": "2026-12-18T06:39:58.482064+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:24:00+01:00",
+  "end": "2026-12-18T08:06:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:3b9de4d7c8cc8a6eb5cd46148002bd0e"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-7ad2c06e20494144ab7041cd56e70c61",
+  "version": "",
+  "created": "2026-12-18T06:39:58.609533+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:26:00+01:00",
+  "end": "2026-12-18T07:51:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:c489ce699a0ab4dca6b07003181e9daa"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-a8a5d4c737ef47be829a14b67e44080a",
+  "version": "",
+  "created": "2026-12-18T06:39:58.710124+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:28:00+01:00",
+  "end": "2026-12-18T07:49:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:58aeb46b93a2552ad9cd8553040aabe5"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-2d65f264d635449b9da4ff461b2e52d7",
+  "version": "",
+  "created": "2026-12-18T06:39:58.82699+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:30:00+01:00",
+  "end": "2026-12-18T07:54:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:9263cbf41c9ccb11b31c95f6188370f9"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-cb55fe6864d94c97a5f6b5fe4b3006d6",
+  "version": "",
+  "created": "2026-12-18T06:39:58.948285+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:37:00+01:00",
+  "end": "2026-12-18T08:20:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:6c97f784aa7b4feae060dcb94650ade3"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-d25dc712c2a449428b11d6497976922d",
+  "version": "",
+  "created": "2026-12-18T06:39:59.052415+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:39:00+01:00",
+  "end": "2026-12-18T08:21:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:041ed7eab18faad44c9006ad6616820d"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-55f30814e08049259aefc6f5f6f5d6bd",
+  "version": "",
+  "created": "2026-12-18T06:39:59.170139+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:41:00+01:00",
+  "end": "2026-12-18T08:06:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:38a1cb74e26db083fa985c2036b58fbd"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-e4503e5c36d54ee9ad6d557cc4ab0834",
+  "version": "",
+  "created": "2026-12-18T06:39:59.282085+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:45:00+01:00",
+  "end": "2026-12-18T08:09:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:6b3d567cb8415aae8e96f079b928c90f"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-e97f55b42b694c3c9a520a6d1d2035e9",
+  "version": "",
+  "created": "2026-12-18T06:39:59.385887+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:52:00+01:00",
+  "end": "2026-12-18T08:35:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:5cff311105ab104aa3ce866c1c089766"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-ddc20e1f4bdd46a183ffb888a7676403",
+  "version": "",
+  "created": "2026-12-18T06:39:59.504544+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:53:00+01:00",
+  "end": "2026-12-18T08:24:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:b505fbbf79f3e26804b7fbee70be64c4"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-6d1b5b89276d416bb72c60aaf95428cb",
+  "version": "",
+  "created": "2026-12-18T06:39:59.628749+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:54:00+01:00",
+  "end": "2026-12-18T08:36:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:bd610777785ebc7c357a6bb8e9d01df2"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-0c61fdbcb8c748c18ff406c72ae2bc56",
+  "version": "",
+  "created": "2026-12-18T06:39:59.733458+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:56:00+01:00",
+  "end": "2026-12-18T08:21:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:c312aebbd48b8a692c91d3ee672db1d5"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-47a86e29e13d49ffb77aff86237dea18",
+  "version": "",
+  "created": "2026-12-18T06:39:59.845514+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:55:00+01:00",
+  "end": "2026-12-18T08:16:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "381"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:2b64333569d82ca5e60206e645227461"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-a396f1a5aa3c4892956446ceab7ecd74",
+  "version": "",
+  "created": "2026-12-18T06:39:59.968375+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:58:00+01:00",
+  "end": "2026-12-18T08:19:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:6161564ef32b7be087b7a0c24859d225"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-0155c46d59f547d58f363d9953c46ae8",
+  "version": "",
+  "created": "2026-12-18T06:40:00.131452+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:00:00+01:00",
+  "end": "2026-12-18T08:24:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:9e3589cf7da17bcaf4193a7276097107"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-509be69ebcb94ea3a2e8b7edcc474ce6",
+  "version": "",
+  "created": "2026-12-18T06:40:00.252814+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:07:00+01:00",
+  "end": "2026-12-18T08:45:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:697856f3a10a967842748bd6acf9dddf"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-a66612976ed44e52b3c1c71c3e7bee39",
+  "version": "",
+  "created": "2026-12-18T06:40:00.394587+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:09:00+01:00",
+  "end": "2026-12-18T08:48:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:1d0f57d6a9043f22c6d3cbe5a2e106fd"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-dafe28fe5478450e9aa2a9428cd4504e",
+  "version": "",
+  "created": "2026-12-18T06:40:00.497224+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:11:00+01:00",
+  "end": "2026-12-18T08:36:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:e83a08c7229c33c1216dacc64c4edf3e"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-ac889067956d4c4eb014cfe3879a0d6e",
+  "version": "",
+  "created": "2026-12-18T06:40:00.61931+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:15:00+01:00",
+  "end": "2026-12-18T08:39:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:f1827bcbd712062470a9996ee4a74bf1"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-8eb06396d2bc4c87952d62a8e8b9a1c4",
+  "version": "",
+  "created": "2026-12-18T06:40:00.745966+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:23:00+01:00",
+  "end": "2026-12-18T08:54:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:fcf7e865420895fa1fbc09b7df9f7982"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-c77665f0424b4ba799e2fd0b76d62fc1",
+  "version": "",
+  "created": "2026-12-18T06:40:00.844232+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:23:00+01:00",
+  "end": "2026-12-18T09:00:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:5374e669827db5ad3e62c178fc610935"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-237ed0cabccb4f26a9ede2f85414a414",
+  "version": "",
+  "created": "2026-12-18T06:40:00.986718+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:24:00+01:00",
+  "end": "2026-12-18T09:03:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:bff31983d0fbdce55c1a1543607ca79c"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-a7aee954d6aa4ab698a039592d02d7d4",
+  "version": "",
+  "created": "2026-12-18T06:40:01.136817+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:26:00+01:00",
+  "end": "2026-12-18T08:51:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:e40b3bbe60f3386dc34f32484092e0b4"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-51cf7f8b372f4d28bbc5a5a2c5a18e58",
+  "version": "",
+  "created": "2026-12-18T06:40:01.246832+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:28:00+01:00",
+  "end": "2026-12-18T08:49:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:3c9ed6fb440ba90087508dcb72d70201"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-f9ad79f22f28477ab7df5284c8f2373f",
+  "version": "",
+  "created": "2026-12-18T06:40:01.390123+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:30:00+01:00",
+  "end": "2026-12-18T08:54:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:60aa99307613bd0ae7a192558ad1cb10"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-bb26ee8bd6374754af35fb8c663d3854",
+  "version": "",
+  "created": "2026-12-18T06:40:01.528687+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:30:00+01:00",
+  "end": "2026-12-18T08:50:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "381"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:b87f9f850109ca2f1585a86cbef0f375"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-caaa7a8f5bd3443cb332264c48fb54a4",
+  "version": "",
+  "created": "2026-12-18T06:40:01.661316+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:38:00+01:00",
+  "end": "2026-12-18T09:15:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:0ba5929e981d0679f8183d9b75ba30fc"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-1d08b3d2b5694627bc40187fbdc244fb",
+  "version": "",
+  "created": "2026-12-18T06:40:01.791446+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:39:00+01:00",
+  "end": "2026-12-18T09:18:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:dae19d103468e424a0292cfffc61f099"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-8b6f21bdae0143c58c9bad175009a57b",
+  "version": "",
+  "created": "2026-12-18T06:40:01.931331+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:41:00+01:00",
+  "end": "2026-12-18T09:06:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:6685422598173c774fb0c75764ecea6e"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-bc638cfd400f4f7eb51edd3ab412b067",
+  "version": "",
+  "created": "2026-12-18T06:40:02.059794+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:45:00+01:00",
+  "end": "2026-12-18T09:09:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:0cd6f3a2f7132472e158dfbd529bf2fb"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-cdfb862a9da949dcbf4bfcf48b0b9103",
+  "version": "",
+  "created": "2026-12-18T06:40:02.171986+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:53:00+01:00",
+  "end": "2026-12-18T09:24:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:f95f8c2f88f6447ed917c657409226f8"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-61b08944e76f47d49d20021c1a4c6a0e",
+  "version": "",
+  "created": "2026-12-18T06:40:02.288116+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:53:00+01:00",
+  "end": "2026-12-18T09:30:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:527d22ba59494e175ff9b83f6aff9a64"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-04d5407e19734eff9b36d1a62cf27de2",
+  "version": "",
+  "created": "2026-12-18T06:40:02.39697+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:55:00+01:00",
+  "end": "2026-12-18T09:16:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "381"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:43c9c574bbe928f63a889f026d8a8b82"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-49f233a1d71b49b48bf0ed882418721b",
+  "version": "",
+  "created": "2026-12-18T06:40:02.501829+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:58:00+01:00",
+  "end": "2026-12-18T09:19:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:8bebf971a1dce60ff4d42a50c2eaf70a"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-f3dffc7b852040f8b98101ef1fce7df1",
+  "version": "",
+  "created": "2026-12-18T06:40:02.590373+01:00",
+  "progress": "open",
+  "start": "2026-12-18T08:56:00+01:00",
+  "end": "2026-12-18T09:21:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:5aae4067ef623d31b75906a736be68fe"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-b5e22089617c445c99f1fea2500d470f",
+  "version": "",
+  "created": "2026-12-18T06:40:02.701911+01:00",
+  "progress": "open",
+  "start": "2026-12-18T09:00:00+01:00",
+  "end": "2026-12-18T09:24:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:2b9fa6686167935f6ed2e9cda17c65a4"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-309d2ee13c8c449a9963d381ffbff3df",
+  "version": "",
+  "created": "2026-12-18T06:40:02.813358+01:00",
+  "progress": "open",
+  "start": "2026-12-18T09:11:00+01:00",
+  "end": "2026-12-18T09:36:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:a467c4bf982a75109037a908ff02f922"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-40a3247a307043ffbf40789ad5e2f0bd",
+  "version": "",
+  "created": "2026-12-18T06:40:02.928567+01:00",
+  "progress": "open",
+  "start": "2026-12-18T09:15:00+01:00",
+  "end": "2026-12-18T09:39:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "120"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:e1e626768aac27685ea6e4ddf9ad834e"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-ad6e6459a9aa482492b25d19c9274b28",
+  "version": "",
+  "created": "2026-12-18T06:40:03.021848+01:00",
+  "progress": "open",
+  "start": "2026-12-18T09:15:00+01:00",
+  "end": "2026-12-18T09:48:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:fff1cc87546729819d4b88d1b3e5decb"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-284c32ea71d3409592fe44eeb5adbb21",
+  "version": "",
+  "created": "2026-12-18T06:40:03.139694+01:00",
+  "progress": "open",
+  "start": "2026-12-18T09:23:00+01:00",
+  "end": "2026-12-18T10:00:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "310"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:19055c9cda0d8f7a5fda8589f0854063"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-fcb9f5912c264265a4aa5fdbde055947",
+  "version": "",
+  "created": "2026-12-18T06:40:03.251036+01:00",
+  "progress": "open",
+  "start": "2026-12-18T09:23:00+01:00",
+  "end": "2026-12-18T09:54:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:5b0bad74d44a8159605110abd99dc7a9"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-64fbef5755ca43dbb2efa8c492025fcd",
+  "version": "",
+  "created": "2026-12-18T06:40:03.452254+01:00",
+  "progress": "open",
+  "start": "2026-12-18T09:28:00+01:00",
+  "end": "2026-12-18T09:49:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "315"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:9ee8f491345bc4dcf38e72a4a50ccc73"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:SM-e71580ab4c924060a157dbe014430767",
+  "version": "",
+  "created": "2026-12-18T06:40:03.663466+01:00",
+  "progress": "open",
+  "start": "2026-12-18T09:30:00+01:00",
+  "end": "2026-12-18T09:50:00+01:00",
+  "type": "general",
+  "severity": "normal",
+  "summary": "Sanntid er ute av drift",
+  "description": "Sanntidsoppdateringer er dessverre ute av drift på denne avgangen. Dette skyldes tekniske problemer. Vennligst se rutetabellen for planlagte avgangstider.",
+  "lines": [
+   "381"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:7b6a66312880b6efc33f47facca4173d"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79745-1",
+  "version": "",
+  "created": "2026-12-18T07:11:52.25291933+01:00",
+  "progress": "open",
+  "start": "2026-12-18T06:50:00+01:00",
+  "end": "2026-12-18T07:54:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 10 minutter forsinket",
+  "description": "Avgangen fra Lillestrøm bussterminal kl. 06:50 i retning Oslo bussterminal er ca. 10 minutter forsinket. Dette skyldes driftsmessige forhold.",
+  "lines": [
+   "110"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:d224e3e1c68ac960819aac611a15b61f"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ },
+ {
+  "id": "RUT:SituationNumber:2026-79753-1",
+  "version": "",
+  "created": "2026-12-18T07:40:17.872682776+01:00",
+  "progress": "open",
+  "start": "2026-12-18T07:34:00+01:00",
+  "end": "2026-12-18T08:08:00+01:00",
+  "type": "incident",
+  "severity": "normal",
+  "summary": "Avgangen er ca. 13 minutter forsinket",
+  "description": "Avgangen fra Løvenstad senter kl. 07:34 i retning Helsfyr T er ca. 13 minutter forsinket. Dette skyldes mye trafikk og kø.",
+  "lines": [
+   "300E"
+  ],
+  "quays": [],
+  "journeys": [
+   "RUT:ServiceJourney:f69d9f4e5c21d5d22aff920b8c3bb7ae"
+  ],
+  "first_seen": "2026-12-18T07:41+01:00",
+  "last_seen": "2026-12-18T07:41+01:00"
+ }
+]
