@@ -37,7 +37,8 @@ function slug(name) {
 
   const want = ["Kollektiv: dobbel frekvens på linje 100 og 110", "Kollektiv: halv billettpris",
                 "Kollektiv: 50 kr parkering i Lillestrøm sentrum", "Steng Lillestrømbrua",
-                "Plan: Jonas Lies gate kollektivgate", "Kollektiv: kollektivfelt i Strømsveien (tar et bilfelt)"];
+                "Plan: Jonas Lies gate kollektivgate", "Kollektiv: kollektivfelt i Strømsveien (tar et bilfelt)",
+                "Kollektiv: nytt kollektivfelt Nedre Rælingsveg", "Kollektiv: Rælingsbrua som kollektivgate"];
   for (const name of want) {
     const p = data.presets.find(p => p.name.startsWith(name));
     if (!p) { console.log(`(fant ikke ${name})`); continue; }
