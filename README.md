@@ -25,7 +25,7 @@ veinettet som fast last, og en logit-modell fordeler reisene mellom bil og kolle
 | 7 | Kollektiv trinn 1: busser fra rutetidene i veinettet, kollektivfelt og kollektivgate | ferdig |
 | 8 | Kollektiv trinn 2: kollektivnett, valg mellom bil og kollektiv med tilbakekobling | ferdig |
 | 9 | Ettermiddagsrushet 15–16 (egne tellinger, rutetider, kalibrering, scenarioer) | ferdig |
-| 10 | Mikrosimulering av Lillestrøm by i SUMO (kryss, kø, busser) – første versjon | ferdig |
+| 10 | Mikrosimulering av Lillestrøm by i SUMO (kryss, kø, busser), kalibrert mot målte busstider | ferdig |
 | – | NVDB-fartsgrenser (valgfritt) | ikke gjort |
 
 ## Oppsett og kjøring
@@ -59,6 +59,7 @@ Hvert steg kan også kjøres for seg:
 | `python -m app.export_web` | data til webappen | `output/webapp/` |
 | `python -m micro.build_net` | SUMO-veinett for Lillestrøm by | `cache/micro/lillestrom.net.xml` |
 | `python -m micro.run` | SUMO: etterspørsel fra makromodellen, rutevalg, simulering, oppsummering | `output/micro/` |
+| `python -m micro.validate` | SUMO mot målte busstider per holdeplasspar | `output/micro/buss_validering.csv` |
 
 ## Webappen
 
@@ -476,8 +477,8 @@ Hyppigere avganger på buss 100, 310 og L1 er fortsatt de beste tiltakene.
 
 Makromodellen har ikke kryss. Derfor er Lillestrøm by (sentrum, Lillestrømbrua, Varemessa,
 Rv 159-krysset, Fetveien til Kjeller) også bygd i [SUMO](https://eclipse.dev/sumo/).
-SUMO simulerer hver bil og buss med felt, vikeplikt, rundkjøringer og lyskryss. Første
-versjon gir et grunnlag som senere kan sammenlignes med sanntidsdataene for bussene.
+SUMO simulerer hver bil og buss med felt, vikeplikt, rundkjøringer og lyskryss. Modellen
+er kalibrert mot tellingene og mot målte busstider fra sanntidsdataene.
 
 ```bash
 pip install eclipse-sumo sumolib       # står i requirements.txt
@@ -491,34 +492,60 @@ python run_all.py --sumo               # eller alt sammen
 | Del | Hvordan | Kilde / antagelse |
 |---|---|---|
 | Veinett | `netconvert` fra samme OSM-utdrag (BBBike), felt, svingefelt, svingeforbud, rundkjøringer | OSM. 1980 kanter, 898 noder, 18 rundkjøringer |
+| Rundkjøringer | i tofelts rundkjøringer med tofelts utkjøring får indre felt kjøre ut i indre felt (13 utkjøringer). `netconvert` lar ellers bare ytre felt kjøre ut, og da får rundkjøringene på hovedveiene omtrent halv kapasitet | rettet i `micro/build_net.py` |
 | Lyskryss | de 14 signalene i OSM (7 kryss + gangfeltlys). Programmet er ikke åpne data: trafikkstyrt, 90 s syklus | ANTAGELSE (`config/micro.yaml`) |
 | Biler | delområde-uttrekk fra makromodellens likevekt: hver OD-rute som går gjennom området blir en tur fra der den kommer inn (eller sonen) til der den går ut | kalibrert OD (morgen/ettermiddag) |
+| Bilførere | tidssteg 0,5 s, `sigma` 0,2, `jmTimegapMinor` 0,5 s, `impatience` 0,3 | kalibrert mot målte busstider (under) |
 | Rutevalg i området | dynamisk likevekt i SUMO (`duaIterate`, 10 runder). SUMO velger selv rute ut fra kø og kryss | |
-| Busser | 37 rutemønstre, 115 busser per time fra rutetabellen, stopper 20 s ved hver holdeplass | Entur GTFS; stopptid ANTAGELSE |
+| Busser | 37 rutemønstre, 115 busser per time fra rutetabellen, stopper 20 s ved hver holdeplass. Holdeplassene legges på kantene som gir kortest samlet rute (ikke bare nærmeste kant) | Entur GTFS; stopptid ANTAGELSE |
+| Bussenes fart | akselerasjon 0,8 og brems 1,0 m/s², 80 % av fartsgrensen | kalibrert: samme kjøretid uten kø som målt om kvelden |
 | Tid | 15 min oppvarming, timen som måles, 10 min nedkjøring | |
 
 **Resultater** (`output/micro/`, `output/ettermiddag/micro/`): `kart.html` (tidstap per gate og
 de 15 verste kryssene), `kryss.csv`, `tilfarter.csv`, `tellinger.csv`, `busser.csv`,
-`kanter.geojson` og `summary.json`. Tidstap i en kø regnes til krysset som stopper køen,
-og alle nodene i en rundkjøring regnes som ett kryss.
+`buss_validering.csv`, `kanter.geojson` og `summary.json`. Tidstap i en kø regnes til krysset som
+stopper køen, og alle nodene i en rundkjøring regnes som ett kryss.
 
 | | Morgen 07–08 | Ettermiddag 15–16 |
 |---|---|---|
-| Bilturer i området i timen | 7358 | 7693 |
-| Snitt reisetid i området / tidstap | 8,2 / 4,3 min | 8,1 / 4,2 min |
-| Sum tidstap (kjøretøytimer) | 527 | 534 |
-| Median GEH, 9 tellepunkter: SUMO / makro | 4,1 / 1,3 | 7,5 / 2,0 |
-| Kryss med mest tidstap | Rælingstunnelen mot Lillestrømbrua (126 t, kø ~900 m), Nedre Rælingsveg/Strandvegen, Nedre Rælingsveg nordover | rundkjøringene i begge ender av Lillestrømbrua, Jernbanegata/Dynoveien, Nedre Rælingsveg |
+| Bilturer i området i timen | 8054 | 9059 |
+| Snitt reisetid i området / tidstap | 5,4 / 1,6 min | 5,0 / 1,3 min |
+| Sum tidstap (kjøretøytimer) | 214 | 195 |
+| Biler som fortsatt kjører når perioden er over | 887 | 774 |
+| Median GEH, 9 tellepunkter: SUMO / makro | 2,7 / 1,3 | 2,9 / 2,0 |
+| Kryss med mest tidstap | rundkjøringene i begge ender av Lillestrømbrua, Fetveien/Skedsmo kirkevei, Fetveien/Storgata | de samme fire |
 
-**Hvor god er den?** Dette er en første versjon. Den er ikke kalibrert mot kø eller reisetid ennå.
-- Rælingstunnelen (2775 mot 3067 telt), Isakbekken, Åråsen, Nitelva bru og Kjeller ligger nær tellingene.
-- **Dammensvika får for lite trafikk om morgenen** (644 mot 1308). Bilene fra Nedre Rælingsveg slipper for
-  dårlig inn i rundkjøringen sør for Lillestrømbrua, så køen der blir trolig for lang.
-- Rv 159 ved Varemessa får for lite trafikk om ettermiddagen (1115 mot 2090).
-- Mot slutten av perioden er det fortsatt mange biler i kø (morgen ~1800, ettermiddag ~2200). Rushet
-  er altså overbelastet i SUMO.
-- Neste steg: kalibrere kryssene (vikepliktsoppførsel, lysprogram) og sammenligne bussenes kjøretid med
-  sanntidsdataene som samles inn (`data/sanntid`).
+**Kalibrering mot målte busstider** (`python -m micro.validate`, kjøres også av `micro.run`).
+For hvert par av holdeplasser sammenlignes kjøretiden i SUMO med den målte (Entur sanntid, samme
+klokketime, median av dagene). Køtid er kjøretid i rushet minus kjøretid uten kø: målt som
+rush minus kveld, i SUMO som full simulering minus en simulering med bare bussene.
+
+| | Morgen | Ettermiddag |
+|---|---|---|
+| Holdeplasspar som sammenlignes | 69 | 71 |
+| Kjøretid uten kø, bussminutter/time: målt kveld / SUMO | 512 / 487 | 496 / 464 |
+| Kjøretid i rushet: målt / SUMO | 572 / 536 | 700 / 499 |
+| Køtid: målt / SUMO | 60 / 48 | 204 / 35 |
+| Snitt avvik i kjøretid per par (før kalibrering) | 0,27 min (1,68) | 0,62 min (1,08) |
+| Par der SUMO bommer mer enn 2 min på køtiden | 0 | 2 |
+
+Første versjon (desember 2026) hadde tre feil som målingene avslørte:
+1. **Rundkjøringene hadde halv kapasitet** (bare ytre felt fikk kjøre ut). Det ga 40 min kø på Nedre
+   Rælingsveg om morgenen, der bussene i virkeligheten bruker 1,4 min. Etter rettingen: 2,5 min.
+2. **Vikeplikt slapp for få gjennom** med SUMOs standardverdier (1 s tidssteg, nølende førere).
+3. **Holdeplasser lå på feil kant** (feil kjøreretning eller parallellgate), så noen busser måtte snu
+   eller kjøre en sløyfe. Det så ut som 2–5 min kø som ikke finnes.
+
+**Hvor god er den nå?**
+- Morgenrushet stemmer godt, både mot tellingene (Dammensvika 1258 mot 1308 telt, før 644) og mot
+  busstidene.
+- **Ettermiddagen har for lite kø i sentrum.** Bussene bruker 1–2,5 min ekstra på hver strekning rundt
+  bussterminalen (Stortorget, Lillestrøm kirke, Kjerulfs gate), SUMO nesten ingenting. Størst avvik:
+  linje 360 fra Eikeliveien over Rælingsbrua til terminalen, målt 10 min kl. 15–16, SUMO 1,8 min.
+  Trolig mangler modellen fotgjengere i gangfeltene, virkelige lysprogram og lokal sentrumstrafikk
+  (tellepunktene ligger på hovedveiene rundt, ikke i sentrum).
+- Rv 159 ved Varemessa får fortsatt for lite trafikk (ettermiddag 1670 mot 2090), rampene der treffer dårlig.
+- Lysprogrammene er antagelser.
 
 ## Begrensninger
 

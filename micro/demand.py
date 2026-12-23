@@ -261,6 +261,7 @@ def bus_demand(sumo_net, links, nodes, net):
     mapper = EdgeMapper(sumo_net, links)
     S = patterns["stops"]
     out = []
+    sp_cache: dict = {}
     for q, sg in zip(patterns["patterns"], segs):
         if q["mode"] != "bus" or not sg or q["trips_h"] <= 0:
             continue
@@ -284,52 +285,87 @@ def bus_demand(sumo_net, links, nodes, net):
         b = mapper.edge(g, "end" if in_v[g] else "out")
         if a is None or b is None:
             continue
-        stops = []
+        cand = []
         for pos in range(i0, i0 + len(run)):
             if pos in stop_at:
                 sid = stop_at[pos]
                 st = S[sid]
-                if not (w <= st["lon"] <= e and s <= st["lat"] <= n):
-                    continue
-                li = route[pos]
-                xy = sumo_net.convertLonLat2XY(st["lon"], st["lat"])
-                lane = _stop_lane(sumo_net, xy, mapper, li)
-                if lane:
-                    stops.append((sid, st["name"], *lane))
+                if w <= st["lon"] <= e and s <= st["lat"] <= n:
+                    cand.append((sid, st["name"], sumo_net.convertLonLat2XY(st["lon"], st["lat"])))
+        edges = _match_stops(sumo_net, a, b, [c[2] for c in cand], sp_cache)
+        stops = [(sid, name, *_stop_pos(ed, xy)) for (sid, name, xy), ed in zip(cand, edges) if ed is not None]
         out.append({"id": f"{q['line']}_{q['id']}", "line": q["line"], "name": q.get("long_name", ""),
                     "trips_h": q["trips_h"], "from": a, "to": b, "stops": stops})
     log.info("Bussmønstre i området: %d, %.0f busser per time", len(out), sum(b["trips_h"] for b in out))
     return out
 
 
-def _stop_lane(sumo_net, xy, mapper, li):
-    """Høyre felt på kanten nærmest holdeplassen, i bussens kjøreretning."""
-    pt = Point(sumo_net.convertXY2LonLat(*xy))
-    h_link = mapper._link_heading_at(li, mapper.geo[li].interpolate(mapper.geo[li].project(pt)))
-    best = None
-    for e, _ in sumo_net.getNeighboringEdges(xy[0], xy[1], 60):
-        if not e.allows("bus") or e.getLength() < 20:
-            continue
-        dist, h = mapper._edge_heading_at(e, xy)
-        if math.cos(h - h_link) < 0.5:
-            continue
-        if best is None or dist < best[0]:
-            best = (dist, e)
-    if not best:
-        return None
-    e = best[1]
-    lane = next((ln for ln in e.getLanes() if ln.allows("bus")), e.getLanes()[0])
+STOP_RADIUS_M = 40      # holdeplassen kan ligge på kanter innen så langt unna
+STOP_DIST_WEIGHT = 8    # 1 m avstand til kanten teller som så mange meter omvei
+
+
+def _match_stops(sumo_net, a, b, xys, cache) -> list:
+    """Velg kant for hver holdeplass slik at hele bussruten (fra a via holdeplassene til b) blir
+    kortest mulig i SUMO-nettet, og holdeplassene ligger nær kanten.
+
+    Nærmeste kant alene gir ofte feil kjøreretning eller en parallellgate, og da må bussen snu
+    eller kjøre en sløyfe (flere minutter falskt tidstap). Dynamisk programmering over
+    kandidatkantene, kostnad = kjørelengde + STOP_DIST_WEIGHT x avstand til holdeplassen.
+    """
     import sumolib.geomhelper as gh
+
+    def sp(u, v):
+        if u == v:
+            return 0.0
+        if (u, v) not in cache:
+            path, cost = sumo_net.getShortestPath(sumo_net.getEdge(u), sumo_net.getEdge(v), vClass="bus")
+            cache[(u, v)] = math.inf if path is None else cost - sumo_net.getEdge(u).getLength()
+        return cache[(u, v)]
+
+    layers = []
+    for xy in xys:
+        c = [(gh.distancePointToPolygon(xy, ed.getShape()), ed.getID())
+             for ed, _ in sumo_net.getNeighboringEdges(xy[0], xy[1], STOP_RADIUS_M)
+             if ed.allows("bus") and ed.getLength() >= 15 and ed.getFunction() != "internal"]
+        layers.append(sorted(c)[:6])
+    keep = [i for i, c in enumerate(layers) if c]
+    best = {a: (0.0, [])}
+    for i in keep:
+        nxt = {}
+        for dist, ed in layers[i]:
+            opts = [(c0 + sp(u, ed) + STOP_DIST_WEIGHT * dist, path + [ed]) for u, (c0, path) in best.items()]
+            c1, p1 = min(opts, key=lambda t: t[0])
+            if c1 < math.inf:
+                nxt[ed] = (c1, p1)
+        if nxt:
+            best = nxt
+        else:
+            keep = [k for k in keep if k != i]
+    _, path = min(((c0 + sp(u, b), p) for u, (c0, p) in best.items()), key=lambda t: t[0])
+    out = [None] * len(xys)
+    for i, ed in zip(keep, path):
+        out[i] = sumo_net.getEdge(ed)
+    return out
+
+
+def _stop_pos(edge, xy):
+    """Høyre bussfelt på kanten og posisjonen langs det."""
+    import sumolib.geomhelper as gh
+    lane = next((ln for ln in edge.getLanes() if ln.allows("bus")), edge.getLanes()[0])
     pos = gh.polygonOffsetWithMinimumDistanceToPoint(xy, lane.getShape())
     end = min(max(pos + 10, 15.0), lane.getLength() - 0.5)
     return lane.getID(), round(end, 1)
 
 
 # --------------------------------------------------------------------- skriv ruter
-CAR_VTYPE = """    <vType id="car" vClass="passenger" sigma="0.5" tau="1.0" speedDev="0.1"/>
-"""
-BUS_VTYPE = """    <vType id="bus" vClass="bus" length="12" minGap="2.5" accel="1.2" decel="4" maxSpeed="22" guiShape="bus" color="1,0,0"/>
-"""
+def car_vtype() -> str:
+    attrs = " ".join(f'{k}="{v}"' for k, v in params()["vehicles"]["car"].items())
+    return f'    <vType id="car" vClass="passenger" {attrs}/>\n'
+
+
+def bus_vtype() -> str:
+    attrs = " ".join(f'{k}="{v}"' for k, v in params()["vehicles"]["bus"].items())
+    return f'    <vType id="bus" vClass="bus" guiShape="bus" color="1,0,0" {attrs}/>\n'
 
 
 def write(flows, buses, seed=None):
@@ -345,7 +381,7 @@ def write(flows, buses, seed=None):
     trips.sort()
     f = net_dir() / f"trips{suf}.rou.xml"
     with open(f, "w", encoding="utf-8") as fh:
-        fh.write("<routes>\n" + CAR_VTYPE)
+        fh.write("<routes>\n" + car_vtype())
         for i, (t, a, b, kind) in enumerate(trips):
             dp = "random_free" if kind[0] == "z" else "base"
             ap = "random" if kind[1] == "z" else "max"
@@ -355,7 +391,7 @@ def write(flows, buses, seed=None):
     fb = net_dir() / f"buses{suf}.rou.xml"
     dwell = params()["buses"]["dwell_s"]
     with open(fb, "w", encoding="utf-8") as fh:
-        fh.write("<routes>\n" + BUS_VTYPE)
+        fh.write("<routes>\n" + bus_vtype())
         offs = [float(rng.uniform(0, 3600 / b["trips_h"])) for b in buses]
         for off, b in sorted(zip(offs, buses), key=lambda t: t[0]):   # SUMO krever sortert starttid
             period = 3600 / b["trips_h"]
@@ -367,7 +403,8 @@ def write(flows, buses, seed=None):
         fh.write("</routes>\n")
     meta = {"bilturer": len(trips), "biler_per_time": round(sum(flows.values())),
             "bussmonstre": len(buses), "busser_per_time": round(sum(b["trips_h"] for b in buses)),
-            "busser": [{k: v for k, v in b.items() if k != "stops"} | {"holdeplasser": [s[1] for s in b["stops"]]}
+            "busser": [{k: v for k, v in b.items() if k != "stops"} | {"holdeplasser": [s[1] for s in b["stops"]],
+                                                                    "stopp": [[s[0], s[2]] for s in b["stops"]]}
                        for b in buses]}
     (net_dir() / f"demand{suf}.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
     log.info("Skrev %d bilturer (%s) og %d bussmønstre (%s)", len(trips), f.name, len(buses), fb.name)

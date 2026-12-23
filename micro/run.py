@@ -16,6 +16,7 @@
    tilfarter.csv   per tilfart (kant inn i et kryss): biler, tidstap per bil, kø
    tellinger.csv   SUMO mot tellepunktene i området (og makromodellen)
    busser.csv      kjøretid og tidstap per linje i området
+   buss_validering.csv  SUMO mot målte busstider per holdeplasspar (se micro/validate.py)
    kanter.geojson  kantene med volum, fart og tidstap (til kart)
    kart.html       kart med tidstap per kant og de 15 verste kryssene
    summary.json    nøkkeltall
@@ -78,7 +79,7 @@ def dua(p, iterations: int) -> str:
     run([sys.executable, script, "-n", p["net"], "-t", p["trips"], "-+", p["buses_r"],
          "-b", 0, "-e", T, "-l", iterations, "--time-to-teleport", sp["time_to_teleport_s"],
          "-E", "-w", "--router-verbose",
-         "sumo--seed", sp["seed"],
+         "sumo--seed", sp["seed"], "sumo--step-length", sp["step_length_s"],
          "sumo--ignore-route-errors", "true"],
         cwd=p["dua"], capture_output=True)
     last = iterations - 1
@@ -86,7 +87,7 @@ def dua(p, iterations: int) -> str:
     return base if base.exists() else base.with_name(base.name + ".gz")
 
 
-def simulate(p, routes) -> dict:
+def simulate(p, routes, extra=()) -> dict:
     sp = params()["simulation"]
     b, e = sp["warmup_s"], sp["warmup_s"] + sp["hour_s"]
     T = e + sp["cooldown_s"]
@@ -98,14 +99,25 @@ def simulate(p, routes) -> dict:
         f'  <laneData id="lane" file="lanedata.xml" begin="{b}" end="{e}" excludeEmpty="true"/>\n'
         f'</additional>\n')
     run([tool("sumo"), "-n", p["net"], "-r", f"{routes},{p['buses_r']}", "-a", add,
-         "--begin", 0, "--end", T, "--seed", sp["seed"],
+         "--begin", 0, "--end", T, "--seed", sp["seed"], "--step-length", sp["step_length_s"],
          "--time-to-teleport", sp["time_to_teleport_s"], "--ignore-route-errors",
          "--tripinfo-output", o / "tripinfo.xml", "--stop-output", o / "stops.xml",
          "--queue-output", o / "queue.xml", "--queue-output.aggregation", 300,
          "--queue-output.skip-empty", "--queue-output.percentile", 95,
          "--statistic-output", o / "statistics.xml", "--summary-output", o / "summary_steps.xml",
-         "--no-step-log", "--no-warnings", "--duration-log.statistics"], cwd=o, capture_output=True)
+         "--no-step-log", "--no-warnings", "--duration-log.statistics", *extra], cwd=o, capture_output=True)
+    free_buses(p)
     return {"begin": b, "end": e}
+
+
+def free_buses(p) -> None:
+    """Bare bussene, uten biler: bussenes kjøretid uten kø (til sammenligning med målt kveldstid)."""
+    sp = params()["simulation"]
+    o = p["out"]
+    run([tool("sumo"), "-n", p["net"], "-r", p["buses_r"], "--begin", 0,
+         "--end", sp["warmup_s"] + sp["hour_s"] + sp["cooldown_s"], "--seed", sp["seed"],
+         "--step-length", sp["step_length_s"], "--stop-output", o / "stops_fri.xml",
+         "--no-step-log", "--no-warnings"], cwd=o, capture_output=True)
 
 
 # --------------------------------------------------------------------- analyse
@@ -345,6 +357,13 @@ def analyse(p, win) -> dict:
                                      "maks_ko_m", "verste_tilfart"]].to_dict("records"),
          "tellinger_median_geh_sumo": round(float(c.geh_sumo.median()), 2) if len(c) else None,
          "tellinger_median_geh_makro": round(float(c.geh_makro.median()), 2) if len(c) else None}
+    try:        # SUMO mot målte busstider (Entur sanntid), hvis det er samlet inn data
+        from . import validate
+        v = validate.table(o)
+        v.to_csv(o / "buss_validering.csv", index=False)
+        s["buss_validering"] = validate.summary(v)
+    except Exception as ex:  # noqa: BLE001
+        log.warning("Ingen sammenligning med målte busstider: %s", ex)
     (o / "summary.json").write_text(json.dumps(s, indent=1, ensure_ascii=False))
     from .maps import make_map
     make_map()

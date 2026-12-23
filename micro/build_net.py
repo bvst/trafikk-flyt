@@ -80,8 +80,47 @@ def build() -> str:
          "--osm.turn-lanes", "--osm.lane-access", "false",
          "--edges.join", "--no-turnarounds.except-deadend", "--output.street-names",
          "--output.original-names", "--proj.utm", "--no-warnings", "--verbose", "false"])
+    fix_roundabout_exits(net, net)
     log.info("SUMO-nett skrevet: %s", net)
     return net
+
+
+def fix_roundabout_exits(src, dst) -> int:
+    """La indre felt i tofelts rundkjøringer kjøre ut i indre felt på tofelts utkjøringer.
+
+    netconvert lar bare ytre felt kjøre ut (ytre -> begge utfelt). Da må all trafikk som skal ut
+    samles i ytre felt rett foran neste innkjøring, og rundkjøringene på hovedveiene
+    (Lillestrømbrua, Rv 159, Fetveien, Jernbanegata) får omtrent halv kapasitet. Her: ytre -> ytre,
+    indre -> indre, slik de er skiltet og oppmerket.
+    """
+    import sumolib
+    sn = sumolib.net.readNet(str(src))
+    lines = []
+    for rb in sn.getRoundabouts():
+        ring = set(rb.getEdges())
+        for e in ring:
+            ed = sn.getEdge(e)
+            if ed.getLaneNumber() < 2:
+                continue
+            node = ed.getToNode()
+            for o in node.getOutgoing():
+                if o.getID() in ring or o.getLaneNumber() < 2:
+                    continue
+                cons = {(c.getFromLane().getIndex(), c.getToLane().getIndex()) for c in node.getConnections()
+                        if c.getFrom().getID() == e and c.getTo().getID() == o.getID()}
+                if any(a >= 1 for a, _ in cons):
+                    continue
+                if (0, 1) in cons:
+                    lines.append(f'  <delete from="{e}" to="{o.getID()}" fromLane="0" toLane="1"/>')
+                lines.append(f'  <connection from="{e}" to="{o.getID()}" fromLane="1" toLane="1"/>')
+    if not lines:
+        return 0
+    con = net_dir() / "rundkjoring_ut.con.xml"
+    con.write_text("<connections>\n" + "\n".join(lines) + "\n</connections>\n")
+    run([tool("netconvert"), "-s", src, "--connection-files", con, "-o", dst, "--no-warnings", "--verbose", "false"])
+    n = sum("<connection" in ln for ln in lines)
+    log.info("Rundkjøringer: indre felt får kjøre ut på %d tofelts utkjøringer", n)
+    return n
 
 
 def main() -> None:

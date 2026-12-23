@@ -24,6 +24,14 @@ simulation:
   seed: 42
   time_to_teleport_s: 300   # kjøretøy som står fast så lenge flyttes (SUMO-standard)
   dua_iterations: 10        # iterasjoner i rutevalget (dynamisk likevekt)
+  step_length_s: 0.5        # tidssteg. 1 s (SUMO-standard) gir for lav kapasitet i vikepliktskryss
+
+vehicles:
+  # Bilførermodell (SUMO vType). Kalibrert mot målte busstider (python -m micro.validate).
+  car: {sigma: 0.2, tau: 1.0, speedDev: 0.1, jmTimegapMinor: 0.5, impatience: 0.3}
+  # Buss: rolig akselerasjon/brems og 80 % av fartsgrensen gir samme kjøretid mellom holdeplassene
+  # som målt om kvelden uten kø (SUMO-standard var 24 % for rask).
+  bus: {length: 12, minGap: 2.5, accel: 0.8, decel: 1.0, maxSpeed: 22, speedFactor: 0.8}
 
 buses:
   dwell_s: 20          # stopptid per holdeplass – ANTAGELSE (rutetabellen gir ikke dette)
