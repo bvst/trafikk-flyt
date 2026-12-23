@@ -442,7 +442,8 @@ function initTransitPanel() {
       : d.days ? base.replace("(sanntid)", `(sanntid, ${d.days} dager)`) : base;
   }
   const mc = T.mc.info;
-  $("#pt-info").textContent = `Rutetider fra Entur (${T.date}). I dag ${fmt(mc.kollektivturer)} kollektivreiser og ${fmt(mc.bilturer_med_valg + mc.bilturer_uten_valg)} bilturer ${S.data.meta.period_short || "07–08"} i modellen.`;
+  const ms = T.measured && T.measured.med_maaling ? ` Bussenes kjøretid er målt (Entur sanntid) på ${T.measured.med_maaling} av ${T.measured.segmenter} strekninger; kø som veimodellen ikke har (${fmt(T.measured.umodellert_ko_bussmin_t)} bussminutter i timen) fjernes bare av kollektivfelt og kollektivgate.` : "";
+  $("#pt-info").textContent = `Rutetider fra Entur (${T.date}). I dag ${fmt(mc.kollektivturer)} kollektivreiser og ${fmt(mc.bilturer_med_valg + mc.bilturer_uten_valg)} bilturer ${S.data.meta.period_short || "07–08"} i modellen.${ms}`;
 }
 const addChange = ch => { S.changes.push(ch); changesChanged(); };
 document.addEventListener("click", ev => {

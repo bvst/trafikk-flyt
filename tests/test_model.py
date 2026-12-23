@@ -172,3 +172,11 @@ def test_sanntid_parse_sx_matches_area():
     out = parse_sx(xml, lines={"RUT:Line:100"}, places=set(), quays=set(), journeys={"J1"})
     assert [m["id"] for m in out] == ["RUT:SituationNumber:1"]
     assert out[0]["summary"] == "Forsinket" and out[0]["journeys"] == ["J1"]
+
+
+def test_free_share_of_segment():
+    from model.transit import free_share
+    t0 = np.array([1.0, 3.0, 2.0])
+    free = np.array([False, True, False])
+    assert free_share([0, 1], free, t0) == 0.75
+    assert free_share([0, 2], free, t0) == 0.0

@@ -20,8 +20,7 @@ Resultat: output/tiltak/rangering.csv og rangering.json.
 
 NB: Modellen har ingen kryssmodell. En flaskehals er en lenke der volumet nærmer seg
 antatt kapasitet; i virkeligheten sitter kapasiteten ofte i krysset. Bussenes
-forsinkelse i kryss er derfor heller ikke med, så kollektivfelt får trolig for liten
-gevinst. Mer veikapasitet gir over tid mer biltrafikk utover det modellen fanger.
+forsinkelse i kryss kommer fra målte busstider (model/transit.py, «umodellert kø»). Mer veikapasitet gir over tid mer biltrafikk utover det modellen fanger.
 """
 from __future__ import annotations
 
@@ -150,8 +149,9 @@ def main() -> None:
             run(scen, "kollektiv", {"scen": scen})
         # Kollektiv: nytt kollektivfelt der bussene har mest forsinkelse i dag
         bl = ctx.base_links
-        bl = bl[(bl.bus_vph > 0) & (bl.delay_min > 0.01)].copy()
-        bl["bus_delay"] = bl.bus_vph * bl.delay_min
+        bl = bl[bl.bus_vph > 0].copy()
+        bl["bus_delay"] = ctx.tm.bus_delay_links()[bl.link_id.astype(int)]   # målt der det finnes
+        bl = bl[bl.bus_delay > 0.01]
         bl["gate"] = bl.name.fillna(bl.ref.fillna(""))
         for gate, g in bl[bl.gate != ""].groupby("gate").bus_delay.sum().sort_values(ascending=False) \
                 .head(args.n_buslanes).items():

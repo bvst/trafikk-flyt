@@ -276,6 +276,27 @@ def runs() -> pd.DataFrame:
     return r
 
 
+MODEL_HOUR = {"morgen": ("rush", 7 * 60, 8 * 60), "ettermiddag": ("ettermiddag", 15 * 60, 16 * 60)}
+
+
+def hour_times(model_period: str) -> pd.DataFrame:
+    """Målt kjøretid per holdeplasspar i timen modellen gjelder (07–08 / 15–16) og om kvelden.
+
+    Indeks (a, b). maalt og kveld: median per dag, så median over dagene, uten halvtimer med
+    hendelse. n_maalt: passeringer i timen, dager: antall dager. Tom tabell uten data."""
+    per, lo, hi = MODEL_HOUR[model_period]
+    r = runs()
+    if r.empty:
+        return pd.DataFrame(columns=["maalt", "n_maalt", "dager", "kveld"])
+    r = r[~r.incident].rename(columns={"quay": "a"})
+    h = r[(r.period == per) & (r.actual_dep >= lo) & (r.actual_dep < hi)]
+    klo, khi = WINDOWS["kveld"]
+    k = r[(r.period == "kveld") & (r.actual_dep >= klo) & (r.actual_dep < khi)]
+    med = lambda d: d.groupby(["a", "b", "day"]).run.median().groupby(level=[0, 1]).median()
+    return pd.DataFrame({"maalt": med(h), "n_maalt": h.groupby(["a", "b"]).size(),
+                         "dager": h.groupby(["a", "b"]).day.nunique(), "kveld": med(k)})
+
+
 def incidents(r: pd.DataFrame) -> pd.DataFrame:
     """Halvtimer der bussene i hele området i median er mer enn INCIDENT_LATE_MIN forsinket."""
     g = r.groupby(["day", "slot"]).late.agg(["median", "size"]).reset_index()

@@ -21,7 +21,6 @@ from data import config, sanntid
 from .common import net_dir, out_dir, params
 
 log = logging.getLogger(__name__)
-HOUR = {"": ("rush", 7 * 60, 8 * 60), "_ettermiddag": ("ettermiddag", 15 * 60, 16 * 60)}
 
 
 def sumo_runs(out=None, win=None, name="stops.xml") -> pd.DataFrame:
@@ -56,15 +55,7 @@ def sumo_runs(out=None, win=None, name="stops.xml") -> pd.DataFrame:
 
 
 def measured() -> pd.DataFrame:
-    per, lo, hi = HOUR[config.period_suffix()]
-    r = sanntid.runs()
-    r = r[~r.incident].rename(columns={"quay": "a"})
-    h = r[(r.period == per) & (r.actual_dep >= lo) & (r.actual_dep < hi)]
-    klo, khi = sanntid.WINDOWS["kveld"]
-    k = r[(r.period == "kveld") & (r.actual_dep >= klo) & (r.actual_dep < khi)]
-    med = lambda d: d.groupby(["a", "b", "day"]).run.median().groupby(level=[0, 1]).median()
-    return pd.DataFrame({"maalt": med(h), "n_maalt": h.groupby(["a", "b"]).size(),
-                         "dager": h.groupby(["a", "b"]).day.nunique(), "kveld": med(k)})
+    return sanntid.hour_times(config.period())
 
 
 def table(out=None) -> pd.DataFrame:

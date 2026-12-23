@@ -160,7 +160,7 @@ Alle disse ligger i `config/` og kan justeres.
 | BPR | t = t0 · (1 + 0,15 · (v/c)^4) | `model.yaml` |
 | Etterspørsel i scenarioer | nytt reisemiddel (bil/kollektiv), men ikke nytt mål eller tidspunkt | – |
 | Buss i veinettet | 1 buss = 2,5 personbiler (pcu); holdeplass knyttes til vei innen 150 m | `transit.yaml` |
-| Bussens kjøretid | rutetabellen + endring i veitid langs strekningen; uten vei: +30 min | `transit.yaml` |
+| Bussens kjøretid | målt (Entur sanntid), ellers rutetabellen, + endring i veitid langs strekningen; uten vei: +30 min | `transit.yaml` |
 | Gange til holdeplass | 4,5 km/t, omvei × 1,3, holdeplasser innen 800 m (minst 2, opptil 1500 m) | `transit.yaml` |
 | Generalisert kollektivtid | gange × 2 + venting × 2 (halve intervallet, maks 15 min) + 5 min per påstigning + tid om bord | `transit.yaml` |
 | Kollektivandel i dag (07–08) | 20 % for reiser inne i området, 30 % inn/ut | `transit.yaml` |
@@ -329,8 +329,17 @@ over tid mer biltrafikk (nye mål, nye tidspunkt), som modellen ikke fanger.
 - Bussene er en **fast last** i kapasiteten: 1 buss = 2,5 biler. I et
   **kollektivfelt** eller en **kollektivgate** tar bussen ingen kapasitet fra bilene
   og kjører i fri flyt.
-- Bussens kjøretid = rutetabellens tid + (veitid i scenarioet − veitid i dag) langs
-  strekningen. Rutetabellen er altså utgangspunktet, modellen regner bare endringen.
+- Bussens kjøretid = målt kjøretid + (veitid i scenarioet − veitid i dag) langs
+  strekningen. Målt kjøretid er medianen fra Enturs sanntidsdata i modelltimen (07–08 / 15–16,
+  `data/sanntid.py`); rutetabellen brukes der det ikke er målt. Morgen: 836 av 955 buss-strekninger
+  er målt, ettermiddag 756 av 850 (11.–18.12.2026).
+- **Umodellert kø.** Målt køtid = målt rush minus målt kveld. Veimodellen har ikke kryss og gir
+  ofte mindre kø enn det. Forskjellen (morgen 372, ettermiddag 819 bussminutter per time i hele
+  området) følger strekningen: et kollektivfelt eller en kollektivgate fjerner den for den delen
+  av strekningen som får eget felt. Endringer i biltrafikken påvirker bare den modellerte køen.
+  Bilenes reisetid er ikke justert (det finnes ingen målte biltider). Tiltakssøket velger gater
+  for kollektivfelt etter målt bussforsinkelse. Kollektivfelt ga før nesten ingen gevinst; nå gir
+  nytt kollektivfelt i Strømsveien netto 48 timer om ettermiddagen (før 0,6) og 10 om morgenen.
 - Stenges en vei bussen bruker, legges bussen om. Finnes ingen vei, får strekningen
   30 min ekstra.
 
@@ -570,8 +579,10 @@ satt ned på strekningene der bussene har mer kø enn SUMO ga, til bussenes kjø
 - **Reisemiddelvalg bare mellom bil og kollektiv.** Folk bytter ikke reisemål eller
   tidspunkt, og sykkel og gange er ikke med. Kollektivandelen i dag er antatt ut fra
   reisevaneundersøkelser, ikke målt per OD-par. Ingen trengsel om bord.
-- **Busser i kryss.** Forsinkelse for bussene i kryss er ikke med, så kollektivfelt
-  får trolig for liten gevinst.
+- **Busser i kryss.** Bussenes forsinkelse i kryss er med som målt «umodellert kø» (se over), men
+  modellen vet ikke hvor på strekningen køen står. Et kollektivfelt regnes å fjerne køen i forhold
+  til hvor stor del av strekningen det dekker. Står køen bare i krysset i enden, blir gevinsten
+  for stor for et kort felt og for liten for et felt bare ved krysset.
 - **Grensen for modellområdet.** Trafikk på mindre veier over grensen er ikke
   med. Omkjøringer utenfor området finnes ikke (se Fetsund bru).
 - **Kalibrering mot 35 punkter** kan gi en OD-matrise som passer tellingene uten

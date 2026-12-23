@@ -6,7 +6,14 @@ Busser i veinettet
   mellom holdeplassene. Bussene blir en fast last i kapasiteten (pcu per buss).
   Bussens kjøretid mellom to holdeplasser = rutetabellens tid + endringen i
   veitiden langs strekningen (kø, kollektivfelt, omkjøring). Rutetabellen er
-  dermed utgangspunktet (målt), modellen gir bare endringen.
+  dermed utgangspunktet, modellen gir bare endringen.
+
+Målte busstider (data/sanntid.py, Entur sanntid)
+  Der det finnes målinger for et holdeplasspar, brukes målt kjøretid i modelltimen i stedet
+  for rutetabellens. Målt køtid = målt rush minus målt kveld. Veimodellen har ikke kryss og
+  gir ofte mindre kø enn det. Resten («umodellert kø») følger strekningen: et kollektivfelt
+  eller en kollektivgate fjerner den for den delen av strekningen som får eget felt, mens
+  endringer i biltrafikken bare påvirker den modellerte delen.
 
 Kollektivnett
   Noder: sonesentre, holdeplasser (stoppested) og «linje ved holdeplass».
@@ -196,7 +203,8 @@ class TransitScenario:
 class TransitModel:
     """Kollektivgraf + reisemiddelvalg. Bygges én gang per kontekst."""
 
-    def __init__(self, patterns: dict, seg_links: list, net: Network, links, zones, base_time: np.ndarray):
+    def __init__(self, patterns: dict, seg_links: list, net: Network, links, zones, base_time: np.ndarray,
+                 measured="auto"):
         self.P = config.transit_params()
         self.patterns = patterns
         self.seg_links = seg_links
@@ -205,7 +213,56 @@ class TransitModel:
         self.base_time = base_time[: self.L].copy()     # veitider i dagens situasjon
         self.t0 = net.t0[: self.L].copy()
         self.road_net = net
+        if isinstance(measured, str):
+            measured = _measured_times()
+        self._measure(measured)
         self._build(zones)
+
+    def _measure(self, measured: dict) -> None:
+        """Målt kjøretid og umodellert kø per (mønster, segment). measured: (a, b) -> (rush, kveld) i min."""
+        self.seg_run, self.seg_extra, self.seg_queue = [], [], []
+        n = hit = 0
+        for q, segs in zip(self.patterns["patterns"], self.seg_links):
+            m = len(q["stops"]) - 1
+            run = np.asarray(q["run_min"][:m], float).copy()
+            extra, queue = np.zeros(m), np.full(m, np.nan)
+            if q["mode"] == "bus":
+                for k in range(m):
+                    n += 1
+                    v = measured.get((q["stops"][k], q["stops"][k + 1]))
+                    if v is None:
+                        continue
+                    hit += 1
+                    run[k] = max(v[0], 0.2)
+                    queue[k] = max(v[0] - v[1], 0.0)
+                    if segs and segs[k]:
+                        macro = float((self.base_time[segs[k]] - self.t0[segs[k]]).sum())
+                        extra[k] = max(queue[k] - macro, 0.0)
+            self.seg_run.append(run); self.seg_extra.append(extra); self.seg_queue.append(queue)
+        self.measured_info = {"segmenter": n, "med_maaling": hit,
+                              "umodellert_ko_bussmin_t": round(float(sum(
+                                  (e * q["trips_h"]).sum() for e, q in zip(self.seg_extra, self.patterns["patterns"]))), 1)}
+        if hit:
+            log.info("Målte busstider: %d av %d buss-segmenter, umodellert kø %.0f bussminutter per time",
+                     hit, n, self.measured_info["umodellert_ko_bussmin_t"])
+
+    def bus_delay_links(self) -> np.ndarray:
+        """Bussminutter forsinkelse per time per veilenke: målt køtid der den finnes (fordelt på
+        segmentets lenker etter kjøretid), ellers veimodellens."""
+        out = np.zeros(self.L)
+        for q, segs, queue in zip(self.patterns["patterns"], self.seg_links, self.seg_queue):
+            if q["mode"] != "bus" or not segs:
+                continue
+            for k, s in enumerate(segs):
+                if not s:
+                    continue
+                s = np.asarray(s)
+                macro = self.base_time[s] - self.t0[s]
+                if np.isnan(queue[k]):
+                    out[s] += macro * q["trips_h"]
+                else:
+                    out[s] += queue[k] * self.t0[s] / self.t0[s].sum() * q["trips_h"]
+        return out
 
     # ---- graf
     def _build(self, zones):
@@ -249,7 +306,7 @@ class TransitModel:
                 add(rs[k], place0 + places_q[k], "alight", 0.0, i, k)
                 if k < len(rs) - 1:
                     dw = q["dwell_min"][k + 1] if k + 1 < len(rs) - 1 else 0.0
-                    add(rs[k], rs[k + 1], "ivt", q["run_min"][k] + dw, i, k)
+                    add(rs[k], rs[k + 1], "ivt", self.seg_run[i][k] + dw, i, k)
         # Gange mellom stoppesteder (bytte)
         tr = cKDTree(pxy)
         for a, b in tr.query_pairs(pp["transfer_walk_max_m"]):
@@ -340,6 +397,8 @@ class TransitModel:
                     d[k] = LOST_SEGMENT_MIN   # ingen mulig rute for bussen
                     continue
                 d[k] = tb[s1].sum() - self.base_time[s0].sum()
+                if self.seg_extra[i][k] > 0:      # umodellert kø forsvinner der bussen får eget felt
+                    d[k] -= self.seg_extra[i][k] * free_share(s0, ts.free, self.t0)
             out.append(d)
         return out
 
@@ -416,6 +475,25 @@ class TransitModel:
                     acc[x] = acc[p] + ivt_of.get(int(p) * n + x, 0.0)
             out[r] = np.where(np.isfinite(d[self.d_node]), acc[self.d_node], np.nan)
         return out
+
+
+def free_share(seg, free: np.ndarray, t0: np.ndarray) -> float:
+    """Andel av segmentet (etter kjøretid i fri flyt) der bussen har eget felt."""
+    seg = np.asarray(seg)
+    tot = t0[seg].sum()
+    return float(t0[seg][free[seg]].sum() / tot) if tot > 0 else 0.0
+
+
+def _measured_times() -> dict:
+    """(holdeplass a, b) -> (målt kjøretid i modelltimen, målt kveld). Tom uten sanntidsdata."""
+    try:
+        from data.sanntid import hour_times
+        t = hour_times(config.period())
+    except Exception as ex:  # noqa: BLE001
+        log.warning("Ingen målte busstider: %s", ex)
+        return {}
+    t = t[(t.n_maalt >= 5) & (t.dager >= 2) & t.kveld.notna() & t.maalt.notna()]
+    return {k: (float(r.maalt), float(r.kveld)) for k, r in zip(t.index, t.itertuples())}
 
 
 def _boundary_point(inner: np.ndarray, outer: np.ndarray) -> np.ndarray:

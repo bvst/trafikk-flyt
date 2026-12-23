@@ -1,6 +1,6 @@
 name: 'Tiltak 1: dobbel frekvens linje 100'
 description: 'Buss 100: 12 -> 24 avganger i timen i området. Driftskostnaden er ikke
-  regnet med. Modellen gir 34.7 sparte kjøretimer og netto 273.9 sparte reisetimer
+  regnet med. Modellen gir 32.0 sparte kjøretimer og netto 257.0 sparte reisetimer
   for alle reisende i ettermiddagsrush 15–16.'
 changes:
 - action: frequency

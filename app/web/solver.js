@@ -309,6 +309,13 @@
         let sb = 0, sa = 0;
         for (const l of b) sb += ts.free[l] ? t0[l] : roadTime[l];
         for (const l of a) sa += baseTime[l];
+        // Umodellert kø (målt busstid minus veimodellen) forsvinner der bussen får eget felt
+        const ex = q.extra ? q.extra[k] : 0;
+        if (ex > 0) {
+          let tot = 0, fr = 0;
+          for (const l of a) { tot += t0[l]; if (ts.free[l]) fr += t0[l]; }
+          if (tot > 0) sb -= ex * fr / tot;
+        }
         return sb - sa;
       });
     });

@@ -197,9 +197,10 @@ def _transit(ctx) -> dict:
     P = tm.P
     S = tm.patterns["stops"]
     pats = []
-    for q, segs in zip(tm.patterns["patterns"], tm.seg_links):
+    for q, segs, extra in zip(tm.patterns["patterns"], tm.seg_links, tm.seg_extra):
         pats.append({"line": q["line"], "mode": q["mode"], "name": q["long_name"], "trips_h": q["trips_h"],
                      "segs": segs if q["mode"] == "bus" else None,
+                     "extra": _r(extra, 2) if q["mode"] == "bus" and extra.any() else None,
                      "stops": [[round(S[s]["lat"], 5), round(S[s]["lon"], 5)] for s in q["stops"]],
                      "stop_names": [S[s]["name"] for s in q["stops"]],
                      "enter": q["enter"]["name"] if q["enter"] else None,
@@ -210,7 +211,7 @@ def _transit(ctx) -> dict:
     centre = Scenario.load(Path(__file__).parent.parent / "scenarios" / "examples" / "kollektiv_parkering_sentrum.yaml")
     sentrum = zones_in_area(ctx.zones, centre.changes[0].select["area"])
     return {
-        "date": tm.patterns["date"], "source": tm.patterns["source"],
+        "date": tm.patterns["date"], "source": tm.patterns["source"], "measured": tm.measured_info,
         "pcu": P["bus"]["pcu"],
         "params": {k: P["pt_network"][k] for k in ("wait_weight", "max_wait_min", "boarding_penalty_min")}
         | {"lost_segment_min": LOST_SEGMENT_MIN, "eps": EPS},

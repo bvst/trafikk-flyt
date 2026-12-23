@@ -173,7 +173,7 @@ summary{cursor:pointer;font:600 15px "Inter Tight",Inter,sans-serif;min-height:4
         <li><b>Målt:</b> tellinger (trafikkdata.no), bosatte og sysselsatte (SSB).</li>
         <li><b>Fra OSM:</b> veier, veiklasse, fartsgrense og felt der det finnes (se popup per vei).</li>
         <li><b>Antatt:</b> kapasitet per felt, fri-flyt-fart, turrater, gravitasjonsparameter og trafikk ved grensen. OD-matrisen er justert mot tellingene.</li>
-        <li><b>Busser og tog:</b> rutetider fra Entur (åpne data). Bussene kjører på veinettet og tar kapasitet (1 buss = 2,5 biler). Bussens kjøretid = rutetabellen + endring i kø.</li>
+        <li><b>Busser og tog:</b> rutetider fra Entur (åpne data). Bussene kjører på veinettet og tar kapasitet (1 buss = 2,5 biler). Bussens kjøretid = målt kjøretid (Entur sanntid, rutetabellen der det ikke er målt) + endring i kø. Kø som bussene har i virkeligheten, men som veimodellen ikke gir (kryss, gangfelt), følger strekningen og fjernes bare av kollektivfelt eller kollektivgate.</li>
         <li><b>Bil eller kollektiv:</b> folk kan bytte reisemiddel når reisetid, ventetid, pris eller parkering endres (logit-modell).
           Kollektivandelen i dag er satt til 20 % for reiser inne i området og 30 % inn/ut (antatt ut fra reisevaneundersøkelser).
           Folk bytter ikke reisemål eller tidspunkt, og sykkel og gange er ikke med.</li>
