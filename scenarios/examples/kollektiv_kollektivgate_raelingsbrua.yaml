@@ -1,0 +1,8 @@
+name: "Kollektiv: Rælingsbrua som kollektivgate (stengt for bil)"
+description: >-
+  Rælingsbrua blir kollektivgate i begge retninger: bare buss (og gående og syklende).
+  Bilene må bruke Lillestrømbrua. Sammenlign med «Steng Rælingsbrua», der også bussene
+  mister brua.
+changes:
+  - action: transit_only
+    select: {name_contains: Rælingsbrua}

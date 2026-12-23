@@ -1,0 +1,11 @@
+name: "Kollektiv: nytt kollektivfelt Nedre Rælingsveg–Rælingsbrua–Brogata–bussterminalen"
+description: >-
+  Bussene får eget felt hele veien fra Eikeliveien over Rælingsbrua, gjennom Brogata og
+  Jonas Lies gate til bussterminalen (ca. 750 m, én retning), i tillegg til dagens felt.
+  Dette er øvre grense for hva framkommelighetstiltak på strekningen kan gi: hele den
+  målte køen for bussene forsvinner. Plassen til et eget felt i Brogata er ikke vurdert.
+changes:
+  - action: bus_lane
+    links: [256, 7585, 7579, 257, 7590, 4897, 7596, 1409, 1411]
+    take_lane: false
+    both_directions: false

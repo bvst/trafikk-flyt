@@ -1,0 +1,11 @@
+name: "Kollektiv: nytt kollektivfelt på Rælingsbrua mot sentrum"
+description: >-
+  Bussene får eget felt over Rælingsbrua i retning Lillestrøm sentrum, i tillegg til dagens
+  felt. Linje 360 bruker om ettermiddagen (15–16) 10 min fra Eikeliveien til bussterminalen,
+  mot 2,3 min om kvelden (målt, Entur sanntid). Brua er ca. 40 % av strekningen, og modellen
+  regner at feltet fjerner samme andel av køen.
+changes:
+  - action: bus_lane
+    links: [257]
+    take_lane: false
+    both_directions: false
