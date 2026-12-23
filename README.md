@@ -60,6 +60,7 @@ Hvert steg kan også kjøres for seg:
 | `python -m micro.build_net` | SUMO-veinett for Lillestrøm by | `cache/micro/lillestrom.net.xml` |
 | `python -m micro.run` | SUMO: etterspørsel fra makromodellen, rutevalg, simulering, oppsummering | `output/micro/` |
 | `python -m micro.validate` | SUMO mot målte busstider per holdeplasspar | `output/micro/buss_validering.csv` |
+| `python -m micro.calibrate` | sett ned farten der bussene har mer kø enn SUMO gir | `config/micro_friksjon.json` |
 
 ## Webappen
 
@@ -508,11 +509,11 @@ stopper køen, og alle nodene i en rundkjøring regnes som ett kryss.
 
 | | Morgen 07–08 | Ettermiddag 15–16 |
 |---|---|---|
-| Bilturer i området i timen | 8054 | 9059 |
-| Snitt reisetid i området / tidstap | 5,4 / 1,6 min | 5,0 / 1,3 min |
-| Sum tidstap (kjøretøytimer) | 214 | 195 |
-| Biler som fortsatt kjører når perioden er over | 887 | 774 |
-| Median GEH, 9 tellepunkter: SUMO / makro | 2,7 / 1,3 | 2,9 / 2,0 |
+| Bilturer i området i timen | 8054 | 8954 |
+| Snitt reisetid i området / tidstap | 5,4 / 1,6 min | 5,8 / 1,5 min |
+| Sum tidstap (kjøretøytimer) | 214 | 216 |
+| Biler som fortsatt kjører når perioden er over | 887 | 903 |
+| Median GEH, 9 tellepunkter: SUMO / makro | 2,7 / 1,3 | 3,0 / 2,0 |
 | Kryss med mest tidstap | rundkjøringene i begge ender av Lillestrømbrua, Fetveien/Skedsmo kirkevei, Fetveien/Storgata | de samme fire |
 
 **Kalibrering mot målte busstider** (`python -m micro.validate`, kjøres også av `micro.run`).
@@ -524,10 +525,11 @@ rush minus kveld, i SUMO som full simulering minus en simulering med bare bussen
 |---|---|---|
 | Holdeplasspar som sammenlignes | 69 | 71 |
 | Kjøretid uten kø, bussminutter/time: målt kveld / SUMO | 512 / 487 | 496 / 464 |
-| Kjøretid i rushet: målt / SUMO | 572 / 536 | 700 / 499 |
-| Køtid: målt / SUMO | 60 / 48 | 204 / 35 |
-| Snitt avvik i kjøretid per par (før kalibrering) | 0,27 min (1,68) | 0,62 min (1,08) |
-| Par der SUMO bommer mer enn 2 min på køtiden | 0 | 2 |
+| Kjøretid i rushet: målt / SUMO | 572 / 536 | 700 / 649 |
+| Køtid: målt / SUMO | 60 / 48 | 204 / 185 |
+| Snitt avvik i køtid per par | 0,19 min | 0,10 min (0,45 uten friksjon) |
+| Snitt avvik i kjøretid per par (første versjon) | 0,27 min (1,68) | 0,28 min (1,08) |
+| Par der SUMO bommer mer enn 2 min på køtiden | 0 | 0 |
 
 Første versjon (desember 2026) hadde tre feil som målingene avslørte:
 1. **Rundkjøringene hadde halv kapasitet** (bare ytre felt fikk kjøre ut). Det ga 40 min kø på Nedre
@@ -536,15 +538,27 @@ Første versjon (desember 2026) hadde tre feil som målingene avslørte:
 3. **Holdeplasser lå på feil kant** (feil kjøreretning eller parallellgate), så noen busser måtte snu
    eller kjøre en sløyfe. Det så ut som 2–5 min kø som ikke finnes.
 
+**Målt friksjon om ettermiddagen** (`python -m micro.calibrate`, lagret i `config/micro_friksjon.json`).
+Etter rettingene hadde SUMO fortsatt nesten ingen kø i sentrum om ettermiddagen (35 bussminutter per
+time mot 204 målt). Modellen mangler fotgjengere i gangfeltene, virkelige lysprogram, varelevering og
+parkering, og sentrumstrafikken er usikker (tellepunktene ligger på hovedveiene rundt). Derfor er farten
+satt ned på strekningene der bussene har mer kø enn SUMO ga, til bussenes kjøretid blir som målt:
+- 224 kanter, 15,6 km av 200 km vei. Farten gjelder alle kjøretøy (variabelt fartsskilt i SUMO).
+- Sterkest på Rælingsbrua (13 % av fartsgrensen), Nedre Rælingsveg ved brua (34 %), Adolph Tidemands
+  gate (33 %), Solheimsgata, Sørumsgata, Alexander Kiellands gate og Jonas Lies gate (36–45 %).
+- Linje 360 Eikeliveien–bussterminalen: 8,7 min i SUMO mot 10,0 målt (1,8 uten friksjon).
+- Om morgenen trengs ingen friksjon.
+- **Forbehold:** friksjonen sier at det går sakte der, ikke hvorfor. Et tiltak som fjerner årsaken
+  (nytt lysprogram, færre gangfelt, mindre trafikk) gir derfor ikke kortere kø i modellen av seg selv.
+  Tiltak som flytter bussene bort fra strekningen, eller gir dem eget felt, kan vurderes.
+- Kjør `micro.calibrate` på nytt når det er samlet inn flere dager, og deretter `micro.run`.
+
 **Hvor god er den nå?**
-- Morgenrushet stemmer godt, både mot tellingene (Dammensvika 1258 mot 1308 telt, før 644) og mot
-  busstidene.
-- **Ettermiddagen har for lite kø i sentrum.** Bussene bruker 1–2,5 min ekstra på hver strekning rundt
-  bussterminalen (Stortorget, Lillestrøm kirke, Kjerulfs gate), SUMO nesten ingenting. Størst avvik:
-  linje 360 fra Eikeliveien over Rælingsbrua til terminalen, målt 10 min kl. 15–16, SUMO 1,8 min.
-  Trolig mangler modellen fotgjengere i gangfeltene, virkelige lysprogram og lokal sentrumstrafikk
-  (tellepunktene ligger på hovedveiene rundt, ikke i sentrum).
-- Rv 159 ved Varemessa får fortsatt for lite trafikk (ettermiddag 1670 mot 2090), rampene der treffer dårlig.
+- Begge rushperiodene stemmer nå godt mot busstidene, og morgenen også mot tellingene
+  (Dammensvika 1258 mot 1308 telt, før 644).
+- Om ettermiddagen får Dammensvika for mye trafikk (1481 mot 1210): biler velger Nedre Rælingsveg
+  sørover når sentrum går sakte.
+- Rv 159 ved Varemessa får fortsatt for lite trafikk (ettermiddag 1729 mot 2090), rampene der treffer dårlig.
 - Lysprogrammene er antagelser.
 
 ## Begrensninger

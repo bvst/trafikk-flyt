@@ -76,15 +76,27 @@ def dua(p, iterations: int) -> str:
     p["dua"].mkdir()
     script = sumo_home() / "tools" / "assign" / "duaIterate.py"
     log.info("Rutevalg: %d iterasjoner med full simulering (tar noen minutter) ...", iterations)
-    run([sys.executable, script, "-n", p["net"], "-t", p["trips"], "-+", p["buses_r"],
+    run([sys.executable, script, "-n", p["net"], "-t", p["trips"], "-+", _additionals(p, p["buses_r"]),
          "-b", 0, "-e", T, "-l", iterations, "--time-to-teleport", sp["time_to_teleport_s"],
          "-E", "-w", "--router-verbose",
          "sumo--seed", sp["seed"], "sumo--step-length", sp["step_length_s"],
          "sumo--ignore-route-errors", "true"],
         cwd=p["dua"], capture_output=True)
-    last = iterations - 1
-    base = p["dua"] / f"{last:03d}" / f"{p['trips'].name.replace('.rou.xml', '')}_{last:03d}.rou.xml"
+    return last_routes(p)
+
+
+def last_routes(p):
+    """Rutene fra siste runde i rutevalget."""
+    d = sorted(x for x in p["dua"].iterdir() if x.is_dir() and x.name.isdigit())[-1]
+    base = d / f"{p['trips'].name.replace('.rou.xml', '')}_{d.name}.rou.xml"
     return base if base.exists() else base.with_name(base.name + ".gz")
+
+
+def _additionals(p, *extra) -> str:
+    """Tilleggsfiler: målt friksjon (micro.calibrate) hvis den finnes."""
+    from .calibrate import write_additional
+    fr = write_additional()
+    return ",".join(str(x) for x in (*extra, fr) if x)
 
 
 def simulate(p, routes, extra=()) -> dict:
@@ -98,7 +110,7 @@ def simulate(p, routes, extra=()) -> dict:
         f'  <edgeData id="time" file="edgedata.xml" begin="{b}" end="{e}" excludeEmpty="true"/>\n'
         f'  <laneData id="lane" file="lanedata.xml" begin="{b}" end="{e}" excludeEmpty="true"/>\n'
         f'</additional>\n')
-    run([tool("sumo"), "-n", p["net"], "-r", f"{routes},{p['buses_r']}", "-a", add,
+    run([tool("sumo"), "-n", p["net"], "-r", f"{routes},{p['buses_r']}", "-a", _additionals(p, add),
          "--begin", 0, "--end", T, "--seed", sp["seed"], "--step-length", sp["step_length_s"],
          "--time-to-teleport", sp["time_to_teleport_s"], "--ignore-route-errors",
          "--tripinfo-output", o / "tripinfo.xml", "--stop-output", o / "stops.xml",
